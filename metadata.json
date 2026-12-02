@@ -1,0 +1,6 @@
+{
+  "name": "HACKIT 5.0 — Official Website",
+  "description": "Official Kollywood-themed website for HACKIT 5.0, a 24-Hour National-Level Hackathon conducted by the Department of Information Technology at Sri Venkateswara College of Engineering (SVCE).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

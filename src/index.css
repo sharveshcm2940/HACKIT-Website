@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ink-black: #050404;
+    --ink-charcoal: #14110F;
+    --paper-warm: #F2ECE1;
+    --paper-aged: #E4DBC9;
+    --paper-ink: #1A1814;
+    --kumkum-red: #C1121F;
+    --mahaan-red: #E31C10;
+    --cinema-fire: #FF2A00;
+    --turmeric-gold: #E5A93C;
+    --pen-blue: #1D2A6B;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--ink-black);
+    color: #F6EFE3;
+  }
+
+  body {
+    background-color: var(--ink-black);
+    color: #F6EFE3;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* Primary Display Font — Tall Spurred Vintage Tamil Poster Style (MAHAAN style) */
+.font-display {
+  font-family: 'Germania One', 'Pirata One', serif;
+  letter-spacing: 0.04em;
+  line-height: 1.12;
+}
+
+.font-cinema-serif {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  letter-spacing: 0.06em;
+  line-height: 1.18;
+}
+
+.font-editorial-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+  line-height: 1.45;
+}
+
+.font-condensed {
+  font-family: 'Teko', 'Arial Narrow', sans-serif;
+  line-height: 1.15;
+}
+
+.font-tamil {
+  font-family: 'Noto Sans Tamil', sans-serif;
+  line-height: 1.35;
+}
+
+.font-typewriter {
+  font-family: 'Special Elite', 'Courier New', monospace;
+  line-height: 1.4;
+}
+
+.font-body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.65;
+}
+
+/* ============================================================================
+   MAHAAN-STYLE 3D EXTRUDED CRIMSON TYPOGRAPHY (GPU-friendly, Crisp Alignment)
+   ============================================================================ */
+.mahaan-heading {
+  font-family: 'Germania One', 'Pirata One', serif;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  line-height: 1.12;
+  color: #E82114;
+  text-shadow:
+    1px 1px 0 #8F0800,
+    2px 2px 0 #660500,
+    3px 3px 0 #3D0300,
+    4px 4px 0 #140100;
+}
+
+/* Mahaan 3D style adapted for warm press-book paper sections */
+.mahaan-heading-paper {
+  font-family: 'Germania One', 'Pirata One', serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.12;
+  color: #C1121F;
+  text-shadow:
+    1px 1px 0 #1A1814,
+    2px 2px 0 #1A1814,
+    3px 3px 0 #1A1814;
+}
+
+/* Tactile Vintage Indian Press-Book Paper Surface */
+.pressbook-paper {
+  background-color: #F2ECE1;
+  color: #1A1814;
+}
+
+.censor-certificate-surface {
+  background-color: #EAE4D3;
+  color: #1A1814;
+}
+
+/* Postage / Censor Perforation Dots */
+.perf-edge-x {
+  background-image: radial-gradient(circle, #161412 34%, transparent 38%);
+  background-size: 16px 16px;
+  background-repeat: repeat-x;
+}
+
+.perf-edge-y {
+  background-image: radial-gradient(circle, #161412 34%, transparent 38%);
+  background-size: 16px 16px;
+  background-repeat: repeat-y;
+}
+
+/* Wooden Clapboard Chevrons */
+.slate-chevron-a {
+  background: repeating-linear-gradient(
+    115deg,
+    #F4EFE6 0px,
+    #F4EFE6 26px,
+    #111111 26px,
+    #111111 52px
+  );
+}
+
+.slate-chevron-b {
+  background: repeating-linear-gradient(
+    115deg,
+    #111111 0px,
+    #111111 26px,
+    #F4EFE6 26px,
+    #F4EFE6 52px
+  );
+}
+
+/* Authentic Outlined Censor Rating Typography */
+.censor-outline-text {
+  font-family: 'Germania One', serif;
+  color: transparent;
+  -webkit-text-stroke: 2.5px #151515;
+  line-height: 1;
+}
+
+/* Burned-in Yellow 35mm Cinema Subtitle Text */
+.cinema-subtitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  color: #FFD447;
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000,
+    0 3px 8px rgba(0, 0, 0, 0.95);
+}
+
+/* ============================================================================
+   CINEMATIC ANIMATIONS (100% GPU-Composited Transform3d & Opacity Only)
+   ============================================================================ */
+@keyframes teaserPop {
+  0% {
+    transform: scale3d(1.26, 1.26, 1) translate3d(0, 10px, 0);
+    opacity: 0;
+  }
+  70% {
+    transform: scale3d(0.985, 0.985, 1) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes teaserFadeTrack {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes teaserShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-7px, 5px, 0); }
+  40% { transform: translate3d(7px, -5px, 0); }
+  60% { transform: translate3d(-5px, -3px, 0); }
+  80% { transform: translate3d(5px, 4px, 0); }
+}
+
+@keyframes teaserFlare {
+  0% {
+    opacity: 0.95;
+    transform: scaleX(0.12);
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.25);
+  }
+}
+
+@keyframes cinemaDrift {
+  0% {
+    transform: scale3d(1.07, 1.07, 1) translate3d(-1.5%, -1%, 0);
+  }
+  50% {
+    transform: scale3d(1.13, 1.13, 1) translate3d(1.5%, 1.2%, 0);
+  }
+  100% {
+    transform: scale3d(1.07, 1.07, 1) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes reelMarquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes projectorFlicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 0.96; }
+  50% { opacity: 0.84; }
+  52% { opacity: 0.98; }
+  82% { opacity: 0.95; }
+  84% { opacity: 0.88; }
+}
+
+@keyframes lightSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.animate-teaser-pop {
+  animation: teaserPop 0.48s cubic-bezier(0.2, 1.35, 0.4, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-teaser-fade {
+  animation: teaserFadeTrack 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-teaser-shake {
+  animation: teaserShake 0.38s ease-out;
+}
+
+.animate-teaser-flare {
+  animation: teaserFlare 0.78s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.animate-cinema-drift {
+  animation: cinemaDrift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-reel-marquee {
+  animation: reelMarquee 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-projector-flicker {
+  animation: projectorFlicker 4.5s infinite;
+}
+
+.animate-light-sweep {
+  animation: lightSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

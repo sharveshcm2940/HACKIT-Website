@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HACKIT 5.0 – Post-Credits Scene</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Germania+One&family=Noto+Sans+Tamil:wght@800&family=Playfair+Display:ital,wght@0,700;1,600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000000;--fg:#f2ece1;--gold:#e5a93c;--red:#e82114;box-sizing:border-box}
+html,body{height:100%;margin:0;background:#000;color:var(--fg);font-family:'Special Elite','Courier New',monospace;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;cursor:pointer}
+body{display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:100vw;height:100vh;overflow:hidden;container-type:inline-size;background:#000}
+.bg{position:absolute;inset:0;background-size:cover;background-position:50% 50%;background-repeat:no-repeat;opacity:0;filter:contrast(1.16) sepia(.15) brightness(.34);will-change:transform,background-position,opacity}
+#cam{position:absolute;inset:0;animation:weave 1.2s steps(6) infinite}
+#grade{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(10,6,4,.2) 0%,rgba(0,0,0,.88) 80%,#000 100%)}
+#leak{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(circle at 20% 80%,rgba(232,33,20,.75),transparent 58%);mix-blend-mode:screen}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;mix-blend-mode:screen;pointer-events:none}
+#scene{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 7%}
+#sub{position:absolute;left:8%;right:8%;bottom:13%;z-index:6;text-align:center;pointer-events:none}
+#flare{position:absolute;left:-10%;right:-10%;top:50%;height:.45cqw;z-index:5;opacity:0;background:linear-gradient(90deg,transparent,#e5a93c 28%,#fff 50%,#e5a93c 72%,transparent);pointer-events:none}
+.bar{position:absolute;left:0;right:0;height:10.5%;background:#000;z-index:8}.bar.t{top:0}.bar.b{bottom:0}
+#grain{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence baseFrequency='.8' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>")}
+#scr{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:.34;background:linear-gradient(90deg,transparent 24%,rgba(242,236,225,.3) 24.1%,transparent 24.22%,transparent 74%,rgba(242,236,225,.22) 74.1%,transparent 74.2%);background-size:160% 100%;animation:sc .65s steps(4) infinite}
+#vig{position:absolute;inset:0;z-index:7;pointer-events:none;box-shadow:inset 0 0 18cqw rgba(0,0,0,.95)}
+#flick{position:absolute;inset:0;z-index:7;background:#000;opacity:0;pointer-events:none}
+#flash{position:absolute;inset:0;background:#f2ece1;opacity:0;z-index:9;pointer-events:none}
+
+/* Human-crafted Kollywood 3D Mahaan & vintage cinema typography */
+.big{
+  font-family:'Germania One',serif;
+  font-weight:400;
+  font-size:8.6cqw;
+  line-height:1.08;
+  letter-spacing:.045em;
+  text-transform:uppercase;
+  color:#e82114;
+  text-shadow:
+    0 .1cqw 0 #ff8c70,
+    .12cqw .12cqw 0 #8f0800,
+    .24cqw .24cqw 0 #6b0500,
+    .36cqw .36cqw 0 #450300,
+    .5cqw .5cqw 0 #140200,
+    0 .8cqw 1.8cqw rgba(0,0,0,.96);
+}
+.med{
+  font-family:'Cinzel',serif;
+  font-weight:900;
+  font-size:3.8cqw;
+  line-height:1.22;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--fg);
+  text-shadow:.14cqw .14cqw 0 #140200,0 .4cqw 1.2cqw #000;
+}
+.vo{
+  font-family:'Playfair Display',Georgia,serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:3.2cqw;
+  letter-spacing:.02em;
+  line-height:1.4;
+  max-width:82%;
+  color:#f2ece1;
+  text-shadow:0 .25cqw 1.2cqw #000;
+}
+.ylw-sub{
+  font-family:'Playfair Display',Georgia,serif;
+  font-style:italic;
+  font-weight:700;
+  font-size:2.45cqw;
+  line-height:1.35;
+  color:#ffd447;
+  text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 4px 12px rgba(0,0,0,.95);
+}
+.ta-sub{
+  font-family:'Noto Sans Tamil',sans-serif;
+  font-weight:800;
+  font-size:2.7cqw;
+  line-height:1.35;
+  color:#f2ece1;
+  text-shadow:-1.5px -1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px 1.5px 0 #000,0 4px 12px rgba(0,0,0,.95);
+  margin-bottom:.35cqw;
+}
+.ta{
+  font-family:'Noto Sans Tamil',sans-serif;
+  font-weight:800;
+  font-size:4.4cqw;
+  line-height:1.34;
+  margin-top:1.1cqw;
+  color:#e5a93c;
+  text-shadow:.16cqw .16cqw 0 #2a0400,0 .5cqw 1.4cqw #000;
+}
+.sm{
+  font-family:'Special Elite','Courier New',monospace;
+  font-size:1.55cqw;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:#c8bfb0;
+  text-shadow:0 .2cqw .8cqw #000;
+}
+.term{
+  font-family:'Special Elite','Courier New',monospace;
+  font-size:2.1cqw;
+  letter-spacing:.18em;
+  line-height:1.7;
+  color:#e82114;
+  text-align:left;
+  text-shadow:0 0 1.2cqw rgba(232,33,20,.65),0 .2cqw .8cqw #000;
+}
+.gold{color:var(--gold)}
+.red{color:#e82114}
+.line{margin-top:1.2cqw;max-width:88%}
+.pop{animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+.fade{animation:fd 1.1s ease-out}
+.sh{animation:shake .42s}
+
+/* Arched SVG Mahaan Title Lockup inside Post-Credits Scene */
+.mahaan-svg{
+  width:72cqw;
+  max-width:880px;
+  height:auto;
+  overflow:visible;
+  display:block;
+  margin:0 auto;
+}
+
+@keyframes pop{from{transform:scale(1.38);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fd{from{opacity:0;transform:translateY(.6cqw)}to{opacity:1;transform:translateY(0)}}
+@keyframes sc{0%{background-position:0 0}25%{background-position:40% 0}50%{background-position:-30% 0}75%{background-position:70% 0}100%{background-position:10% 0}}
+@keyframes weave{0%,100%{transform:translate(0,0)}33%{transform:translate(.1cqw,-.08cqw)}66%{transform:translate(-.1cqw,.1cqw)}}
+@keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-1cqw,.7cqw)}40%{transform:translate(.85cqw,-.7cqw)}60%{transform:translate(-.6cqw,-.45cqw)}80%{transform:translate(.6cqw,.5cqw)}}
+@keyframes fl{0%{opacity:1;transform:scaleX(.18)}100%{opacity:0;transform:scaleX(1.25)}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cam"><div class="bg" id="b1"></div><div class="bg" id="b2"></div></div>
+  <div id="grade"></div><div id="leak"></div>
+  <canvas id="cv"></canvas>
+  <div id="scene"></div>
+  <div id="sub"></div>
+  <div id="flare"></div>
+  <div class="bar t"></div><div class="bar b"></div>
+  <div id="grain"></div><div id="scr"></div><div id="vig"></div><div id="flick"></div><div id="flash"></div>
+</div>
+<script>
+const IMG=['/assets/teaser/bg1.jpg','/assets/teaser/bg2.jpg'];
+const $=s=>document.querySelector(s),st=$('#stage'),sc=$('#scene'),sb=$('#sub'),fl=$('#flash'),fr=$('#flare'),cv=$('#cv'),cx=cv.getContext('2d'),B=[$('#b1'),$('#b2')];
+B[0].style.backgroundImage='url('+IMG[0]+')';
+B[1].style.backgroundImage='url('+IMG[1]+')';
+
+let A,M,out,T=[],heat=.08,live=false,P=[],drn;
+const at=(t,f)=>T.push(setTimeout(f,t));
+
+function show(h,fade){
+  sc.innerHTML=h;
+  sc.querySelectorAll('.big,.med,.mahaan-svg').forEach(e=>e.classList.add('pop'));
+  if(fade)sc.querySelectorAll('.vo,.term,.sm').forEach(e=>e.classList.add('fade'));
+}
+function sub(h){
+  sb.innerHTML=h?('<div class="fade">'+h+'</div>'):'';
+}
+function shot(n,y0,y1,z0,z1,ms,br){
+  B.forEach((b,i)=>{b.style.opacity=(n&&i==n-1)?1:0});
+  if(!n)return;
+  const b=B[n-1];
+  b.style.transition='none';
+  b.style.backgroundPosition='50% '+y0+'%';
+  b.style.transform='scale('+z0+')';
+  b.style.filter='contrast(1.16) sepia(.15) brightness('+br+')';
+  void b.offsetWidth;
+  b.style.transition='background-position '+ms+'ms linear,transform '+ms+'ms ease-out,opacity .6s ease';
+  b.style.backgroundPosition='50% '+y1+'%';
+  b.style.transform='scale('+z1+')';
+}
+function flash(){
+  fl.style.transition='none';fl.style.opacity=.72;
+  requestAnimationFrame(()=>{fl.style.transition='opacity .48s';fl.style.opacity=0});
+  fr.style.animation='none';void fr.offsetWidth;fr.style.animation='fl .7s ease-out';
+  const l=$('#leak');l.style.transition='none';l.style.opacity=.7;
+  requestAnimationFrame(()=>{l.style.transition='opacity 1s';l.style.opacity=0});
+}
+function shake(){st.classList.remove('sh');void st.offsetWidth;st.classList.add('sh')}
+
+/* ---- WebAudio Kollywood Post-Credits Stinger Score ---- */
+function initA(){
+  if(A)return;
+  const Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return;
+  A=new Ctx();
+  M=A.createGain();
+  const cp=A.createDynamicsCompressor();
+  cp.threshold.value=-14;cp.ratio.value=5;
+  M.connect(cp);cp.connect(A.destination);
+  out=A.createGain();out.connect(M);
+}
+const canPlay=()=>Boolean(A&&A.state==='running');
+const G=()=>{const g=A.createGain();g.connect(out);return g};
+const env=(g,v,d)=>{g.gain.setValueAtTime(v,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d)};
+function kick(v=.9){if(!canPlay())return;const o=A.createOscillator(),g=G();o.frequency.setValueAtTime(145,A.currentTime);o.frequency.exponentialRampToValueAtTime(38,A.currentTime+.26);env(g,v,.36);o.connect(g);o.start();o.stop(A.currentTime+.4)}
+function noise(d,v,f,t='highpass'){if(!canPlay())return;const b=A.createBuffer(1,A.sampleRate*d,A.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=A.createBufferSource(),g=G(),h=A.createBiquadFilter();h.type=t;h.frequency.value=f;s.buffer=b;env(g,v,d);s.connect(h);h.connect(g);s.start()}
+function boom(){if(!canPlay())return;const o=A.createOscillator(),g=G();o.frequency.setValueAtTime(92,A.currentTime);o.frequency.exponentialRampToValueAtTime(25,A.currentTime+1.2);env(g,1.05,1.5);o.connect(g);o.start();o.stop(A.currentTime+1.6);noise(1.0,.5,200,'lowpass')}
+function braam(){if(!canPlay())return;[55,55.6,110,82.4].forEach(f=>{const o=A.createOscillator(),g=G(),l=A.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;l.type='lowpass';l.frequency.setValueAtTime(170,A.currentTime);l.frequency.exponentialRampToValueAtTime(1350,A.currentTime+.85);env(g,.2,2.4);o.connect(l);l.connect(g);o.start();o.stop(A.currentTime+2.5)})}
+function heart(){kick(.55);setTimeout(()=>kick(.38),165)}
+function whistle(){if(!canPlay())return;const o=A.createOscillator(),l=A.createOscillator(),lg=A.createGain(),g=G();o.frequency.setValueAtTime(1900,A.currentTime);o.frequency.linearRampToValueAtTime(2900,A.currentTime+.34);l.frequency.value=22;lg.gain.value=60;l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(.001,A.currentTime);g.gain.linearRampToValueAtTime(.12,A.currentTime+.05);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.58);o.connect(g);o.start();l.start();o.stop(A.currentTime+.62);l.stop(A.currentTime+.62)}
+function hit(){kick(1);boom();noise(.7,.55,300);flash();shake();heat=2.0;setTimeout(()=>heat=1.1,500)}
+
+/* ---- Procedural Fire & Ember Shader ---- */
+function burst(n){const w=cv.width,h=cv.height;for(let i=0;i<n;i++){const a=-Math.PI*(.15+Math.random()*.7),s=6+Math.random()*15;P.push({x:w/2+(Math.random()-.5)*w*.3,y:h*.62,vx:Math.cos(a)*s*.8,vy:Math.sin(a)*s,l:1,r:1+Math.random()*2,b:1})}}
+const FW=120,FH=68,fb=new Float32Array(FW*FH),fcv=document.createElement('canvas');fcv.width=FW;fcv.height=FH;const fx=fcv.getContext('2d'),fi=fx.createImageData(FW,FH);
+function stepFire(){
+  const hh=Math.min(heat,2.2),amp=Math.min(1,hh*.82),tn=Date.now()/260;
+  for(let x=0;x<FW;x++){const m=.55+.45*Math.sin(x*.21+tn)*Math.sin(x*.07-tn*.7);fb[(FH-1)*FW+x]=amp>.02?Math.min(1,(.6+Math.random()*.4)*m*amp*1.2):0}
+  const dec=1/(FH*(.2+hh*.17));
+  for(let y=0;y<FH-1;y++)for(let x=0;x<FW;x++){const v=fb[(y+1)*FW+x],sx=x+((Math.random()*3)|0)-1,xx=sx<0?0:sx>=FW?FW-1:sx;fb[y*FW+xx]=Math.max(0,v-dec*(.4+Math.random()*1.3))}
+  const d=fi.data;
+  for(let i=0;i<FW*FH;i++){const v=fb[i],o=i*4;let r=0,g=0,bl=0,a=0;if(v>=.08){if(v<.3){r=110+v*430;g=8;a=v*3}else if(v<.55){r=255;g=30+(v-.3)*500;a=.88}else if(v<.8){r=255;g=155+(v-.55)*260;bl=20+(v-.55)*240;a=.94}else{r=255;g=235;bl=165;a=1}}d[o]=r;d[o+1]=g;d[o+2]=bl;d[o+3]=Math.min(1,a)*255}
+  fx.putImageData(fi,0,0);
+}
+function loop(){
+  const w=cv.clientWidth,h=cv.clientHeight;
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  cx.clearRect(0,0,w,h);
+  stepFire();
+  cx.globalCompositeOperation='lighter';cx.imageSmoothingEnabled=true;cx.globalAlpha=.88;
+  cx.drawImage(fcv,0,0,w,h);cx.globalAlpha=1;
+  if(Math.random()<heat*.7&&P.length<85)P.push({x:Math.random()*w,y:h*.96,vx:(Math.random()-.5)*2,vy:-(1.5+Math.random()*3.6)*(.7+heat*.4),l:1,r:.7+Math.random()*1.4});
+  P=P.filter(p=>p.l>0&&p.y<h*1.1);cx.lineCap='round';
+  for(const p of P){const ox=p.x,oy=p.y;p.x+=p.vx+(p.b?0:Math.sin(p.y*.03+p.r*9)*.8);p.y+=p.vy;if(p.b){p.vy+=.45;p.vx*=.985}else p.vy*=.995;p.l-=p.b?.014:.012;const a=Math.max(p.l,0)*(.55+Math.random()*.45);cx.strokeStyle='rgba(255,'+(130+a*100|0)+','+(40+a*40|0)+','+a+')';cx.lineWidth=p.r*(w/900);cx.beginPath();cx.moveTo(ox-p.vx*(p.b?1.6:.5),oy-p.vy*(p.b?1.6:.5));cx.lineTo(p.x,p.y);cx.stroke()}
+  $('#flick').style.opacity=live?Math.random()*.05:0;
+  requestAnimationFrame(loop);
+}
+
+/* Arched 3D Crimson MAHAAN SVG Lockup for Final Stinger Frame */
+const MAHAAN_SVG=`<svg viewBox="0 0 860 220" class="mahaan-svg" role="img" aria-label="HACKIT">
+  <defs>
+    <path id="arch" d="M 40 175 Q 430 85 820 175" />
+    <linearGradient id="mgrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9E0803"/>
+      <stop offset="35%" stop-color="#E31B0E"/>
+      <stop offset="68%" stop-color="#FF3B1A"/>
+      <stop offset="92%" stop-color="#B80B04"/>
+      <stop offset="100%" stop-color="#690300"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(430,199) scale(0.964) translate(-430,-175)"><text fill="#080100" stroke="#050000" stroke-width="3.5" font-family="'Germania One',serif" font-size="136" text-anchor="middle"><textPath href="#arch" startOffset="50%">HACKIT</textPath></text></g>
+  <g transform="translate(430,195) scale(0.97) translate(-430,-175)"><text fill="#120200" stroke="#050000" stroke-width="3.5" font-family="'Germania One',serif" font-size="136" text-anchor="middle"><textPath href="#arch" startOffset="50%">HACKIT</textPath></text></g>
+  <g transform="translate(430,191) scale(0.976) translate(-430,-175)"><text fill="#1C0200" stroke="#050000" stroke-width="3.5" font-family="'Germania One',serif" font-size="136" text-anchor="middle"><textPath href="#arch" startOffset="50%">HACKIT</textPath></text></g>
+  <g transform="translate(430,187) scale(0.982) translate(-430,-175)"><text fill="#260300" stroke="#050000" stroke-width="3.5" font-family="'Germania One',serif" font-size="136" text-anchor="middle"><textPath href="#arch" startOffset="50%">HACKIT</textPath></text></g>
+  <g transform="translate(430,183) scale(0.988) translate(-430,-175)"><text fill="#320300" stroke="#050000" stroke-width="3.5" font-family="'Germania One',serif" font-size="136" text-anchor="middle"><textPath href="#arch" startOffset="50%">HACKIT</textPath></text></g>
+  <g transform="translate(430,179) scale(0.994) translate(-430,-175)"><text fill="#400400" stroke="#050000" stroke-width="3.5" font-family="'Germania One',serif" font-size="136" text-anchor="middle"><textPath href="#arch" startOffset="50%">HACKIT</textPath></text></g>
+  <text fill="#5C0300" stroke="#FF2E08" stroke-width="2.6" font-family="'Germania One',serif" font-size="136" text-anchor="middle"><textPath href="#arch" startOffset="50%">HACKIT</textPath></text>
+  <text fill="url(#mgrad)" stroke="#FF6342" stroke-width="0.9" font-family="'Germania One',serif" font-size="136" text-anchor="middle"><textPath href="#arch" startOffset="50%">HACKIT</textPath></text>
+</svg>`;
+
+function stop(){T.forEach(clearTimeout);T=[]}
+
+function runScene(){
+  initA();
+  stop();
+  live=true;
+  heat=.06;
+  show('');
+  sub('');
+  shot(0);
+
+  /* 0.2s - 2.6s: Dark Empty Soundstage After the 24th Hour */
+  at(200,()=>{
+    heart();
+    at(900,heart);
+    shot(1,82,66,1.04,1.14,2400,.22);
+    sub('<div class="ta-sub">“24 மணி நேரம் முடிஞ்சிடுச்சு… எல்லாரும் கதை முடிஞ்சுடுச்சுன்னு நினைச்சாங்க.”</div><div class="ylw-sub">“The 24 hours had passed… everyone thought the story was over.”</div>');
+  });
+
+  /* 2.6s - 4.9s: The Server Room Flickers Back to Life */
+  at(2600,()=>{
+    heart();
+    noise(.08,.35,3200);
+    shot(2,18,36,1.06,1.16,2300,.28);
+    show('<div class="term">&gt; SVCE_DEPT_OF_IT // NIGHT_SERVER<br>&gt; ARCHIVING HACKIT_5.0... DONE.<br>&gt; WARNING: NEW REPOSITORY INITIALIZED_</div>',1);
+    sub('<div class="ta-sub">“ஆனா… இது வெறும் இடைவேளை தான்.”</div><div class="ylw-sub">“But this… was only the interval.”</div>');
+  });
+
+  /* 4.9s - 7.3s: Sequel Dialogue Slam */
+  at(4900,()=>{
+    sub('');
+    hit();
+    braam();
+    burst(55);
+    heat=1.15;
+    shot(1,48,34,1.14,1.32,2400,.52);
+    show('<div class="ta" style="font-size:4.6cqw">இப்போ தான் ஆரம்பம்…</div><div class="big line" style="font-size:6.4cqw">“ORU EDITION MUDINJA… ADUTHA EDITION INNUM PERUSA VARUM!”</div>');
+  });
+
+  /* 7.3s - 9.1s: 3-Beat Rapid Cut Montage */
+  at(7300,()=>{
+    hit();
+    shot(2,20,38,1.16,1.3,600,.62);
+    show('<div class="big" style="font-size:9.2cqw">BIGGER STAGE.</div>');
+  });
+  at(7900,()=>{
+    hit();
+    shot(1,70,52,1.16,1.3,600,.62);
+    show('<div class="big" style="font-size:9.2cqw;color:#e5a93c">FIERCER CODE.</div>');
+  });
+  at(8500,()=>{
+    hit();
+    whistle();
+    shot(2,60,78,1.16,1.3,600,.65);
+    show('<div class="big red" style="font-size:9.2cqw">THE NEXT REEL.</div>');
+  });
+
+  /* 9.1s - 10.2s: Pitch-Black Silence Before Final Title Slam */
+  at(9100,()=>{
+    shot(0);
+    show('');
+    sub('');
+    heat=.12;
+    heart();
+  });
+
+  /* 10.2s onwards: Final Post-Credits Stinger Card — HACKIT WILL RETURN IN 2027 */
+  at(10200,()=>{
+    shot(2,35,55,1.22,1.0,5500,.44);
+    hit();
+    braam();
+    whistle();
+    burst(110);
+    heat=1.55;
+    live=false;
+    show(
+      MAHAAN_SVG +
+      '<div class="med line" style="font-size:4.2cqw;letter-spacing:.26em;color:#f2ece1;border-top:.15cqw solid rgba(229,169,60,.5);border-bottom:.15cqw solid rgba(229,169,60,.5);padding:.7cqw 3cqw;margin-top:.6cqw">WILL RETURN IN <span class="red">2027</span></div>' +
+      '<div class="ta" style="font-size:3.2cqw;margin-top:1.1cqw">கோட் பண்ற நேரம்… மீண்டும் சினிமா ஆகும்.</div>' +
+      '<div class="sm line" style="font-size:1.45cqw;letter-spacing:.32em;margin-top:1.3cqw;color:#e5a93c">DEPARTMENT OF INFORMATION TECHNOLOGY · SVCE &nbsp;·&nbsp; AIT · CSI SVCE · CYBER NOVA</div>'
+    );
+  });
+}
+
+/* Replay with audio on click or when parent sends PLAY_POST_CREDITS */
+window.addEventListener('click',()=>{
+  initA();
+  if(A&&A.state==='suspended')A.resume();
+  runScene();
+});
+window.addEventListener('message',(e)=>{
+  if(e.data&&e.data.type==='PLAY_POST_CREDITS'){
+    runScene();
+  }
+});
+
+loop();
+if(document.fonts&&document.fonts.ready){
+  Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,300))]).then(runScene);
+}else{
+  setTimeout(runScene,150);
+}
+</script>
+</body>
+</html>

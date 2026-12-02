@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HACKIT 5.0 – Official Teaser</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Germania+One&family=Noto+Sans+Tamil:wght@800&family=Playfair+Display:ital,wght@0,700;1,600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050404;--fg:#f2ece1;--gold:#e5a93c;--red:#d91b11;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050404;--fg:#f2ece1}}
+:root[data-theme="dark"]{--bg:#050404;--fg:#f2ece1}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:'Special Elite','Courier New',monospace;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:#000}
+.bg{position:absolute;inset:0;background-size:100% auto;background-repeat:no-repeat;opacity:0;filter:contrast(1.14) sepia(.15) brightness(.38);will-change:transform,background-position}
+#cam{position:absolute;inset:0;animation:weave 1.1s steps(6) infinite}
+#grade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(10,8,6,.35),rgba(0,0,0,0) 40%,rgba(90,20,0,.35))}
+#leak{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(circle at 85% 20%,rgba(235,110,20,.75),transparent 55%);mix-blend-mode:screen}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;mix-blend-mode:screen;pointer-events:none}
+#scene{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 7%}
+#flare{position:absolute;left:-10%;right:-10%;top:50%;height:.45cqw;z-index:5;opacity:0;background:linear-gradient(90deg,transparent,#e5a93c 30%,#fff 50%,#e5a93c 70%,transparent);pointer-events:none}
+.bar{position:absolute;left:0;right:0;height:9%;background:#000;z-index:8}.bar.t{top:0}.bar.b{bottom:0}
+#grain{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence baseFrequency='.8' numOctaves='2'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>")}
+#scr{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:.38;background:linear-gradient(90deg,transparent 22%,rgba(242,236,225,.35) 22.1%,transparent 22.25%,transparent 71%,rgba(242,236,225,.25) 71.1%,transparent 71.2%);background-size:160% 100%;animation:sc .6s steps(4) infinite}
+#vig{position:absolute;inset:0;z-index:7;pointer-events:none;box-shadow:inset 0 0 20cqw rgba(0,0,0,.92)}
+#flick{position:absolute;inset:0;z-index:7;background:#000;opacity:0;pointer-events:none}
+#flash{position:absolute;inset:0;background:#f2ece1;opacity:0;z-index:9;pointer-events:none}
+
+/* Human-crafted Kollywood 3D Mahaan & vintage cinema serif typography */
+.big{
+  font-family:'Germania One',serif;
+  font-weight:400;
+  font-size:10.2cqw;
+  line-height:1.08;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:#e82114;
+  text-shadow:
+    0 .1cqw 0 #ff8c70,
+    .12cqw .12cqw 0 #8f0800,
+    .24cqw .24cqw 0 #6b0500,
+    .36cqw .36cqw 0 #450300,
+    .5cqw .5cqw 0 #140200,
+    0 .8cqw 1.8cqw rgba(0,0,0,.95);
+}
+.med{
+  font-family:'Cinzel','Playfair Display',serif;
+  font-weight:900;
+  font-size:4.2cqw;
+  line-height:1.2;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--fg);
+  text-shadow:.15cqw .15cqw 0 #140200,0 .4cqw 1.2cqw #000;
+}
+.vo{
+  font-family:'Playfair Display',Georgia,serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:3.8cqw;
+  letter-spacing:.02em;
+  line-height:1.38;
+  max-width:82%;
+  color:#f2ece1;
+  text-shadow:0 .25cqw 1.2cqw #000;
+}
+.ta{
+  font-family:'Noto Sans Tamil',sans-serif;
+  font-weight:800;
+  font-size:5.8cqw;
+  line-height:1.34;
+  margin-top:1.2cqw;
+  color:#e5a93c;
+  text-shadow:.18cqw .18cqw 0 #2a0400,0 .5cqw 1.4cqw #000;
+}
+.sm{
+  font-family:'Special Elite','Courier New',monospace;
+  font-size:1.85cqw;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:#d8cfc0;
+  text-shadow:0 .2cqw .8cqw #000;
+}
+.gold{color:var(--gold)}
+.red{color:#e82114}
+.line{margin-top:1.3cqw;max-width:88%}
+.pop{animation:pop .26s cubic-bezier(.2,1.4,.4,1)}
+.fade{animation:fd .95s ease-out}
+.fire{
+  color:#e82114;
+  text-shadow:
+    0 .1cqw 0 #ff9478,
+    .14cqw .14cqw 0 #990900,
+    .28cqw .28cqw 0 #700600,
+    .42cqw .42cqw 0 #470300,
+    .56cqw .56cqw 0 #1a0200,
+    0 .9cqw 2cqw rgba(0,0,0,.96);
+}
+.hz{letter-spacing:.05em}
+.title{
+  font-family:'Germania One',serif;
+  font-size:15cqw;
+  letter-spacing:.05em;
+  color:#e82114;
+}
+.clock{
+  font-family:'Germania One',serif;
+  font-size:13cqw;
+  color:#e82114;
+  text-shadow:.15cqw .15cqw 0 #700600,.35cqw .35cqw 0 #1a0200,0 .6cqw 2cqw rgba(0,0,0,.95);
+  font-variant-numeric:tabular-nums;
+}
+.sh{animation:shake .4s}
+@keyframes pop{from{transform:scale(1.42);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fd{from{opacity:0;transform:translateY(.5cqw)}to{opacity:1;transform:translateY(0)}}
+@keyframes sc{0%{background-position:0 0}25%{background-position:40% 0}50%{background-position:-30% 0}75%{background-position:70% 0}100%{background-position:10% 0}}
+@keyframes weave{0%,100%{transform:translate(0,0)}33%{transform:translate(.1cqw,-.08cqw)}66%{transform:translate(-.1cqw,.1cqw)}}
+@keyframes shake{0%,100%{transform:translate(0)}20%{transform:translate(-1cqw,.7cqw)}40%{transform:translate(.85cqw,-.7cqw)}60%{transform:translate(-.6cqw,-.45cqw)}80%{transform:translate(.6cqw,.5cqw)}}
+@keyframes fl{0%{opacity:1;transform:scaleX(.2)}100%{opacity:0;transform:scaleX(1.2)}}
+
+/* Vintage Indian CBFC Censor Certificate */
+.cp{position:relative;width:80cqw;height:45cqw;background:radial-gradient(circle at 30% 20%,#f3f0e4,#dcd7c4);color:#1a1814;font-family:'Special Elite','Courier New',monospace;font-size:1.08cqw;line-height:1.3;text-align:left;padding:2.6cqw 3.4cqw;box-sizing:border-box;text-shadow:none;animation:cflick .65s steps(1) 1;box-shadow:0 0 6cqw rgba(0,0,0,.65)}
+.cp .pf{position:absolute;background:radial-gradient(circle,#151515 34%,transparent 37%);background-size:1.9cqw 1.9cqw}
+.pf.t,.pf.b{left:0;right:0;height:1.9cqw;background-repeat:repeat-x}.pf.t{top:.3cqw}.pf.b{bottom:.3cqw}
+.pf.l,.pf.r{top:0;bottom:0;width:1.9cqw;background-repeat:repeat-y}.pf.l{left:.3cqw}.pf.r{right:.3cqw}
+.cp .r1{display:flex;justify-content:space-between;font-size:.95cqw}
+.cp .hd{display:flex;align-items:center;justify-content:center;gap:2cqw;margin:.4cqw 0 .8cqw}
+.cp .hd svg{width:6cqw;height:6cqw}.cp h1{margin:.1cqw 0;text-align:center;font-weight:400;font-size:2.15cqw;font-family:'Special Elite',monospace}
+.cp .tm{font-family:'Noto Sans Tamil',sans-serif;font-weight:800;font-size:1.7cqw;text-align:center}.cp .s1{text-align:center;font-size:.9cqw}
+.cp .mid{display:grid;grid-template-columns:1.55fr 1fr;gap:2cqw;margin:.6cqw 0}.cp .mid p{margin:.25cqw 0}.cp b{font-weight:400;border-bottom:.1cqw solid #333}
+.cp .bs{text-align:center;font-family:'Germania One',serif;font-size:9cqw;line-height:1;letter-spacing:.04em;color:#1a1814}
+.cp .bs small{display:block;font-family:'Special Elite',monospace;font-size:1cqw;color:#151515;letter-spacing:.2em;margin-top:.3cqw}
+.cp .nm{display:grid;grid-template-columns:1fr 1fr;gap:0 2cqw;margin:.5cqw 0 .6cqw 1.4cqw}
+.cp .sg{display:flex;justify-content:space-between;align-items:flex-end;margin-top:.5cqw}.cp .sg svg{width:16cqw;height:5.5cqw}
+.cp .sg path{fill:none;stroke:#1d2a6b;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;animation:sgn 1s ease-out .7s forwards}
+.ps{position:absolute;right:9%;top:40%;border:.45cqw solid #c1121f;color:#c1121f;font-family:'Germania One',serif;font-size:4.8cqw;letter-spacing:.08em;padding:.15cqw 1.6cqw;transform:rotate(-12deg) scale(2.6);opacity:0;mix-blend-mode:multiply}
+.ps.on{animation:stamp .2s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes stamp{to{opacity:.92;transform:rotate(-12deg) scale(1)}}
+@keyframes sgn{to{stroke-dashoffset:0}}
+@keyframes cflick{0%{opacity:0}12%{opacity:1}24%{opacity:.3}36%,100%{opacity:1}}
+
+/* Acrylic Production Clapboard Slate */
+.clp{width:54cqw}.stk{height:5.4cqw;border:.3cqw solid #111;box-sizing:border-box;background:repeating-linear-gradient(115deg,#f2ece1 0 3.2cqw,#111 3.2cqw 6.4cqw)}
+.stk.b2{background:repeating-linear-gradient(115deg,#111 0 3.2cqw,#f2ece1 3.2cqw 6.4cqw)}
+.arm{transform-origin:0% 100%;transform:rotate(-22deg);transition:transform .08s ease-in}.arm.on{transform:rotate(0)}
+.sl{background:#12100e;border:.3cqw solid #f2ece1;padding:1cqw 1.8cqw;text-align:left;font-family:'Special Elite',monospace;color:#f2ece1;font-size:1.9cqw;letter-spacing:.08em;text-shadow:none}
+.sl div{display:flex;gap:1.4cqw;align-items:center;border-bottom:.12cqw solid #ffffff33;padding:.35cqw 0}.sl span{color:#b8afa0;font-size:1.3cqw;min-width:9cqw}.sl b{font-family:'Germania One',serif;font-weight:400;font-size:2.3cqw;color:#e5a93c;border:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="cam"><div class="bg" id="b1"></div><div class="bg" id="b2"></div></div>
+  <div id="grade"></div><div id="leak"></div>
+  <canvas id="cv"></canvas>
+  <div id="scene"></div>
+  <div id="flare"></div>
+  <div class="bar t"></div><div class="bar b"></div>
+  <div id="grain"></div><div id="scr"></div><div id="vig"></div><div id="flick"></div><div id="flash"></div>
+</div>
+<script>
+const IMG=['/assets/teaser/bg1.jpg','/assets/teaser/bg2.jpg'];
+const DLG={
+  h1:'“Deadline-a paathu bayappadura aalu naan illa.”',
+  v3:'“Appo… 24 mani neram-la yaar jeikkaraanga-nu paakalaam.”',
+  h2:'“Paakalaam… jeikkarathu en team thaan.”',
+  p1:'“NAAN LATE-A VANDHAALUM… LATEST-A THAAN VARUVEN!”',
+  p2:'“IDHU HACKATHON ILLA… POAR!”',
+  vl:'“Deadline-oda velaiyaattu… unga laptop-la mudiyum.”',
+  v1:'“Oru kaalathula… cinema-vae namma ooru-oda moochu.”',
+  v2:'“Ippo… adhu namma campus-kku vandhuruchu.”',
+  hero:'“BUG-A PAATHU NAAN BAYAPPADA MAATEN… BUG THAAN ENNAI PAATHU ODANUM!”',
+  crowd:'“Idea irukka? Team irukka? Appo kalambu… stage ready!”'
+};
+const $=s=>document.querySelector(s),st=$('#stage'),sc=$('#scene'),fl=$('#flash'),fr=$('#flare'),cv=$('#cv'),cx=cv.getContext('2d'),B=[$('#b1'),$('#b2')];
+B[0].style.backgroundImage='url('+IMG[0]+')';B[1].style.backgroundImage='url('+IMG[1]+')';
+let A,M,out,T=[],clk,heat=.2,live=false,P=[],drn,muted=false;
+const at=(t,f)=>T.push(setTimeout(f,t));
+function show(h,fade){sc.innerHTML=h;sc.querySelectorAll('.big,.med').forEach(e=>e.classList.add('pop'));if(fade)sc.querySelectorAll('.vo').forEach(e=>e.classList.add('fade'))}
+function shot(n,y0,y1,z0,z1,ms,br){B.forEach((b,i)=>{b.style.opacity=(n&&i==n-1)?1:0});if(!n)return;const b=B[n-1];b.style.transition='none';b.style.backgroundPosition='50% '+y0+'%';b.style.transform='scale('+z0+')';b.style.filter='contrast(1.14) sepia(.15) brightness('+br+')';void b.offsetWidth;b.style.transition='background-position '+ms+'ms linear,transform '+ms+'ms ease-out';b.style.backgroundPosition='50% '+y1+'%';b.style.transform='scale('+z1+')'}
+function flash(){fl.style.transition='none';fl.style.opacity=.72;requestAnimationFrame(()=>{fl.style.transition='opacity .45s';fl.style.opacity=0});fr.style.animation='none';void fr.offsetWidth;fr.style.animation='fl .65s ease-out';const l=$('#leak');l.style.transition='none';l.style.opacity=.65;requestAnimationFrame(()=>{l.style.transition='opacity .9s';l.style.opacity=0})}
+function shake(){st.classList.remove('sh');void st.offsetWidth;st.classList.add('sh')}
+
+/* ---- audio: trailer sound design ---- */
+function initA(){if(A)return;A=new (window.AudioContext||window.webkitAudioContext)();M=A.createGain();const cp=A.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=5;M.connect(cp);cp.connect(A.destination);out=A.createGain();out.connect(M);const c=A.createConvolver(),n=A.sampleRate*2.2,b=A.createBuffer(2,n,A.sampleRate);for(let k=0;k<2;k++){const d=b.getChannelData(k);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.4)}c.buffer=b;const w=A.createGain();w.gain.value=.35;out.connect(c);c.connect(w);w.connect(M)}
+const G=()=>{const g=A.createGain();g.connect(out);return g};
+const env=(g,v,d)=>{g.gain.setValueAtTime(v,A.currentTime);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+d)};
+function kick(v=.9){const o=A.createOscillator(),g=G();o.frequency.setValueAtTime(150,A.currentTime);o.frequency.exponentialRampToValueAtTime(40,A.currentTime+.25);env(g,v,.35);o.connect(g);o.start();o.stop(A.currentTime+.4)}
+function noise(d,v,f,t='highpass'){const b=A.createBuffer(1,A.sampleRate*d,A.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=A.createBufferSource(),g=G(),h=A.createBiquadFilter();h.type=t;h.frequency.value=f;s.buffer=b;env(g,v,d);s.connect(h);h.connect(g);s.start()}
+function boom(){const o=A.createOscillator(),g=G();o.frequency.setValueAtTime(95,A.currentTime);o.frequency.exponentialRampToValueAtTime(26,A.currentTime+1.1);env(g,1.05,1.4);o.connect(g);o.start();o.stop(A.currentTime+1.5);noise(1.0,.5,200,'lowpass')}
+function braam(){[55,55.6,110,82.4].forEach(f=>{const o=A.createOscillator(),g=G(),l=A.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;l.type='lowpass';l.frequency.setValueAtTime(180,A.currentTime);l.frequency.exponentialRampToValueAtTime(1400,A.currentTime+.8);env(g,.2,2.2);o.connect(l);l.connect(g);o.start();o.stop(A.currentTime+2.3)})}
+function swell(d){const b=A.createBuffer(1,A.sampleRate*d,A.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=A.createBufferSource(),f=A.createBiquadFilter(),g=G();f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(300,A.currentTime);f.frequency.exponentialRampToValueAtTime(7000,A.currentTime+d);g.gain.setValueAtTime(.001,A.currentTime);g.gain.exponentialRampToValueAtTime(.52,A.currentTime+d);g.gain.linearRampToValueAtTime(0,A.currentTime+d+.04);s.buffer=b;s.connect(f);f.connect(g);s.start()}
+function heart(){kick(.55);setTimeout(()=>kick(.4),160)}
+function whistle(){const o=A.createOscillator(),l=A.createOscillator(),lg=A.createGain(),g=G();o.frequency.setValueAtTime(1900,A.currentTime);o.frequency.linearRampToValueAtTime(2900,A.currentTime+.32);l.frequency.value=22;lg.gain.value=60;l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(.001,A.currentTime);g.gain.linearRampToValueAtTime(.13,A.currentTime+.05);g.gain.exponentialRampToValueAtTime(.001,A.currentTime+.55);o.connect(g);o.start();l.start();o.stop(A.currentTime+.6);l.stop(A.currentTime+.6)}
+function drone(){const g=G();g.gain.setValueAtTime(.001,A.currentTime);g.gain.linearRampToValueAtTime(.08,A.currentTime+2.5);drn=[55,82.4,110.5].map(f=>{const o=A.createOscillator();o.frequency.value=f;o.connect(g);o.start();return o});drn.g=g}
+function undrone(){if(drn){drn.g.gain.linearRampToValueAtTime(0,A.currentTime+.9);const d=drn;setTimeout(()=>d.forEach(o=>o.stop()),1000);drn=null}}
+function hit(){kick(1);boom();noise(.7,.55,300);flash();shake();heat=2.1;setTimeout(()=>heat=1,450)}
+let mus;
+function newMus(){if(mus){const m=mus;m.gain.setTargetAtTime(0,A.currentTime,.08);setTimeout(()=>m.disconnect(),600)}mus=A.createGain();mus.gain.value=.85;mus.connect(out)}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function tone(ty,f,t,d,v,o={}){const os=A.createOscillator(),g=A.createGain(),l=A.createBiquadFilter();os.type=ty;os.frequency.setValueAtTime(o.f0||f,t);if(o.f0)os.frequency.exponentialRampToValueAtTime(f,t+(o.sl||.06));os.detune.value=o.dt||0;l.type=o.ft||'lowpass';l.frequency.setValueAtTime(o.fc||2000,t);if(o.fe)l.frequency.exponentialRampToValueAtTime(o.fe,t+d);l.Q.value=o.q||1;const a=o.a||.005;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(l);l.connect(g);g.connect(mus);if(o.vib){const lf=A.createOscillator(),lg=A.createGain();lf.frequency.value=o.vib;lg.gain.value=f*.012;lf.connect(lg);lg.connect(os.frequency);lf.start(t);lf.stop(t+d+.05)}os.start(t);os.stop(t+d+.05)}
+function choir(t,ch,d,v=.06){ch.forEach(f=>{tone('sawtooth',f,t,d,v,{ft:'bandpass',fc:900,q:4,a:d*.35,vib:5});tone('sawtooth',f*2,t,d,v*.6,{ft:'bandpass',fc:1700,q:5,a:d*.35,vib:5})})}
+const DM=[146.8,174.6,220,293.7],EB=[155.6,196,233.1,311.1];
+function burst(n){const w=cv.width,h=cv.height;for(let i=0;i<n;i++){const a=-Math.PI*(.15+Math.random()*.7),s=6+Math.random()*15;P.push({x:w/2+(Math.random()-.5)*w*.3,y:h*.6,vx:Math.cos(a)*s*.8,vy:Math.sin(a)*s,l:1,r:1+Math.random()*2,b:1})}}
+const FW=128,FH=72,fb=new Float32Array(FW*FH),fcv=document.createElement('canvas');fcv.width=FW;fcv.height=FH;const fx=fcv.getContext('2d'),fi=fx.createImageData(FW,FH);
+function stepFire(){const hh=Math.min(heat,2.2),amp=Math.min(1,hh*.82),tn=Date.now()/260;
+for(let x=0;x<FW;x++){const m=.55+.45*Math.sin(x*.21+tn)*Math.sin(x*.07-tn*.7);fb[(FH-1)*FW+x]=amp>.02?Math.min(1,(.6+Math.random()*.4)*m*amp*1.22):0}
+const dec=1/(FH*(.2+hh*.17));
+for(let y=0;y<FH-1;y++)for(let x=0;x<FW;x++){const v=fb[(y+1)*FW+x],sx=x+((Math.random()*3)|0)-1,xx=sx<0?0:sx>=FW?FW-1:sx;fb[y*FW+xx]=Math.max(0,v-dec*(.4+Math.random()*1.3))}
+const d=fi.data;for(let i=0;i<FW*FH;i++){const v=fb[i],o=i*4;let r=0,g=0,bl=0,a=0;if(v>=.08){if(v<.3){r=110+v*430;g=8;a=v*3}else if(v<.55){r=255;g=30+(v-.3)*500;a=.88}else if(v<.8){r=255;g=155+(v-.55)*260;bl=20+(v-.55)*240;a=.94}else{r=255;g=235;bl=165;a=1}}d[o]=r;d[o+1]=g;d[o+2]=bl;d[o+3]=Math.min(1,a)*255}
+fx.putImageData(fi,0,0)}
+function loop(){const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}cx.clearRect(0,0,w,h);stepFire();cx.globalCompositeOperation='lighter';cx.imageSmoothingEnabled=true;cx.globalAlpha=.9;cx.drawImage(fcv,0,0,w,h);cx.globalAlpha=1;
+if(Math.random()<heat*.75&&P.length<90)P.push({x:Math.random()*w,y:h*.96,vx:(Math.random()-.5)*2,vy:-(1.5+Math.random()*3.8)*(.7+heat*.4),l:1,r:.7+Math.random()*1.4});
+P=P.filter(p=>p.l>0&&p.y<h*1.1);cx.lineCap='round';for(const p of P){const ox=p.x,oy=p.y;p.x+=p.vx+(p.b?0:Math.sin(p.y*.03+p.r*9)*.8);p.y+=p.vy;if(p.b){p.vy+=.45;p.vx*=.985}else p.vy*=.995;p.l-=p.b?.014:.012;const a=Math.max(p.l,0)*(.55+Math.random()*.45);cx.strokeStyle='rgba(255,'+(130+a*100|0)+','+(40+a*40|0)+','+a+')';cx.lineWidth=p.r*(w/900);cx.beginPath();cx.moveTo(ox-p.vx*(p.b?1.6:.5),oy-p.vy*(p.b?1.6:.5));cx.lineTo(p.x,p.y);cx.stroke()}
+$('#flick').style.opacity=live?Math.random()*.05:0;requestAnimationFrame(loop)}
+
+let NB;function nbuf(){if(!NB){NB=A.createBuffer(1,A.sampleRate*1.5,A.sampleRate);const x=NB.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1}return NB}
+function nz(t,d,v,ft,fc,q=.8){const s=A.createBufferSource(),f=A.createBiquadFilter(),g=A.createGain();s.buffer=nbuf();f.type=ft;f.frequency.value=fc;f.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(f);f.connect(g);g.connect(mus);s.start(t,Math.random()*.5,d+.02)}
+function kick2(t,v=.9){const o=A.createOscillator(),g=A.createGain();o.frequency.setValueAtTime(135,t);o.frequency.exponentialRampToValueAtTime(42,t+.14);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(mus);o.start(t);o.stop(t+.32);nz(t,.02,v*.4,'highpass',2500)}
+function snare(t,v=.6){nz(t,.2,v,'bandpass',1900,.7);tone('triangle',190,t,.12,v*.5,{f0:290,fc:1500})}
+function hat(t,v=.15,op){nz(t,op?.2:.04,v,'highpass',7500)}
+function tom(t,f,v=.7){tone('sine',f,t,.5,v,{f0:f*1.6,sl:.12,fc:400})}
+function roll(t,n,g0,g1,v){let x=t;for(let i=0;i<n;i++){snare(x,v*(.35+.65*i/n));x+=g0+(g1-g0)*i/n}}
+function stab(t,ch,d=.45,v=.13){ch.forEach(f=>{tone('sawtooth',f,t,d,v,{fc:1900,fe:480,a:.02,dt:Math.random()*10-5});tone('sawtooth',f/2,t,d,v*.7,{fc:900,a:.02})})}
+function bass(t,f,d,v=.4){tone('sine',f,t,d,v,{f0:f*1.4,sl:.04,fc:260});tone('sawtooth',f,t,d,v*.35,{fc:420,fe:150})}
+function pad(t,ch,d,v=.05){ch.forEach(f=>[-8,8].forEach(dt=>tone('sawtooth',f,t,d,v,{fc:1300,fe:600,a:d*.45,dt})))}
+function bell(t,f,d,v=.1){tone('sine',f,t,d,v,{fc:7000,a:.004});tone('sine',f*2.01,t,d*.6,v*.35,{fc:7000,a:.004});tone('triangle',f*3,t,d*.3,v*.2,{fc:6000,a:.004})}
+function vln(t,f,d,v=.07){tone('sawtooth',f,t,d,v,{fc:2600,a:.07,vib:5.5});tone('sawtooth',f*1.004,t,d,v*.6,{fc:2200,a:.09,vib:5})}
+const HK=[[0,74,3],[4,77,3],[8,76,3],[12,69,4],[16,74,2],[18,77,2],[20,81,4],[26,79,2],[28,77,2],[30,76,2]];
+const AM=[0,7,12,15,12,7,12,15,0,7,12,15,19,15,12,7],AJ=[0,7,12,16,12,7,12,16,0,7,12,16,19,16,12,7];
+function groove(t0,bars,bpm,o={}){const s=60/128/4,RT=[146.8,116.5,98,110],BR=[73.4,58.3,49,55];
+for(let b=0;b<bars;b++){const t=t0+b*16*s,r=b%4,rt=RT[r],iv=r==1?AJ:AM;
+[0,7,10].forEach(i=>kick2(t+i*s,.85));snare(t+8*s,.65);
+for(let i=0;i<16;i+=2)hat(t+i*s,i%4==0?.1:.18,0);hat(t+14*s,.12);hat(t+15*s,.1);hat(t+6*s,.12,1);
+[[0,6],[7,2],[10,3],[13,3]].forEach(([i,d],k)=>bass(t+i*s,[BR[r],BR[r],BR[r]*1.19,BR[r]*.89][k],d*s,.36));
+for(let i=0;i<16;i++)tone('sawtooth',rt*Math.pow(2,iv[i]/12),t+i*s,s*.85,i%4==0?.055:.034,{fc:2600,fe:380,a:.003});
+if(o.pad)pad(t,[rt/2,rt*Math.pow(2,(r==1?4:3)/12),rt],16*s,.045);
+if(r==3){roll(t+8*s,8,s,s*.45,.6);tom(t+14*s,98,.7)}
+if(b%4==0&&b>0)tom(t,73.4,.8);if(o.oct){stab(t,[rt,rt*1.5,rt*2],s*3,.09);if(b%4==0)nz(t,1.4,.18,'highpass',5000)}
+if(o.lead&&b%2==0)HK.forEach(([i,m,d])=>{const f=mf(m+(o.oct||0)-12);bell(t+i*s,f,d*s*1.6,.12);if(o.oct)vln(t+i*s,f,d*s*.95,.06)})}}
+function uw(t0,dur,i0,i1){let t=t0,gap=1.05;
+for(let k=0;t<t0+dur;k++){const p=(t-t0)/dur,I=i0+(i1-i0)*p;bass(t,[55,55,58.3,49][k%4],.55,.08+.38*I);if(p>.35)hat(t+gap/2,.03+.1*I);if(p>.6&&k%2==0)snare(t+gap*.75,.1+.25*I);gap=1.05-.5*p;t+=gap}
+[1174.7,1244.5].forEach((f,j)=>tone('sawtooth',f,t0,dur,.015+.03*i1,{fc:2200,a:dur*.9,vib:5.5,dt:j*6}));
+[146.8,138.6,130.8,123.5,116.5].forEach((f,j)=>tone('sawtooth',f,t0+j*dur/5,dur/5*1.1,.05+.05*i1,{fc:900,a:dur/5*.5,vib:5}));
+[74,77,76,74,69].forEach((m,j)=>bell(t0+dur*(.12+j*.17),mf(m-12),2.2,.05+.05*i1))}
+function stop(){T.forEach(clearTimeout);T=[];clearInterval(clk)}
+function ending(){stop();undrone();newMus();heat=.8;live=false;shot(2,35,55,1.15,1.0,3600,.48);
+show('<div class="sm" style="font-size:1.8cqw;letter-spacing:.28em">Department of Information Technology</div><div class="sm gold" style="font-size:1.7cqw;letter-spacing:.32em;margin-bottom:.6cqw">proudly presents</div><div class="big title fire hz" style="font-size:12cqw">HACKIT 5.0</div><div class="med gold line" style="font-size:3.5cqw">KOLLYWOOD <span class="red">×</span> HACKATHON</div><div class="sm line" style="font-size:1.85cqw;margin-top:1cqw">24-Hour National-Level Hackathon · Sri Venkateswara College of Engineering</div><div class="sm line" style="font-size:1.65cqw;letter-spacing:.3em;margin-top:1.2cqw">organised by</div><div class="med" style="font-size:3cqw;color:#e5a93c">AIT · CSI SVCE · CYBER NOVA</div>');
+hit();whistle();burst(85);heat=1.5;stab(A.currentTime,DM,2.5,.18);stab(A.currentTime,DM.map(f=>f*2),2.5,.12);choir(A.currentTime,[146.8,220,293.7,440],3.2,.07);tone('sine',36,A.currentTime,2.5,.9,{fc:200});setTimeout(()=>{if(mus)mus.gain.setTargetAtTime(0,A.currentTime,.9)},2400);setTimeout(()=>{window.parent.postMessage({type:'HACKIT_TRAILER_DONE'},'*')},3600)}
+
+const CERT=`<div class="cp"><i class="pf t"></i><i class="pf b"></i><i class="pf l"></i><i class="pf r"></i>
+<div class="r1"><span>FORM HACK-A</span><span>See. Rule 24 (hrs)</span></div>
+<div class="hd"><svg viewBox="0 0 40 40" fill="none" stroke="#1a1814" stroke-width="1.6"><circle cx="20" cy="20" r="17"/><rect x="12" y="12" width="16" height="16" rx="2"/><path d="M16 8v4M24 8v4M16 28v4M24 28v4M8 16h4M8 24h4M28 16h4M28 24h4"/><path d="M17 17l-3 3 3 3M23 17l3 3-3 3"/></svg><div><div class="tm">மத்திய கோட் சான்றிதழ் வாரியம்</div><h1>CENTRAL BOARD OF <u>CODE</u> CERTIFICATION</h1><div class="s1">THIS CERTIFICATE IS VALID FOR HACKATHONS ONLY</div></div></div>
+<div class="mid"><div><p>Certificate No. <b>HACK/5.0/SVCE/IT</b></p><p>Category <b>C / A</b></p><p>Film <b>HACKIT 5.0 (EASTMANCOLOR)</b></p><p>Format <b>24-HOUR LIVE BUILD</b></p><p>Length <b>24 HRS</b> &nbsp; Reels <b>06</b> &nbsp; <b>*PASSED BY ALL JUDGES*</b></p></div><div class="bs">C/A<small>CODERS APPROVED</small></div></div>
+<div>After examination of the film by the members of the Examining Committee, and on its recommendations, the Board hereby certifies that the film is fit for unrestricted public exhibition — for coders only:</div>
+<div class="nm"><span>1. SMT. DEBUG DEVI</span><span>2. SHRI. SYNTAX ERROR</span><span>3. SMT. PULL REQUEST</span><span>4. SHRI. DEADLINE KUMAR</span><span>5. SHRI. COMMIT MANI, EXAMINING OFFICER</span></div>
+<div>Applicant <b>DEPT. OF INFORMATION TECHNOLOGY, SVCE</b> &nbsp; Producer <b>AIT · CSI SVCE · CYBER NOVA</b></div>
+<div class="sg"><span>Further certified that all builds are original prototypes.</span><span style="text-align:center"><svg viewBox="0 0 100 40"><path d="M3 30C14 4 20 38 32 12S48 36 58 14 74 32 96 8"/></svg><br>(CHAIRMAN, HACKIT BOARD)</span></div>
+<div class="ps" id="ps">PASSED</div></div>`;
+
+const SLATE=`<div class="clp"><div class="arm" id="arm"><div class="stk"></div></div><div class="stk b2" style="height:3.4cqw"></div><div class="sl"><div><span>PROD.</span><b>HACKIT 5.0</b></div><div><span>ROLL</span><b>05</b><span>SCENE</span><b>01</b><span>TAKE</span><b>01</b></div><div><span>DIRECTOR</span><b>SVCE · DEPT. OF IT</b></div><div><span>CAMERA</span><b>24 HRS · NON-STOP</b></div><div><span>UNIT</span><b>AIT · CSI · CYBER NOVA</b></div></div></div>`;
+
+function beep(){const o=A.createOscillator(),g=G();o.frequency.value=1000;env(g,.15,.2);o.connect(g);o.start();o.stop(A.currentTime+.22)}
+function run(){initA();M.gain.value=muted?0:1;stop();undrone();newMus();live=true;heat=.15;show('');shot(0);
+/* 0.0s - 2.8s: Censor Certificate & Stamp */
+at(100,()=>{shot(0);show(CERT);for(let i=0;i<6;i++)at(200+i*180,()=>noise(.02,.28,3500))});
+at(1800,()=>{$('#ps').classList.add('on');kick(1);boom();noise(.25,.65,600);shake()});
+/* 2.8s - 4.7s: Clapboard Slate */
+at(2800,()=>{shot(1,50,50,1,1.03,1900,.16);show(SLATE);beep()});
+at(3900,()=>{$('#arm').classList.add('on');setTimeout(()=>{noise(.14,.95,1200);kick(.6);flash();shake()},70)});
+/* 4.7s - 7.1s: SVCE & Organising Clubs Billing */
+at(4700,()=>{shot(1,95,70,1.05,1.14,2400,.32);drone();uw(A.currentTime,9.0,.15,.55);pad(A.currentTime,[73.4,110,146.8,174.6],2.4,.05);show('<div class="sm">Sri Venkateswara College of Engineering</div><div class="med gold line">Dept. of Information Technology</div><div class="sm line" style="color:#e5a93c">AIT · CSI SVCE · CYBER NOVA</div><div class="sm line">present</div>',1)});
+/* 7.1s - 9.4s: Kollywood Opening Monologue & Tamil Cue */
+at(7100,()=>{shot(2,12,38,1,1.1,2300,.28);heart();at(750,heart);swell(2.1);show('<div class="vo">'+DLG.v1+'</div><div class="ta" style="font-size:5.2cqw">இது ஒரு சாதாரண நாள் இல்லை.</div>',1)});
+/* 9.4s - 11.2s: 24-Hour Clock Countdown */
+at(9400,()=>{swell(1.7);let s=86399;const f=()=>String(s/3600|0).padStart(2,'0')+':'+String(s%3600/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');shot(1,30,34,1.18,1.28,1800,.3);show('<div class="sm red">24-hour non-stop marathon</div><div class="clock" id="c">'+f()+'</div>');clk=setInterval(()=>{s-=423;const e=$('#c');if(e)e.textContent=f()},45)});
+/* 11.2s - 13.7s: 6-Beat Montage (IDEA. TEAM. CODE. BUILD. DEMO. WIN.) */
+at(11200,()=>{clearInterval(clk);undrone();const D=[0,400,800,1200,1600,2000],W=['IDEA.','TEAM.','CODE.','BUILD.','DEMO.','WIN.'],Y0=[15,60,85,5,70,40],Y1=[25,70,92,15,78,50],BN=[73.4,73.4,87.3,98,110,73.4];D.forEach((d,i)=>at(d,()=>{shot(i%2+1,Y0[i],Y1[i],1.15,1.28,420,.72);kick(.75);noise(.08,.38,2500);flash();bass(A.currentTime,BN[i],.25,.45);show('<div class="big">'+W[i]+'</div>')}))});
+/* 13.7s - 16.4s: Villain vs Hero Face-Off */
+at(13700,()=>{shot(1,50,53,1,1.06,1350,.22);swell(1.3);show('<div class="sm red">the 24-hour clock</div><div class="vo">'+DLG.vl+'</div>',1)});
+at(15050,()=>{shot(2,20,26,1,1.06,1350,.24);heart();show('<div class="sm gold">the builder</div><div class="vo">'+DLG.h1+'</div>',1)});
+/* 16.4s - 19.3s: Mass Hero Entry Block */
+at(16400,()=>{shot(2,48,44,1.12,1.35,2900,.82);hit();braam();whistle();burst(65);heat=1.3;groove(A.currentTime+.05,2,140,{lead:1,pad:1});show('<div class="sm gold">and then… he walks in</div><div class="big fire line hz" style="font-size:6.2cqw">'+DLG.hero+'</div>')});
+/* 19.3s - 21.7s: Punch Dialogues */
+at(19300,()=>{hit();stab(A.currentTime,DM,.6,.15);shot(1,20,38,1.15,1.28,1200,.7);show('<div class="big fire hz" style="font-size:5.8cqw">'+DLG.p1+'</div>')});
+at(20500,()=>{hit();whistle();stab(A.currentTime,EB,.6,.15);shot(2,70,52,1.15,1.28,1200,.7);show('<div class="big red" style="font-size:8cqw">'+DLG.p2+'</div>')});
+/* 21.7s - 23.5s: CODING. CINEMA. CHAOS. */
+at(21700,()=>{hit();stab(A.currentTime,DM,.5,.15);bass(A.currentTime,73.4,.5,.5);shot(1,12,35,1.2,1.32,600,.75);show('<div class="big">CODING.</div>')});
+at(22300,()=>{hit();stab(A.currentTime,EB,.5,.15);bass(A.currentTime,77.8,.5,.5);shot(2,75,55,1.2,1.32,600,.75);show('<div class="big" style="color:#e5a93c">CINEMA.</div>')});
+at(22900,()=>{hit();whistle();stab(A.currentTime,DM.map(f=>f*2),.6,.15);bass(A.currentTime,73.4,.6,.5);shot(1,60,82,1.2,1.32,600,.75);show('<div class="big red">CHAOS.</div>')});
+/* 23.5s - 26.4s: Main Title Reveal */
+at(23500,()=>{shot(2,25,60,1.35,1.0,2900,.72);hit();braam();noise(1.2,.45,800);burst(90);heat=1.6;groove(A.currentTime+.05,2,140,{lead:1,pad:1,oct:12});choir(A.currentTime,[293.7,349.2,440,587],2.8,.06);show('<div class="sm" style="font-size:1.85cqw;letter-spacing:.26em">Department of Information Technology</div><div class="sm gold" style="font-size:1.8cqw;letter-spacing:.3em;margin-bottom:.8cqw">proudly presents</div><div class="big title fire hz" style="font-size:14.5cqw">HACKIT 5.0</div><div class="ta" style="font-size:3.5cqw">கோட் பண்ற நேரம்… சினிமா ஆகும்.</div>')});
+/* 26.4s - 30.0s: Final Billing Card -> 30.0s Transition to Website */
+at(26400,ending)}
+
+const resumeAudio=()=>{if(A&&A.state==='suspended')A.resume()};
+['click','pointerdown','keydown','touchstart','mousemove'].forEach(ev=>window.addEventListener(ev,resumeAudio,{passive:true}));
+loop();
+const startTrailer=()=>{try{run()}catch(e){console.error(e)}};
+if(document.fonts&&document.fonts.ready){Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,300))]).then(startTrailer)}else{setTimeout(startTrailer,150)}
+</script>
+</body>
+</html>
