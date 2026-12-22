@@ -43,8 +43,6 @@ export interface StoryboardAct {
 export const teaserTaglines = {
   tamilOpening: 'இது ஒரு சாதாரண நாள் இல்லை.',
   tamilOpeningTranslation: 'This is not an ordinary day.',
-  tamilHero: 'கோட் பண்ற நேரம்… சினிமா ஆகும்.',
-  tamilHeroTranslation: 'When it is time to code… it becomes cinema.',
   productionBanner: 'DEPARTMENT OF INFORMATION TECHNOLOGY, SVCE PRESENTS',
   clubsLine: 'AIT  ·  CSI SVCE  ·  CYBER NOVA',
 };
@@ -152,7 +150,7 @@ export const storyOverview = {
   secondParagraph:
     'Designed as a high-energy 24-hour innovation marathon, HACKIT 5.0 brings together student developers, designers and problem-solvers from across the country to transform raw ideas into working technological prototypes under real-world constraints.',
   aitContext:
-    'Through technical symposiums, workshops, coding competitions, seminars and flagship hackathons, the organising student bodies at SVCE bridge the gap between academic learning and real-world industry practices—nurturing problem-solving abilities, teamwork and hands-on engineering.',
+    'Through workshops, coding competitions and hands-on activities, AIT, CSI and Cyber Nova foster technical skills and innovation.',
 };
 
 export const standoutPillars: StandoutPillar[] = [
@@ -161,35 +159,35 @@ export const standoutPillars: StandoutPillar[] = [
     title: '24-Hour Innovation Sprint',
     subtitle: 'NON-STOP PROTOTYPE MARATHON',
     description:
-      'An uninterrupted 24-hour development cycle where teams move from blank repositories to functional, demonstrable systems.',
+      'A 24-hour sprint turning ideas into functional prototypes.',
   },
   {
     code: 'REEL 02',
     title: 'National-Level Participation',
     subtitle: 'CONVERGENCE OF STUDENT TALENT',
     description:
-      'A competitive national stage uniting ambitious student builders across institutions to collaborate, compete and benchmark their skills.',
+      'Bringing together student innovators from across the country to collaborate and compete.',
   },
   {
     code: 'REEL 03',
     title: 'Prototype-Oriented Approach',
     subtitle: 'WORKING CODE OVER SLIDE DECKS',
     description:
-      'Focuses on building tangible, working prototypes that validate technical feasibility and address practical challenges.',
+      'Build working prototypes that address real-world challenges.',
   },
   {
     code: 'REEL 04',
     title: 'Industry-Led Evaluation',
     subtitle: 'REAL-WORLD TECHNICAL SCRUTINY',
     description:
-      'Experienced industry professionals evaluate developed prototypes on innovation, technical implementation, feasibility and real-world impact.',
+      'Industry professionals assess prototypes for innovation, feasibility and impact.',
   },
   {
     code: 'REEL 05',
     title: 'Collaborative Innovation',
     subtitle: 'INTERDISCIPLINARY TEAMWORK',
     description:
-      'Brings together students with diverse technical strengths to combine domain knowledge, architecture, design and presentation under pressure.',
+      'Teams combine diverse skills to develop innovative solutions.',
   },
 ];
 
@@ -199,42 +197,42 @@ export const keyObjectives: KeyObjective[] = [
     reelCode: 'SCENE 01 · PROBLEM-SOLVING',
     title: 'Promote Real-World Problem-Solving',
     description:
-      'Encourage participants to identify and address practical challenges through innovative, feasible and technology-driven solutions.',
+      'Encourage participants to solve real-world challenges through practical, technology-driven solutions.',
   },
   {
     number: '02',
     reelCode: 'SCENE 02 · EMERGING TECH',
     title: 'Foster Innovation and Creativity',
     description:
-      'Provide a dynamic environment where students can experiment with emerging technologies, think beyond conventional approaches and turn ideas into working prototypes.',
+      'Inspire experimentation with emerging technologies and creative ideas.',
   },
   {
     number: '03',
     reelCode: 'SCENE 03 · SYNERGY',
     title: 'Encourage Interdisciplinary Collaboration',
     description:
-      'Bring together students from diverse academic backgrounds to collaborate, combining their knowledge, perspectives and technical skills.',
+      'Bring students from diverse backgrounds together to share knowledge and build solutions.',
   },
   {
     number: '04',
     reelCode: 'SCENE 04 · INDUSTRY BRIDGE',
     title: 'Bridge Academia and Industry',
     description:
-      'Introduce industry perspectives into the problem-solving process by engaging experienced industry professionals who evaluate solutions, assess their practical relevance and offer valuable feedback.',
+      'Connect academic problem-solving with industry insights and expert feedback.',
   },
   {
     number: '05',
     reelCode: 'SCENE 05 · EXECUTION',
     title: 'Strengthen Technical and Professional Skills',
     description:
-      'Enhance participants’ coding, critical thinking, teamwork, communication, time management and presentation skills through an intensive 24-hour development experience.',
+      'Develop coding, critical thinking, teamwork, communication and presentation skills.',
   },
   {
     number: '06',
     reelCode: 'SCENE 06 · RECOGNITION',
     title: 'Recognise Emerging Talent',
     description:
-      'Identify and recognise innovative ideas, technical excellence and promising solutions through a structured evaluation process involving industry professionals.',
+      'Identify innovative ideas and promising talent through expert evaluation.',
   },
 ];
 

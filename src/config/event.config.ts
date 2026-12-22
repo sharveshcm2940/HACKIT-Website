@@ -63,7 +63,7 @@ export const eventConfig: EventConfig = {
   datesDisplay: '24-Hour Non-Stop Marathon',
   durationDisplay: '24 Hours · Non-Stop',
   venue: {
-    institution: 'Sri Venkateswara College of Engineering (SVCE)',
+    institution: 'Sri Venkateswara College of Engineering',
     shortName: 'SVCE',
     department: 'Department of Information Technology',
     campusLocation: 'Sriperumbudur, Tamil Nadu',

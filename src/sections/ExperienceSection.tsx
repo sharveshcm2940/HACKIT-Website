@@ -74,9 +74,7 @@ export const ExperienceSection: React.FC = () => {
           <div className="lg:col-span-6 space-y-8">
             <CinemaReveal variant="pop">
               <div className="space-y-2">
-                <p className="font-typewriter text-xs tracking-[0.25em] uppercase text-[#C1121F]">
-                  ON THE SOUNDSTAGE · {eventConfig.eventName}
-                </p>
+
                 <h2 className="mahaan-heading-paper text-5xl sm:text-6xl">
                   THE 24-HOUR PRODUCTION EXPERIENCE
                 </h2>
@@ -114,8 +112,8 @@ export const ExperienceSection: React.FC = () => {
           <div className="lg:col-span-6">
             <CinemaReveal variant="pop" delayMs={120}>
               <div className="border-4 border-[#1A1814] bg-[#FAF6EC] p-7 sm:p-10 shadow-[10px_10px_0px_#1A1814]">
-                <div className="border-b-2 border-[#1A1814] pb-4 mb-6 flex flex-wrap items-baseline justify-between gap-2">
-                  <div>
+                
+                  <div><div className="pb-4 mb-6 flex flex-wrap items-baseline justify-between gap-2">
                     <span className="font-typewriter text-xs tracking-[0.24em] uppercase text-[#C1121F]">
                       INDUSTRY-LED EVALUATION
                     </span>
@@ -123,15 +121,7 @@ export const ExperienceSection: React.FC = () => {
                       OFFICIAL JURY SCORING BALLOT
                     </h3>
                   </div>
-                  <span className="font-typewriter text-xs tracking-[0.18em] text-[#1D2A6B] uppercase">
-                    FORM JURY-5.0
-                  </span>
                 </div>
-
-                <p className="font-typewriter text-xs leading-relaxed text-[#1A1814]/80 mb-6">
-                  Experienced industry professionals assess every demonstrated prototype at{' '}
-                  {eventConfig.eventName} across four verified evaluation pillars:
-                </p>
 
                 <div className="divide-y divide-[#1A1814]/30 border-t border-b border-[#1A1814]">
                   {juryBallot.map((item) => (

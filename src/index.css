@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
 @import "tailwindcss";
 
 @layer base {
@@ -12,65 +14,35 @@
     --cinema-fire: #FF2A00;
     --turmeric-gold: #E5A93C;
     --pen-blue: #1D2A6B;
+
+    --font-display: 'Outfit', sans-serif;
+    --font-body: 'Outfit', sans-serif;
   }
 
   html {
     scroll-behavior: smooth;
     background-color: var(--ink-black);
     color: #F6EFE3;
+    font-family: 'Outfit', sans-serif;
   }
 
   body {
     background-color: var(--ink-black);
     color: #F6EFE3;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Outfit', sans-serif;
     overflow-x: hidden;
   }
 }
 
-/* Primary Display Font — Tall Spurred Vintage Tamil Poster Style (MAHAAN style) */
-.font-display {
-  font-family: 'Germania One', 'Pirata One', serif;
-  letter-spacing: 0.04em;
-  line-height: 1.12;
+/* ONE FONT THROUGHOUT THE WEBSITE */
+*,
+*::before,
+*::after {
+  font-family: 'Outfit', sans-serif !important;
 }
 
-.font-cinema-serif {
-  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
-  letter-spacing: 0.06em;
-  line-height: 1.18;
-}
-
-.font-editorial-serif {
-  font-family: 'Playfair Display', Georgia, serif;
-  line-height: 1.45;
-}
-
-.font-condensed {
-  font-family: 'Teko', 'Arial Narrow', sans-serif;
-  line-height: 1.15;
-}
-
-.font-tamil {
-  font-family: 'Noto Sans Tamil', sans-serif;
-  line-height: 1.35;
-}
-
-.font-typewriter {
-  font-family: 'Special Elite', 'Courier New', monospace;
-  line-height: 1.4;
-}
-
-.font-body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  line-height: 1.65;
-}
-
-/* ============================================================================
-   MAHAAN-STYLE 3D EXTRUDED CRIMSON TYPOGRAPHY (GPU-friendly, Crisp Alignment)
-   ============================================================================ */
+/* MAHAAN-STYLE 3D EXTRUDED CRIMSON TYPOGRAPHY */
 .mahaan-heading {
-  font-family: 'Germania One', 'Pirata One', serif;
   text-transform: uppercase;
   letter-spacing: 0.045em;
   line-height: 1.12;
@@ -82,9 +54,7 @@
     4px 4px 0 #140100;
 }
 
-/* Mahaan 3D style adapted for warm press-book paper sections */
 .mahaan-heading-paper {
-  font-family: 'Germania One', 'Pirata One', serif;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   line-height: 1.12;
@@ -142,7 +112,6 @@
 
 /* Authentic Outlined Censor Rating Typography */
 .censor-outline-text {
-  font-family: 'Germania One', serif;
   color: transparent;
   -webkit-text-stroke: 2.5px #151515;
   line-height: 1;
@@ -150,7 +119,6 @@
 
 /* Burned-in Yellow 35mm Cinema Subtitle Text */
 .cinema-subtitle {
-  font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
   color: #FFD447;
   text-shadow:
@@ -161,9 +129,7 @@
     0 3px 8px rgba(0, 0, 0, 0.95);
 }
 
-/* ============================================================================
-   CINEMATIC ANIMATIONS (100% GPU-Composited Transform3d & Opacity Only)
-   ============================================================================ */
+/* CINEMATIC ANIMATIONS */
 @keyframes teaserPop {
   0% {
     transform: scale3d(1.26, 1.26, 1) translate3d(0, 10px, 0);
@@ -225,12 +191,8 @@
 }
 
 @keyframes reelMarquee {
-  0% {
-    transform: translate3d(0%, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
+  0% { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
 @keyframes projectorFlicker {
@@ -247,9 +209,7 @@
     transform: translate3d(-120%, 0, 0) skewX(-20deg);
     opacity: 0;
   }
-  30% {
-    opacity: 0.6;
-  }
+  30% { opacity: 0.6; }
   100% {
     transform: translate3d(220%, 0, 0) skewX(-20deg);
     opacity: 0;
@@ -302,4 +262,1288 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Vintage illustrated Kollywood poster treatment — hero section only */
+.kollywood-poster-hero {
+  --kp-cream: #f6d99e;
+  --kp-gold: #e8b65c;
+  --kp-maroon: #681510;
+  --kp-red: #a51c16;
+
+  height: calc(100svh - 4rem);
+  min-height: 0;
+  overflow: hidden;
+
+  color: var(--kp-cream);
+  background: #3a100d;
+  isolation: isolate;
+}
+
+.kollywood-poster-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  overflow: hidden;
+}
+
+.kollywood-poster-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  filter: none;
+  transform: none;
+  animation: none;
+  display: block;
+}
+
+.kollywood-poster-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 11, 11, 0.32) 0%,
+    transparent 35%,
+    rgba(11, 11, 11, 0.12) 55%,
+    rgba(11, 11, 11, 0.55) 100%
+  );
+}
+
+.kollywood-poster-grain {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+.kollywood-poster-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(255, 214, 142, 0.24), transparent 58%),
+    radial-gradient(ellipse at 0 50%, rgba(255, 171, 78, 0.15), transparent 42%);
+  animation: kp-light 10s ease-in-out infinite alternate;
+}
+
+/* HERO CONTENT SPACING */
+.kollywood-poster-content {
+  position: relative;
+  z-index: 2;
+
+  width: min(100%, 1440px);
+  height: 100%;
+  min-height: 0;
+
+  margin: 0 auto;
+  padding: clamp(1rem, 2.5vh, 1.75rem) clamp(1rem, 4vw, 4rem) clamp(0.75rem, 2vh, 1.5rem);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kollywood-college-line {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.65rem 1rem;
+  background: rgba(248, 220, 169, 0.92);
+  color: #641710;
+  border-left: 5px solid #8d2118;
+  box-shadow: 0 5px 20px #21060466;
+}
+
+.kollywood-svce-mark {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  background: #fff4df;
+  padding: 3px;
+  border-radius: 50%;
+}
+
+.kollywood-svce-name {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.kollywood-svce-full {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.kollywood-presented {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 2.1rem auto 0;
+  text-align: center;
+  color: #f6d18a;
+}
+
+.kollywood-presented p {
+  font-family: 'Outfit', sans-serif !important;
+  font-size: clamp(16px, 1.8vw, 23px);
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  color: #FFF5DF;
+  text-shadow:
+    0 2px 5px #000,
+    0 0 12px #000;
+}
+
+.kollywood-presented span {
+  color: #E5A93C;
+  font-size: 1.4em;
+  text-shadow: 0 0 10px rgba(229, 169, 60, 0.7);
+}
+
+/* HACKIT TITLE */
+.kollywood-title-wrap {
+  filter:
+    brightness(1.25)
+    drop-shadow(0 5px 5px rgba(0, 0, 0, 0.95))
+    drop-shadow(0 0 15px rgba(0, 0, 0, 0.8));
+}
+
+.kollywood-title-caption {
+  color: #FFF0CC;
+  font-weight: 800;
+  text-shadow:
+    0 2px 5px #000,
+    0 0 12px #000;
+}
+
+.kollywood-title-wrap svg {
+  width: 100%;
+  height: auto;
+  max-height: clamp(120px, 21vh, 195px);
+  overflow: visible;
+  display: block;
+  margin: 0 auto;
+}
+
+/* TITLE CAPTION */
+.kollywood-title-caption {
+  margin: 0.25rem auto 0;
+  color: #f8dca5;
+  font-size: clamp(0.68rem, 1.15vw, 0.92rem);
+  font-weight: 900;
+  letter-spacing: 0.23em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+  text-align: center;
+}
+
+.kollywood-lower-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 600px) minmax(150px, 1fr);
+  gap: clamp(1rem, 5vw, 5rem);
+  align-items: end;
+  margin: clamp(2rem, 5vh, 4rem) 0 0;
+}
+
+.kollywood-event-block {
+  width: 100%;
+  max-width: 600px;
+}
+
+.kollywood-brush-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.5rem 1.25rem 0.5rem 1rem;
+  margin-bottom: 0.7rem;
+  color: #ffe4a7;
+  background: linear-gradient(90deg, #941c17, #6d100f);
+  border: 1px solid #efc36f;
+  box-shadow: 4px 4px 0 #300807;
+  font-size: clamp(0.78rem, 1.3vw, 1rem);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  transform: rotate(-1deg);
+}
+
+.kollywood-brush-heading span {
+  color: #f6c45f;
+}
+
+.kollywood-organiser-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.kollywood-organiser-card {
+  min-width: 0;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.45rem;
+  background: linear-gradient(145deg, rgba(119, 20, 18, 0.97), rgba(67, 10, 10, 0.98));
+  border: 2px solid #e5b35c;
+  outline: 1px solid rgba(255, 224, 157, 0.55);
+  outline-offset: -6px;
+  box-shadow: 4px 5px 0 #260706;
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.kollywood-organiser-card:hover {
+  transform: translateY(-5px) rotate(-1deg);
+  filter: brightness(1.18);
+}
+
+.kollywood-organiser-logo {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 43px;
+  padding: 3px;
+  background: #f5e8d0;
+  border: 1px solid #f3cf83;
+}
+
+.kollywood-organiser-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.kollywood-organiser-card h3 {
+  font-size: clamp(0.65rem, 1vw, 0.85rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #ffedc7;
+}
+
+.kollywood-info-strip {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.8rem;
+  padding: 0.8rem 1rem;
+  background: linear-gradient(100deg, #941b17, #68100f);
+  border: 2px solid #e9bd6a;
+  box-shadow: 4px 5px 0 #290706;
+  max-width: 510px;
+}
+
+.kollywood-info-symbol {
+  flex: 0 0 40px;
+  color: #f7d48e;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.kollywood-info-strip div,
+.kollywood-venue-line div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.kollywood-info-label {
+  display: block;
+  color: #f2c66f;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+}
+
+.kollywood-info-strip strong,
+.kollywood-venue-line strong {
+  color: #fff0d0;
+  font-size: clamp(0.78rem, 1.3vw, 1rem);
+  font-weight: 900;
+  letter-spacing: 0.055em;
+}
+
+.kollywood-prize-strip {
+  min-height: 76px;
+}
+
+.kollywood-register-ticket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: min(100%, 510px);
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  color: #ffe5a9;
+  background: linear-gradient(180deg, #a6221b, #71110f);
+  border: 3px double #f3ca78;
+  outline: 1px dashed #f3ca78;
+  outline-offset: -8px;
+  box-shadow: 5px 7px 0 #260605;
+  font-size: clamp(1rem, 2vw, 1.45rem);
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.kollywood-register-ticket:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.18);
+  box-shadow: 7px 10px 0 #260605;
+}
+
+.kollywood-register-ticket span {
+  color: #f4c36b;
+}
+
+.kollywood-venue-line {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  max-width: 510px;
+  margin-top: 1rem;
+  padding: 0.8rem 0.3rem;
+  border-top: 1px solid rgba(246, 203, 121, 0.7);
+}
+
+.kollywood-venue-star {
+  color: #f3c66f;
+  font-size: 1.5rem;
+}
+
+.kollywood-side-ornament {
+  position: relative;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.65;
+  color: #f2c16c;
+  overflow: hidden;
+}
+
+.kollywood-reel {
+  font-size: clamp(7rem, 17vw, 15rem);
+  line-height: 1;
+  text-shadow: 5px 8px 0 #4d0d0b, 0 0 30px #f5c46a55;
+  transform: rotate(-13deg);
+}
+
+.kollywood-ornament-star {
+  position: absolute;
+  top: 10%;
+  right: 14%;
+  font-size: 3rem;
+  animation: kp-twinkle 3s ease-in-out infinite;
+}
+
+.kollywood-filmstrip {
+  position: absolute;
+  width: 140%;
+  height: 40px;
+  bottom: 15%;
+  left: -20%;
+  transform: rotate(-22deg);
+  border-top: 8px dashed #f0c36e;
+  border-bottom: 8px dashed #f0c36e;
+  opacity: 0.65;
+}
+
+@keyframes kp-bg-drift {
+  from { transform: scale(1.025) translateX(-0.3%); }
+  to { transform: scale(1.07) translateX(0.3%); }
+}
+
+@keyframes kp-light {
+  from { opacity: 0.65; transform: translateX(-1%); }
+  to { opacity: 1; transform: translateX(1%); }
+}
+
+@keyframes kp-twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@media (max-width: 700px) {
+  .kollywood-poster-bg img {
+    object-position: center top;
+  }
+
+  .kollywood-college-line {
+    margin: auto;
+  }
+
+  .kollywood-presented {
+    margin-top: 1.4rem;
+    gap: 0.6rem;
+  }
+
+  .kollywood-presented p {
+    letter-spacing: 0.12em;
+  }
+
+  .kollywood-lower-layout {
+    display: block;
+    margin-top: 2rem;
+  }
+
+  .kollywood-event-block {
+    margin: auto;
+  }
+
+  .kollywood-side-ornament {
+    display: none;
+  }
+
+  .kollywood-organiser-grid {
+    gap: 0.45rem;
+  }
+
+  .kollywood-organiser-card {
+    min-height: 100px;
+    padding: 0.5rem 0.2rem;
+  }
+
+  .kollywood-organiser-logo {
+    width: 42px;
+    height: 38px;
+  }
+
+  .kollywood-organiser-card h3 {
+    font-size: 0.62rem;
+  }
+
+  .kollywood-info-strip {
+    padding: 0.7rem;
+  }
+
+  .kollywood-register-ticket {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kollywood-poster-bg img,
+  .kollywood-poster-spotlight,
+  .kollywood-ornament-star {
+    animation: none;
+  }
+
+  .kollywood-organiser-card,
+  .kollywood-register-ticket {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   HACKIT 5.0 — FINAL HERO STYLING
+   Burgundy • Cream • Black
+   ========================================== */
+
+.hero-register-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 240px;
+  padding: 14px 44px;
+  color: #F8F1E7;
+  background: rgba(91, 15, 24, 0.92);
+  border: 1px solid rgba(248, 241, 231, 0.65);
+  border-radius: 0;
+  font-size: 19px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  transition: all 0.25s ease;
+}
+
+.hero-register-btn:hover {
+  background: #741722;
+  color: #F8F1E7;
+  border-color: #F8F1E7;
+  transform: translateY(-2px);
+}
+
+/* EVENT INFORMATION STRIP */
+.hero-event-strip {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 1060px);
+  height: 148px;
+  min-height: 148px;
+  margin: 0 auto;
+  padding: 26px 48px;
+  background-image: url("/assets/backgrounds/event-filmstrip-transparent.webp");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+  box-shadow: none;
+}
+
+.hero-event-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 18px;
+  text-align: center;
+  background: transparent;
+}
+
+.hero-event-cell:last-child {
+  border-right: none;
+}
+
+.hero-event-star {
+  display: none;
+}
+
+.hero-event-label {
+  color: #F5D99E;
+  font-weight: 700;
+  text-shadow: 0 2px 5px #000;
+}
+
+.hero-event-value {
+  color: #FFF8E9;
+  font-weight: 800;
+  text-shadow:
+    0 2px 5px #000,
+    0 0 8px #000;
+}
+
+.hero-event-sub {
+  color: #F2E4CF;
+  text-shadow: 0 2px 5px #000;
+}
+
+.hero-heading-plate {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Text readability */
+.kollywood-poster-content p,
+.kollywood-poster-content span {
+  text-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.95),
+    0 0 14px rgba(0, 0, 0, 0.7);
+}
+
+/* Global cinematic black tint */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ==========================================
+   HACKIT 5.0 — VINTAGE FILM OBJECTIVES
+   ========================================== */
+
+.objective-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+ background-image: url("/assets/backgrounds/objectives-filmstrip-bg.png");
+background-size: cover;
+background-position: center 35%;
+background-repeat: no-repeat;
+}
+
+/* ORBIT STAGE */
+.objective-orbit-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, calc(100svh - 300px), 600px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  overflow: visible;
+}
+
+/* CENTRAL CLAPPERBOARD AND REEL */
+.objective-centrepiece {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  width: min(78%, 650px);
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.objective-centrepiece img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 35px rgba(201, 161, 90, 0.24));
+}
+
+/* ORBIT */
+.objective-orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.objective-orbit-position {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 280px;
+  transform-origin: center;
+  will-change: transform, opacity;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* FILM FRAME */
+.objective-film-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1203 / 915;
+  overflow: hidden;
+  background: transparent;
+  transition: transform 250ms ease, filter 250ms ease;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.7));
+}
+
+.objective-film-frame-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* TEXT INSIDE FILM FRAME */
+.objective-film-content {
+  position: absolute;
+  z-index: 1;
+  inset: 19% 15% 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2px;
+  color: #F2ECE1;
+}
+.objective-orbit-position .objective-film-content {
+  transform: translateY(8px);
+}
+
+
+.objective-film-number {
+  color: #C9A15A;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  margin-bottom: 2px;
+}
+
+.objective-film-content h3 {
+  color: #F2ECE1;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 2;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.objective-film-description {
+  color: rgba(242, 236, 225, 0.92);
+  font-size: 11px;
+  line-height: 2.3;
+  max-width: 100%;
+}
+
+/* HOVER POP-UP */
+.objective-orbit-position:hover {
+  z-index: 20 !important;
+}
+
+.objective-orbit-position:hover .objective-film-card {
+  transform: scale(1.10) translateY(-4px);
+  filter:
+    brightness(1.15)
+    drop-shadow(0 0 18px rgba(229, 169, 60, 0.4));
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .objective-orbit-stage {
+    height: 620px;
+  }
+
+  .objective-orbit-position {
+    width: 220px;
+  }
+
+  .objective-centrepiece {
+    width: 52%;
+  }
+
+  .objective-film-content h3 {
+    font-size: 15px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .objective-orbit-stage {
+    height: 680px;
+    overflow: visible;
+  }
+
+  .objective-orbit-position {
+    width: 165px;
+  }
+
+  .objective-centrepiece {
+    width: 55%;
+  }
+
+  .objective-film-content {
+    inset: 10% 13% 20%;
+    padding: 2px;
+  }
+
+  .objective-film-number {
+    font-size: 8px;
+  }
+
+  .objective-film-content h3 {
+    font-size: 12px;
+    line-height: 1.35;
+    margin-bottom: 4px;
+  }
+
+  .objective-film-description {
+    font-size: 8px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 480px) {
+  .objective-orbit-stage {
+    height: 620px;
+  }
+
+  .objective-orbit-position {
+    width: 135px;
+  }
+
+  .objective-centrepiece {
+    width: 45%;
+  }
+}
+
+@media (max-width: 480px) {
+  .objective-orbit-stage {
+    height: 500px;
+  }
+
+  .objective-orbit-position {
+    width: 155px;
+  }
+
+  .objective-centrepiece {
+    width: 65%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .objective-orbit-position {
+    will-change: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .kollywood-poster-hero {
+    height: calc(100svh - 4rem);
+    min-height: 0;
+  }
+
+  .kollywood-poster-content {
+    height: 100%;
+    min-height: 0;
+    padding: 0.85rem 0.65rem 0.75rem;
+  }
+
+  .kollywood-title-wrap svg {
+    max-height: 110px;
+  }
+
+  .kollywood-title-caption {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-register-btn {
+    min-width: 0;
+    padding: 10px 26px;
+    font-size: 13px;
+  }
+
+  .hero-event-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    height: 108px;
+    min-height: 108px;
+    padding: 20px 14px;
+  }
+
+  .hero-event-cell {
+    padding: 0 4px;
+    gap: 3px;
+  }
+
+  .hero-event-label {
+    font-size: clamp(7px, 2vw, 9.5px);
+    letter-spacing: 0.06em;
+  }
+
+  .hero-event-value {
+    font-size: clamp(8.5px, 2.4vw, 11.5px);
+  }
+
+  .hero-event-sub {
+    font-size: 7.5px;
+  }
+}
+
+/* ==========================================
+   HERO — MATCHING THE REFERENCE IMAGE
+   ========================================== */
+
+.kollywood-poster-hero {
+  height: calc(100svh - 4rem);
+  min-height: 650px;
+  overflow: hidden;
+}
+
+.hero-reference-layout {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+
+  margin: 0;
+  padding: 65px 3vw 30px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* COLLEGE NAME */
+
+.hero-college {
+  width: 100%;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.hero-college p {
+  font-family: 'Outfit', sans-serif !important;
+  font-size: clamp(22px, 2.5vw, 36px);
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  line-height: 1.25;
+  margin-top: 60px;
+  color: #FFF8E9;
+  text-shadow:
+    0 2px 4px #000,
+    0 0 12px rgba(0, 0, 0, 1),
+    0 0 25px rgba(0, 0, 0, 0.9);
+}
+  
+
+/* MAIN CONTENT */
+
+.hero-main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  margin-top: 50px;
+  margin-bottom: auto;
+}
+
+/* DEPARTMENT + TITLE */
+
+.hero-title {
+  width: min(100%, 650px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-title > div {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.hero-title svg {
+  display: block;
+  width: 100%;
+  max-height: 195px;
+  height: auto;
+  margin: 0 auto;
+  margin-top: 20px;
+}
+
+.hero-title .kollywood-title-caption {
+  margin-top: -2px;
+  font-size: clamp(10px, 0.85vw, 13px);
+  letter-spacing: 0.2em;
+}
+
+/* REGISTER BUTTON */
+
+.hero-main-content .hero-register-btn {
+  margin-top: 65px;
+  margin-bottom: 0;
+  min-width: 220px;
+  padding: 13px 35px;
+  font-size: 17px;
+  letter-spacing: 0.22em;
+}
+
+/* BOTTOM FILMSTRIP */
+
+.hero-bottom-block {
+  display: block;
+  width: 100%;
+  flex-shrink: 0;
+  transform: translateY(2px);
+}
+
+.hero-event-strip {
+  width: min(76vw, 1200px);
+  height: 210px;
+  min-height: 210px;
+
+  margin: 0 auto;
+  padding: 35px 45px 25px;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  background-image: url("/assets/backgrounds/event-filmstrip-transparent.webp");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-event-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-right: none;
+}
+
+.hero-event-cell:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: rgba(248, 241, 231, 0.3);
+}
+
+.hero-event-label {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+}
+
+.hero-event-value {
+  font-size: clamp(13px, 1.35vw, 19px);
+  line-height: 1.15;
+}
+
+.hero-event-sub {
+  font-size: 11px;
+}
+
+/* SHORT DESKTOP SCREENS */
+
+@media (max-height: 750px) and (min-width: 701px) {
+  .hero-reference-layout {
+    padding-top: 45px;
+    padding-bottom: 22px;
+  }
+
+  .hero-title svg {
+    max-height: 145px;
+  }
+
+  .hero-main-content .hero-register-btn {
+    margin-top: 42px;
+  }
+
+  .hero-event-strip {
+  width: min(84vw, 1300px);
+  height: 250px;
+  min-height: 250spx;     
+}
+}
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .kollywood-poster-hero {
+    height: calc(100svh - 4rem);
+    min-height: 600px;
+  }
+
+  .hero-reference-layout {
+    padding: 35px 10px 18px;
+  }
+
+  .hero-main-content {
+    margin-top: 35px;
+  }
+
+  .hero-title {
+    width: 100%;
+  }
+
+  .hero-title svg {
+    max-height: 115px;
+  }
+
+  .hero-main-content .hero-register-btn {
+    margin-top: 40px;
+    min-width: 190px;
+    padding: 11px 24px;
+    font-size: 14px;
+  }
+
+  .hero-event-strip {
+    width: 96%;
+    height: 210px;
+    min-height: 210px;
+    padding: 20px 12px 15px;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-event-cell {
+    padding: 0 3px;
+  }
+
+  .hero-event-label {
+    font-size: clamp(7px, 2vw, 9px);
+    letter-spacing: 0.04em;
+  }
+
+  .hero-event-value {
+    font-size: clamp(8px, 2.5vw, 12px);
+  }
+
+  .hero-event-sub {
+    font-size: 7px;
+  }
+}
+@media (max-width: 700px) {
+  .hero-main-content {
+    margin-top: 55px;
+  }
+
+  .hero-title svg {
+    max-height: 125px;
+  }
+
+  .hero-bottom-block {
+    transform: translateY(-90px);
+  }
+
+  .hero-event-strip {
+    width: 96%;
+    height: 130px;
+    min-height: 130px;
+    padding: 24px 12px 18px;
+  }
+}
+/* ==========================================
+   OBJECTIVES — CINEMATIC BACKGROUND
+   ========================================== */
+
+  #objectives {
+  position: relative;
+  isolation: isolate;
+  background-color: #080606;
+}
+
+#objectives .objective-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      rgba(8, 6, 6, 0.38),
+      rgba(8, 6, 6, 0.48)
+    ),
+    url("/assets/backgrounds/objectives-filmstrip-bg.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#objectives .objective-atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 20%,
+    rgba(8, 6, 6, 0.35) 100%
+  );
+  pointer-events: none;
+}
+
+#objectives > .relative.z-10 {
+  position: relative;
+  z-index: 2;
+}
+/* HERO FILMSTRIP — FIX TEXT OVERLAP */
+
+.hero-event-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+  padding: 0 12px;
+}
+
+.hero-event-cell > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-event-label {
+  display: block;
+  width: 100%;
+  text-align: center;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.hero-event-value {
+  display: block;
+  width: 100%;
+  text-align: center;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.hero-event-sub {
+  display: block;
+  width: 100%;
+  text-align: center;
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .hero-event-cell {
+    padding: 0 4px;
+    gap: 4px;
+  }
+
+  .hero-event-cell > div {
+    gap: 3px;
+  }
+}/* COLLEGE NAME — BRIGHTER CREAM */
+.hero-college p {
+  color: #FFFDF5 !important;
+  font-weight: 700;
+  text-shadow:
+    0 2px 4px #000,
+    0 0 12px rgba(255, 248, 225, 0.3),
+    0 0 20px rgba(0, 0, 0, 0.9);
+}
+
+/* DEPARTMENT NAME */
+.hero-title .inline-flex {
+  color: #FFFDF5 !important;
+  font-weight: 700;
+  text-shadow:
+    0 2px 5px #000,
+    0 0 12px rgba(255, 248, 225, 0.25);
+}
+
+/* GOLD STARS */
+.hero-title .inline-flex span:first-child,
+.hero-title .inline-flex span:last-child {
+  color: #FFD477 !important;
+  text-shadow: 0 0 12px rgba(255, 212, 119, 0.8);
+}
+
+/* PRESENTS */
+.hero-title > div > div > p:not(.kollywood-title-caption) {
+  color: #FFFDF5 !important;
+  font-weight: 700;
+  text-shadow:
+    0 2px 5px #000,
+    0 0 12px rgba(255, 248, 225, 0.3);
 }
