@@ -35,12 +35,26 @@ export const CertificationAndClapboardSection: React.FC = () => {
   return (
     <section
       aria-label="Central Board of Code Certification and Production Slate"
-      className={`bg-[#0E0B0A] text-[#F2ECE1] py-20 sm:py-28 border-b-4 border-[#1A1814] relative overflow-hidden ${
+      className={`relative isolate w-full overflow-hidden text-[#F2ECE1] py-20 sm:py-28 border-b-4 border-[#1A1814] ${
         shaking ? 'animate-teaser-shake' : ''
       }`}
     >
+      {/* Faded Following Background Image */}
+      <div
+        className="absolute inset-0 -z-20 bg-cover bg-center md:bg-fixed"
+        style={{
+          backgroundImage:
+            "url('/assets/backgrounds/kollywood-poster-collage.webp')",
+        }}
+        aria-hidden="true"
+      />
+      {/* Dark Faded Overlay */}
+      <div
+        className="absolute inset-0 -z-10 bg-black/75 backdrop-blur-[1px]"
+        aria-hidden="true"
+      />
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Editorial Section Heading */}
         <CinemaReveal variant="pop" withFlare>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#F2ECE1]/20 pb-8 mb-14">
             <div>
@@ -57,9 +71,9 @@ export const CertificationAndClapboardSection: React.FC = () => {
           </div>
         </CinemaReveal>
 
-        {/* Two Physical Artifacts Side-by-Side */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Artifact 1 (7 Cols): The Exact CBCC Censor Certificate */}
+
+          {/* CERTIFICATE */}
           <div className="lg:col-span-7">
             <CinemaReveal variant="pop">
               <div
@@ -72,29 +86,31 @@ export const CertificationAndClapboardSection: React.FC = () => {
                     handleReStamp();
                   }
                 }}
-                className="relative censor-certificate-surface p-7 sm:p-10 shadow-[0_25px_80px_rgba(0,0,0,0.85)] cursor-pointer select-none"
+                className="relative censor-certificate-surface p-6 sm:p-9 shadow-[0_25px_80px_rgba(0,0,0,0.85)] cursor-pointer select-none"
                 title="Click to slam the PASSED censor stamp"
               >
-                {/* 4-Edge Perforation Dots */}
+                {/* Perforated edges */}
                 <div className="pointer-events-none absolute left-0 right-0 top-1.5 h-4 perf-edge-x" />
                 <div className="pointer-events-none absolute left-0 right-0 bottom-1.5 h-4 perf-edge-x" />
                 <div className="pointer-events-none absolute top-0 bottom-0 left-1.5 w-4 perf-edge-y" />
                 <div className="pointer-events-none absolute top-0 bottom-0 right-1.5 w-4 perf-edge-y" />
 
-                <div className="relative z-10 font-typewriter text-xs sm:text-sm space-y-4">
-                  <div className="flex items-center justify-between text-xs border-b border-[#1A1814]/20 pb-2">
+                <div className="relative z-10 font-typewriter text-xs sm:text-sm text-[#1A1814] space-y-5">
+
+                  {/* TOP IDENTIFICATION */}
+                  <div className="flex items-center justify-between gap-4 text-xs border-b border-[#1A1814]/25 pb-3">
                     <span>{cbccCertificateData.formNumber}</span>
-                    <span>See. {cbccCertificateData.ruleNumber}</span>
+                    <span>{`See. ${cbccCertificateData.ruleNumber}`}</span>
                   </div>
 
-                  {/* Emblem + Tamil & English Board Header */}
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-4 py-2 border-b border-[#1A1814]/30">
+                  {/* BOARD HEADER */}
+                  <div className="grid grid-cols-1 sm:grid-cols-[72px_1fr] items-center gap-4 py-4 border-b border-[#1A1814]/30">
                     <svg
                       viewBox="0 0 40 40"
                       fill="none"
                       stroke="#1a1814"
                       strokeWidth="1.6"
-                      className="h-14 w-14 shrink-0"
+                      className="h-14 w-14 mx-auto sm:mx-0"
                     >
                       <circle cx="20" cy="20" r="17" />
                       <rect x="12" y="12" width="16" height="16" rx="2" />
@@ -103,88 +119,123 @@ export const CertificationAndClapboardSection: React.FC = () => {
                     </svg>
 
                     <div className="text-center">
-                      <div className="font-tamil font-extrabold text-base sm:text-xl text-[#1A1814]">
+                      <div className="font-tamil font-extrabold text-base sm:text-xl">
                         {cbccCertificateData.govtTamil}
                       </div>
-                      <h3 className="font-typewriter text-lg sm:text-2xl tracking-[0.04em] text-[#1A1814] mt-0.5">
+                      <h3 className="font-typewriter text-lg sm:text-2xl tracking-[0.04em] mt-1 leading-snug">
                         CENTRAL BOARD OF <u className="decoration-2">CODE</u> CERTIFICATION
                       </h3>
-                      <div className="text-[11px] tracking-[0.18em] text-[#1A1814]/80 mt-0.5">
+                      <div className="text-[10px] sm:text-[11px] tracking-[0.15em] mt-2">
                         THIS CERTIFICATE IS VALID FOR HACKATHONS ONLY
                       </div>
                     </div>
                   </div>
 
-                  {/* Middle Grid: Certificate Details + Outlined C/A Stamp */}
-                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center py-2 border-b border-[#1A1814]/25">
-                    <div className="sm:col-span-8 space-y-2 text-xs sm:text-sm">
+                  {/* CERTIFICATE DETAILS */}
+                  <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_190px] gap-5 items-center py-3 border-b border-[#1A1814]/25">
+
+                    <div className="space-y-3 min-w-0 text-xs sm:text-sm">
                       <p>
                         Certificate No.{' '}
-                        <span className="border-b border-[#1A1814] font-bold">
+                        <span className="font-bold underline underline-offset-2">
                           HACK/5.0/SVCE/IT
                         </span>
                       </p>
-                      <p>
-                        Edition{' '}
-                        <span className="border-b border-[#1A1814] font-bold">
-                          24-HOUR MARATHON
-                        </span>{' '}
-                        &nbsp; Category{' '}
-                        <span className="border-b border-[#1A1814] font-bold">C / A</span>
-                      </p>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
+                        <p>
+                          Edition{' '}
+                          <span className="font-bold underline underline-offset-2">
+                            24-HOUR MARATHON
+                          </span>
+                        </p>
+                        <p>
+                          Category{' '}
+                          <span className="font-bold underline underline-offset-2">
+                            C / A
+                          </span>
+                        </p>
+                      </div>
+
                       <p>
                         Film{' '}
-                        <span className="border-b border-[#1A1814] font-bold">
+                        <span className="font-bold underline underline-offset-2">
                           HACKIT 5.0 (EASTMANCOLOR)
                         </span>
                       </p>
-                      <p>
+
+                      <p className="leading-relaxed">
                         Format{' '}
-                        <span className="border-b border-[#1A1814] font-bold">
+                        <span className="font-bold underline underline-offset-2">
                           24-HOUR NATIONAL-LEVEL HACKATHON
                         </span>
                       </p>
-                      <p>
-                        Length <span className="border-b border-[#1A1814] font-bold">24 HRS</span>{' '}
-                        &nbsp; Reels <span className="border-b border-[#1A1814] font-bold">01</span>{' '}
-                        &nbsp; <strong>*PASSED BY ALL JUDGES*</strong>
-                      </p>
+
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                        <span>
+                          Length{' '}
+                          <span className="font-bold underline underline-offset-2">
+                            24 HRS
+                          </span>
+                        </span>
+                        <span>
+                          Reels{' '}
+                          <span className="font-bold underline underline-offset-2">
+                            01
+                          </span>
+                        </span>
+                        <strong>*PASSED BY ALL JUDGES*</strong>
+                      </div>
                     </div>
 
-                    <div className="sm:col-span-4 border-2 border-[#1A1814] py-3 px-2 text-center bg-[#E8E2D0]">
+                    {/* RATING BOX */}
+                    <div className="border-2 border-[#1A1814] min-h-[125px] flex flex-col items-center justify-center px-3 py-4 bg-[#E8E2D0]">
                       <div className="censor-outline-text text-5xl sm:text-6xl select-none">
                         C/A
                       </div>
-                      <span className="block font-typewriter text-xs tracking-[0.2em] text-[#1A1814] mt-1 font-bold">
+                      <span className="font-typewriter text-[10px] sm:text-xs tracking-[0.18em] mt-2 font-bold text-center">
                         CODERS APPROVED
                       </span>
                     </div>
                   </div>
 
-                  <p className="text-xs leading-relaxed text-[#1A1814]/90">
-                    After examination of the film by the members of the Examining Committee, and on
-                    its recommendations, the Board hereby certifies that the hackathon is fit for
-                    unrestricted public exhibition — for coders only:
-                  </p>
+                  {/* EXAMINATION TEXT */}
+                  <div className="py-1">
+                    <p className="text-xs leading-[1.9] text-[#1A1814]/90 text-justify">
+                      After examination of the film by the members of the Examining Committee, and on
+                      its recommendations, the Board hereby certifies that the hackathon is fit for
+                      unrestricted public exhibition — for coders only:
+                    </p>
+                  </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 pl-2 text-xs font-bold text-[#1A1814]">
+                  {/* COMMITTEE MEMBERS */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 px-2 sm:px-3 py-2 text-xs font-bold text-[#1A1814]">
                     {cbccCertificateData.committeeMembers.map((member) => (
-                      <span key={member}>{member}</span>
+                      <div key={member} className="leading-relaxed">
+                        {member}
+                      </div>
                     ))}
                   </div>
 
-                  <div className="pt-1 text-xs">
-                    Applicant <strong>DEPT. OF INFORMATION TECHNOLOGY, SVCE</strong> &nbsp;·&nbsp;
-                    Producer <strong>AIT · CSI SVCE · CYBER NOVA</strong>
+                  {/* APPLICANT AND PRODUCER */}
+                  <div className="border-t border-[#1A1814]/25 pt-4 space-y-3 text-xs">
+                    <div className="grid grid-cols-1 sm:grid-cols-[100px_1fr] gap-1 sm:gap-3">
+                      <span>Applicant</span>
+                      <strong>DEPT. OF INFORMATION TECHNOLOGY, SVCE</strong>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-[100px_1fr] gap-1 sm:gap-3">
+                      <span>Producer</span>
+                      <strong>AIT · CSI SVCE · CYBER NOVA</strong>
+                    </div>
                   </div>
 
-                  {/* Bottom Signature Row */}
-                  <div className="flex flex-wrap items-end justify-between gap-4 pt-3 border-t border-[#1A1814]/25 text-xs">
-                    <span className="text-[#1A1814]/80">
+                  {/* SIGNATURE AND CERTIFICATION FOOTER */}
+                  <div className="border-t border-[#1A1814]/25 pt-4 pb-20 relative min-h-[110px]">
+                    <p className="text-xs leading-relaxed text-[#1A1814]/80 max-w-[65%]">
                       Further certified that all bugs have actually been carried out.
-                    </span>
+                    </p>
 
-                    <div className="text-center">
+                    <div className="absolute right-1 top-3 text-center w-40">
                       <svg viewBox="0 0 100 40" className="w-28 h-10 mx-auto">
                         <path
                           d="M3 30C14 4 20 38 32 12S48 36 58 14 74 32 96 8"
@@ -194,26 +245,26 @@ export const CertificationAndClapboardSection: React.FC = () => {
                           strokeLinecap="round"
                         />
                       </svg>
-                      <span className="text-[11px] tracking-[0.12em]">
+                      <span className="text-[10px] tracking-[0.08em]">
                         (CHAIRMAN, HACKIT BOARD)
                       </span>
                     </div>
-                  </div>
-                </div>
 
-                {/* Crimson PASSED Rubber Stamp (Positioned cleanly so it never overlaps C/A box) */}
-                <div
-                  className={`pointer-events-none absolute right-6 sm:right-10 bottom-16 border-4 border-[#C1121F] text-[#C1121F] font-display text-3xl sm:text-4xl tracking-[0.1em] px-4 py-1 -rotate-12 mix-blend-multiply transition-all duration-200 ${
-                    stampSlammed ? 'scale-100 opacity-90' : 'scale-150 opacity-0'
-                  }`}
-                >
-                  PASSED
+                    {/* PASSED STAMP */}
+                    <div
+                      className={`pointer-events-none absolute right-3 bottom-1 border-4 border-[#C1121F] text-[#C1121F] font-display text-3xl sm:text-4xl tracking-[0.1em] px-4 py-1 -rotate-12 mix-blend-multiply transition-all duration-200 ${
+                        stampSlammed ? 'scale-100 opacity-90' : 'scale-150 opacity-0'
+                      }`}
+                    >
+                      PASSED
+                    </div>
+                  </div>
                 </div>
               </div>
             </CinemaReveal>
           </div>
 
-          {/* Artifact 2 (5 Cols): The Authentic Wooden Clapboard Slate (Precision Grid Alignment) */}
+          {/* CLAPBOARD — ORIGINAL FUNCTIONALITY PRESERVED */}
           <div className="lg:col-span-5 w-full">
             <CinemaReveal variant="pop" delayMs={150}>
               <div
@@ -229,7 +280,6 @@ export const CertificationAndClapboardSection: React.FC = () => {
                 aria-label="Interactive Wooden Clapboard — Click to snap shut"
                 className="cursor-pointer select-none mx-auto max-w-md"
               >
-                {/* Top Hinged Clapper Arm */}
                 <div
                   className={`origin-bottom-left transition-transform duration-100 ${
                     clapped ? 'rotate-0' : '-rotate-12'
@@ -238,12 +288,9 @@ export const CertificationAndClapboardSection: React.FC = () => {
                   <div className="h-11 w-full slate-chevron-a border-2 border-[#111111]" />
                 </div>
 
-                {/* Bottom Fixed Clapper Bar */}
                 <div className="h-7 w-full slate-chevron-b border-2 border-[#111111]" />
 
-                {/* Hand-Chalked Acrylic Slate Body */}
                 <div className="bg-[#151515] border-[3px] border-[#F4EFE6] p-6 sm:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.9)] space-y-4">
-                  {/* PROD Row */}
                   <div className="grid grid-cols-[100px_1fr] items-center border-b border-[#FFFFFF]/25 pb-3">
                     <span className="font-typewriter text-xs tracking-[0.2em] text-[#AAAAAA] uppercase">
                       PROD.
@@ -253,7 +300,6 @@ export const CertificationAndClapboardSection: React.FC = () => {
                     </strong>
                   </div>
 
-                  {/* ROLL / SCENE / TAKE 3-Column Symmetric Grid */}
                   <div className="grid grid-cols-3 divide-x divide-[#FFFFFF]/25 border-b border-[#FFFFFF]/25 pb-4 text-center">
                     <div className="px-2">
                       <span className="block font-typewriter text-[11px] tracking-[0.2em] text-[#AAAAAA] uppercase mb-1">
@@ -283,7 +329,6 @@ export const CertificationAndClapboardSection: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* DIRECTOR Row */}
                   <div className="grid grid-cols-[100px_1fr] items-center border-b border-[#FFFFFF]/25 pb-3">
                     <span className="font-typewriter text-xs tracking-[0.2em] text-[#AAAAAA] uppercase">
                       DIRECTOR
@@ -293,7 +338,6 @@ export const CertificationAndClapboardSection: React.FC = () => {
                     </strong>
                   </div>
 
-                  {/* CAMERA Row */}
                   <div className="grid grid-cols-[100px_1fr] items-center border-b border-[#FFFFFF]/25 pb-3">
                     <span className="font-typewriter text-xs tracking-[0.2em] text-[#AAAAAA] uppercase">
                       CAMERA
@@ -303,7 +347,6 @@ export const CertificationAndClapboardSection: React.FC = () => {
                     </strong>
                   </div>
 
-                  {/* UNIT Row */}
                   <div className="grid grid-cols-[100px_1fr] items-center pt-1">
                     <span className="font-typewriter text-xs tracking-[0.2em] text-[#AAAAAA] uppercase">
                       UNIT
