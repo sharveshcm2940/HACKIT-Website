@@ -46,9 +46,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onRegisterClick }) => 
 
               {/* DEPARTMENT */}
               <div className="flex flex-col items-center text-center">
-                <div className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm md:text-base tracking-[0.12em] uppercase text-[#F2ECE1] leading-none">
+                <div className="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs md:text-sm tracking-[0.08em] uppercase text-[#F2ECE1] leading-tight">
                   <span className="text-[#E5A93C]">✦</span>
-                  <span>{eventConfig.venue.department}</span>
+                  <span className="whitespace-normal text-center">
+  {eventConfig.venue.department}
+</span>
                   <span className="text-[#E5A93C]">✦</span>
                 </div>
 

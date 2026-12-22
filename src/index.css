@@ -291,7 +291,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 32%;
+  object-position: center 41%;
   filter: none;
   transform: none;
   animation: none;
@@ -1196,8 +1196,8 @@ background-repeat: no-repeat;
   font-weight: 700;
   letter-spacing: 0.075em;
   line-height: 1.25;
-  margin-top: 60px;
-  color: #FFF8E9;
+  margin-top: 20px;
+  color: yellowgreen;
   text-shadow:
     0 2px 4px #000,
     0 0 12px rgba(0, 0, 0, 1),
@@ -1213,8 +1213,8 @@ background-repeat: no-repeat;
   align-items: center;
 
   width: 100%;
-  margin-top: 50px;
-  margin-bottom: auto;
+  margin-top: 25px;
+  
 }
 
 /* DEPARTMENT + TITLE */
@@ -1513,37 +1513,38 @@ background-repeat: no-repeat;
   .hero-event-cell > div {
     gap: 3px;
   }
-}/* COLLEGE NAME — BRIGHTER CREAM */
+}/* HERO — SOLID CINEMA YELLOW */
 .hero-college p {
-  color: #FFFDF5 !important;
-  font-weight: 700;
-  text-shadow:
-    0 2px 4px #000,
-    0 0 12px rgba(255, 248, 225, 0.3),
-    0 0 20px rgba(0, 0, 0, 0.9);
+  color: #FFFFFF !important;
+  font-size: clamp(28px, 3.3vw, 32px) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.055em;
+  text-shadow: 2px 3px 4px #000;
 }
 
-/* DEPARTMENT NAME */
+/* DEPARTMENT */
 .hero-title .inline-flex {
-  color: #FFFDF5 !important;
-  font-weight: 700;
-  text-shadow:
-    0 2px 5px #000,
-    0 0 12px rgba(255, 248, 225, 0.25);
+  color: #FFFFFF !important;
+  font-size: clamp(20px, 2.2vw, 29px) !important;
+  font-weight: 800 !important;
+  text-shadow: 2px 3px 4px #000;
 }
 
-/* GOLD STARS */
+/* GOLD DECORATIVE STARS */
 .hero-title .inline-flex span:first-child,
 .hero-title .inline-flex span:last-child {
-  color: #FFD477 !important;
-  text-shadow: 0 0 12px rgba(255, 212, 119, 0.8);
+  color: #FFDC32 !important;
+  text-shadow: none;
 }
 
 /* PRESENTS */
 .hero-title > div > div > p:not(.kollywood-title-caption) {
-  color: #FFFDF5 !important;
-  font-weight: 700;
-  text-shadow:
-    0 2px 5px #000,
-    0 0 12px rgba(255, 248, 225, 0.3);
+  color: #FFDC32 !important;
+  font-size: clamp(17px, 1.8vw, 23px) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.2em;
+  text-shadow: 2px 3px 4px #000;
+}
+.hero-title .inline-flex {
+  font-size: 20px !important;
 }
