@@ -4,9 +4,9 @@
  */
 
 import React, { useState } from 'react';
+import { StoryboardTimelineSection } from './sections/StoryboardTimelineSection';
 import { ContactSection } from './sections/ContactSection';
 import { PosterDialogueSection } from './sections/PosterDialogueSection';
-import { FAQSection } from './sections/FAQSection';
 import { eventConfig } from './config/event.config';
 import { cinemaSound } from './utils/sound';
 import { OpeningSequence } from './components/OpeningSequence';
@@ -16,7 +16,6 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './sections/HeroSection';
 import { ObjectivesSection } from './sections/ObjectivesSection';
 import { StorySection } from './sections/StorySection';
-import { StoryboardTimelineSection } from './sections/StoryboardTimelineSection';
 import { OrganisersSection } from './sections/OrganisersSection';
 import { VenueAndSponsorsSection } from './sections/VenueAndSponsorsSection';
 import { RegistrationSection } from './sections/RegistrationSection';
@@ -95,10 +94,10 @@ export default function App() {
         onSelectProblem={setSelectedProblem}
         onContinue={handleProblemContinue}
         />
-
+        <StoryboardTimelineSection />
         <FilmReelDivider reelLabel="REEL 03 · THE SIX-ACT SHOOTING SCRIPT" />
 
-        <StoryboardTimelineSection />
+      
 
        
         <PosterDialogueSection />
@@ -117,7 +116,7 @@ export default function App() {
         )}
 
         <OrganisersSection />
-        <FAQSection />
+  
 
         <RegistrationSection
   onRegisterClick={handleRegisterAction}

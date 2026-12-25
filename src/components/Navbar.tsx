@@ -5,6 +5,7 @@ interface NavbarProps {}
 const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'The Story', href: '#the-story' },
+  { label: 'Problem Statements', href: '#problem-statements' },
   { label: 'Timeline', href: '#timeline' },
   { label: 'Organisers', href: '#organisers' },
   { label: "FAQ", href: "#faq" },
