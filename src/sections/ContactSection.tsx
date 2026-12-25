@@ -1,27 +1,18 @@
+
 import React from 'react';
 import { CinemaReveal } from '../components/CinemaReveal';
 
 const contacts = [
   {
-    role: 'GENERAL ENQUIRIES',
-    name: 'Contact Person 01',
-    designation: 'Student Coordinator',
-    email: 'contact@example.com',
-    phone: '+91 XXXXX XXXXX',
+    name: 'M Hannah Felin',
+    role: 'GENERAL SECRETARY, AIT',
+    phone: '+91 73050 66339',
   },
   {
-    role: 'EVENT COORDINATION',
-    name: 'Contact Person 02',
-    designation: 'Student Coordinator',
-    email: 'coordinator@example.com',
-    phone: '+91 XXXXX XXXXX',
-  },
-  {
-    role: 'FACULTY COORDINATION',
-    name: 'Contact Person 03',
-    designation: 'Faculty Coordinator',
-    email: 'faculty@example.com',
-    phone: '+91 XXXXX XXXXX',
+    
+    name: 'Sharvesh CM',
+    role: 'JOINT SECRETARY, CSI',
+    phone: '+91 63835 53774',
   },
 ];
 
@@ -29,7 +20,7 @@ export const ContactSection: React.FC = () => {
   return (
     <section
       id="contact"
-      className="relative isolate w-full overflow-hidden bg-[#050404] py-20 sm:py-28 border-t border-[#5B0F18]/60"
+      className="relative isolate w-full overflow-hidden bg-[#050404] py-16 sm:py-24 border-t border-[#5B0F18]/60"
     >
       {/* BACKGROUND */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -43,27 +34,27 @@ export const ContactSection: React.FC = () => {
           }}
         />
 
-        {/* Vintage telephone — background only */}
+        {/* Vintage telephone */}
         <img
           src="/assets/images/contact-telephone.png"
           alt=""
           aria-hidden="true"
-          className="absolute right-0 top-0 h-full w-[65%] max-w-[650px] object-contain object-right opacity-30 mix-blend-screen"
+          className="absolute right-0 top-0 h-full w-[65%] max-w-[650px] object-contain object-right opacity-25 mix-blend-screen"
         />
 
-        {/* Dark cinematic overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#050404] via-[#050404]/90 to-[#050404]/55" />
+        {/* Cinematic dark overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#050404] via-[#050404]/90 to-[#050404]/65" />
 
         {/* Burgundy atmosphere */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#5B0F18]/10 via-transparent to-[#050404]/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#5B0F18]/10 via-transparent to-[#050404]/80" />
       </div>
 
-      {/* FOREGROUND CONTENT */}
+      {/* FOREGROUND */}
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
 
-        {/* SECTION HEADING */}
+        {/* HEADER */}
         <CinemaReveal variant="fade">
-          <div className="mb-14 sm:mb-20">
+          <div className="mb-12 sm:mb-16">
 
             <div className="flex items-center justify-between gap-4 border-b border-[#E5A93C]/30 pb-4">
               <span className="font-typewriter text-[10px] sm:text-xs tracking-[0.25em] uppercase text-[#E5A93C]">
@@ -75,8 +66,8 @@ export const ContactSection: React.FC = () => {
               </span>
             </div>
 
-            <div className="text-center mt-12">
-              <p className="font-typewriter text-xs tracking-[0.3em] uppercase text-[#E5A93C] mb-5">
+            <div className="text-center mt-10 sm:mt-12">
+              <p className="font-typewriter text-[10px] sm:text-xs tracking-[0.3em] uppercase text-[#E5A93C] mb-4">
                 STILL HAVE QUESTIONS?
               </p>
 
@@ -84,77 +75,68 @@ export const ContactSection: React.FC = () => {
                 Contact the Crew
               </h2>
 
-              <p className="font-body text-sm sm:text-base text-[#F2ECE1]/70 mt-5 max-w-xl mx-auto leading-relaxed">
-                Get in touch with the organising team for queries,
-                event information and assistance.
+              <p className="font-body text-sm sm:text-base text-[#F2ECE1]/65 mt-4 max-w-xl mx-auto leading-relaxed">
+                Reach out to the student leadership team for
+                event information, queries and assistance.
               </p>
             </div>
-
           </div>
         </CinemaReveal>
 
-        {/* CONTACT DETAILS */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-7">
+        {/* CONTACT CARDS */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-8 max-w-5xl mx-auto">
 
           {contacts.map((contact, index) => (
             <CinemaReveal
-              key={contact.role}
               variant="fade"
-              delayMs={index * 100}
+              delayMs={index * 120}
             >
-              <article className="relative h-full bg-[#0B0808]/90 border border-[#5B0F18] p-6 sm:p-7 transition-all duration-300 hover:border-[#E5A93C]/70 hover:bg-[#14110F]/95">
+              <article className="group relative h-full bg-[#0B0808]/90 border border-[#5B0F18]/80 p-6 sm:p-8 transition-all duration-300 hover:border-[#E5A93C]/70 hover:bg-[#100B0B]/95">
 
-                {/* Top gold line */}
-                <div className="absolute top-0 left-0 w-16 h-[2px] bg-[#E5A93C]" />
+                {/* Gold top accent */}
+                <div className="absolute top-0 left-0 w-20 h-[2px] bg-[#E5A93C]" />
 
-                {/* Contact category */}
-                <div className="flex items-center justify-between gap-3 mb-8">
-                  <span className="font-typewriter text-[10px] tracking-[0.2em] uppercase text-[#E5A93C]">
-                    {contact.role}
-                  </span>
+                {/* Club and serial number */}
+                <div className="flex items-center justify-between mb-9">
+                 
 
                   <span className="font-typewriter text-xs text-[#8B1E2D]">
                     0{index + 1}
                   </span>
                 </div>
 
-                {/* Contact name */}
-                <h3 className="font-display text-xl sm:text-2xl font-semibold uppercase tracking-wide text-[#F2ECE1]">
+                {/* Name */}
+                <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-[#F2ECE1] transition-colors group-hover:text-[#E5A93C]">
                   {contact.name}
                 </h3>
 
-                <p className="font-body text-sm text-[#F2ECE1]/55 mt-2">
-                  {contact.designation}
+                {/* Position */}
+                <p className="font-typewriter text-[10px] sm:text-xs tracking-[0.16em] text-[#E5A93C] mt-3">
+                  {contact.role}
                 </p>
 
                 {/* Divider */}
-                <div className="h-px bg-gradient-to-r from-[#5B0F18] via-[#E5A93C]/40 to-transparent my-7" />
-
-                {/* Email */}
-                <div className="mb-5">
-                  <p className="font-typewriter text-[10px] tracking-[0.2em] uppercase text-[#E5A93C] mb-2">
-                    EMAIL
-                  </p>
-
-                  <p className="font-body text-sm text-[#F2ECE1]/85 break-all">
-                    {contact.email}
-                  </p>
-                </div>
+                <div className="h-px bg-gradient-to-r from-[#5B0F18] via-[#E5A93C]/40 to-transparent my-8" />
 
                 {/* Phone */}
                 <div>
-                  <p className="font-typewriter text-[10px] tracking-[0.2em] uppercase text-[#E5A93C] mb-2">
+                  <p className="font-typewriter text-[10px] tracking-[0.2em] uppercase text-[#E5A93C] mb-3">
                     PHONE
                   </p>
 
-                  <p className="font-body text-sm text-[#F2ECE1]/85">
+                  <a
+                    href={`tel:${contact.phone.replace(/\s/g, '')}`}
+                    className="inline-flex items-center gap-3 font-body text-base sm:text-lg text-[#F2ECE1]/90 transition-colors hover:text-[#E5A93C]"
+                  >
+                    <span className="text-[#E5A93C]">↗</span>
                     {contact.phone}
-                  </p>
+                  </a>
                 </div>
 
-                {/* Bottom detail */}
-                <div className="flex items-center gap-2 mt-8 pt-4 border-t border-[#F2ECE1]/10">
+                {/* Bottom label */}
+                <div className="flex items-center gap-2 mt-9 pt-5 border-t border-[#F2ECE1]/10">
                   <span className="text-[#C1121F]">✦</span>
+
                   <span className="font-typewriter text-[9px] tracking-[0.18em] uppercase text-[#F2ECE1]/45">
                     HACKIT 5.0 ORGANISING TEAM
                   </span>
@@ -166,11 +148,11 @@ export const ContactSection: React.FC = () => {
 
         </div>
 
-        {/* CLOSING LINE */}
+        {/* CLOSING */}
         <CinemaReveal variant="fade">
-          <div className="mt-16 sm:mt-20 text-center border-t border-[#5B0F18]/60 pt-8">
+          <div className="mt-14 sm:mt-20 text-center border-t border-[#5B0F18]/60 pt-8">
 
-            <p className="font-typewriter text-[10px] sm:text-xs tracking-[0.25em] uppercase text-[#F2ECE1]/60">
+            <p className="font-typewriter text-[10px] sm:text-xs tracking-[0.25em] uppercase text-[#F2ECE1]/55">
               STILL HAVE QUESTIONS? CONTACT THE EVENT ORGANISERS.
             </p>
 
