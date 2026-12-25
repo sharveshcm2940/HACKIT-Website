@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { CinemaReveal } from '../components/CinemaReveal';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, Check, Link2, Search, X } from 'lucide-react';
 
 export interface ProblemStatement {
   code: string;
@@ -942,33 +942,21 @@ An automated release gate that lets teams deploy AI with greater confidence.`,
   },
 ];
 
-type MainPath = 'home' | 'originals' | 'industry' | 'open';
-type IndustryPath = 'partners' | 'alumni';
+type PathwayFilter = 'all' | 'originals' | 'industry' | 'open';
 
-const ORIGINALS = PROBLEM_STATEMENTS.filter(
-  (ps) => ps.category === 'HackIT Originals'
-);
-
-const PARTNERS = PROBLEM_STATEMENTS.filter(
-  (ps) => ps.category === 'Partner Challenges'
-);
-
-const ALUMNI = PROBLEM_STATEMENTS.filter(
-  (ps) => ps.category === 'Alumni Edge'
-);
-
-const PARTNER_NAMES = Array.from(
-  new Set(PARTNERS.map((ps) => ps.contributor))
-);
-
-const ALUMNI_NAMES = Array.from(
-  new Set(ALUMNI.map((ps) => ps.contributor))
-);
+interface ParsedBrief {
+  theProblem: string;
+  whoFacesIt: string;
+  whatToBuildIntro: string;
+  capabilities: string[];
+  moveBeyond: string;
+  expectedOutcome: string;
+}
 
 const OPEN_INNOVATION_SELECTION: ProblemStatement = {
   code: 'OPEN-INNOVATION',
   title: 'Open Innovation',
-  domain: 'Your own problem statement',
+  domain: 'Open Innovation',
   track: 'Open Innovation',
   category: 'Open Innovation',
   contributor: 'Participant-proposed',
@@ -977,150 +965,568 @@ const OPEN_INNOVATION_SELECTION: ProblemStatement = {
     'Bring a problem you have identified yourself and propose your own solution. There is no predefined problem statement in this pathway. Explain who experiences the problem, why it matters, and how your solution could create measurable impact.',
 };
 
-const DOMAIN_INFO: Record<string, string> = {
-  'AI & Intelligent Systems':
-    'Build intelligent systems using machine learning, computer vision, language technologies and data-driven decision support.',
-  'IoT & Embedded Intelligence':
-    'Create connected devices and embedded systems using sensors, firmware, edge computing and real-time monitoring.',
-  'Cybersecurity & Digital Trust':
-    'Address digital safety through threat detection, secure systems, privacy, identity and fraud prevention.',
-  'Smart Mobility & Urban Systems':
-    'Solve transport, logistics and city infrastructure challenges with mapping, prediction and optimisation.',
-  'HealthTech & Assistive Technology':
-    'Improve healthcare workflows, accessibility, patient support and assistive technologies.',
-  'FinTech & Digital Finance':
-    'Explore transparent financial tools, payments, fraud prevention and data-backed financial decisions.',
-  'AgriTech, Climate & Sustainable Innovation':
-    'Apply technology to agriculture, energy, climate resilience, resource efficiency and sustainability.',
+const ALL_PROBLEMS: ProblemStatement[] = [
+  ...PROBLEM_STATEMENTS,
+  OPEN_INNOVATION_SELECTION,
+];
+
+const ORIGINALS_COUNT = PROBLEM_STATEMENTS.filter(
+  (ps) => ps.category === 'HackIT Originals'
+).length;
+
+const INDUSTRY_COUNT = PROBLEM_STATEMENTS.filter(
+  (ps) =>
+    ps.category === 'Partner Challenges' || ps.category === 'Alumni Edge'
+).length;
+
+const ALL_DOMAINS: string[] = Array.from(
+  new Set(ALL_PROBLEMS.map((ps) => ps.domain))
+);
+
+const PATHWAY_OPTIONS: Array<{
+  id: PathwayFilter;
+  label: string;
+  count: number;
+}> = [
+  { id: 'all', label: 'All', count: ALL_PROBLEMS.length },
+  { id: 'originals', label: 'Hackit Originals', count: ORIGINALS_COUNT },
+  { id: 'industry', label: 'Industry Frontiers', count: INDUSTRY_COUNT },
+  { id: 'open', label: 'Open Innovation', count: 1 },
+];
+
+const displayNumber = (code: string) =>
+  code === 'OPEN-INNOVATION' ? 'OPEN' : code;
+
+const getPathwayLabel = (category: string) => {
+  if (category === 'HackIT Originals') return 'Hackit Originals';
+  if (category === 'Partner Challenges') return 'Industry Partner';
+  if (category === 'Alumni Edge') return 'Alumni Edge';
+  return 'Open Innovation';
 };
 
-const SURFACE =
-  'border border-[#E5A93C]/35 bg-black/85 text-left shadow-lg shadow-black/40';
-
-const ACTION =
-  'inline-flex items-center justify-center border border-[#E5A93C] bg-black/85 px-4 py-2 text-xs font-semibold tracking-[0.14em] text-[#F2ECE1] transition-colors hover:bg-[#E5A93C] hover:text-[#1A1814]';
-
-const shortDescription = (text: string) => {
-  const first = text.split(/\n\s*\n/)[0] || text;
-  return first.length > 230
-    ? `${first.slice(0, 227).trim()}…`
-    : first;
+const matchesPathway = (ps: ProblemStatement, pathway: PathwayFilter) => {
+  if (pathway === 'all') return true;
+  if (pathway === 'originals') return ps.category === 'HackIT Originals';
+  if (pathway === 'industry') {
+    return (
+      ps.category === 'Partner Challenges' || ps.category === 'Alumni Edge'
+    );
+  }
+  return ps.category === 'Open Innovation';
 };
 
-const DescriptionContent: React.FC<{ text: string }> = ({ text }) => {
-  const lines = (text ?? '').split(/\r?\n/);
+const parseBrief = (ps: ProblemStatement): ParsedBrief => {
+  if (ps.code === 'OPEN-INNOVATION') {
+    return {
+      theProblem:
+        'Bring a problem you have identified yourself and propose your own solution. There is no predefined problem statement in this pathway.',
+      whoFacesIt: '[TO BE ADDED]',
+      whatToBuildIntro:
+        'Explain who experiences the problem, why it matters, and how your solution could create measurable impact.',
+      capabilities: [],
+      moveBeyond: '',
+      expectedOutcome: '',
+    };
+  }
+
+  const paragraphs = (ps.description ?? '')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  const theProblem = paragraphs[0] ?? '[TO BE ADDED]';
+  const capableIdx = paragraphs.findIndex((p) =>
+    p.toLowerCase().includes('capable of')
+  );
+  const moveIdx = paragraphs.findIndex((p) =>
+    p.toLowerCase().startsWith('the solution should move beyond')
+  );
+  const outcomeIdx = paragraphs.findIndex((p) =>
+    p.toUpperCase().startsWith('EXPECTED OUTCOME')
+  );
+
+  const whatToBuildIntro =
+    capableIdx > 1
+      ? paragraphs.slice(1, capableIdx).join(' ')
+      : (paragraphs[1] ?? '');
+
+  const bulletStart = capableIdx >= 0 ? capableIdx + 1 : 2;
+  const bulletEnd =
+    moveIdx >= 0 ? moveIdx : outcomeIdx >= 0 ? outcomeIdx : paragraphs.length;
+
+  const capabilities = paragraphs
+    .slice(bulletStart, bulletEnd)
+    .flatMap((block) => block.split(/\r?\n/))
+    .map((line) => line.trim())
+    .filter((line) => line.startsWith('•'))
+    .map((line) => line.replace(/^•\s*/, ''));
+
+  const moveBeyond = moveIdx >= 0 ? paragraphs[moveIdx] : '';
+  const expectedOutcome =
+    outcomeIdx >= 0 ? paragraphs.slice(outcomeIdx + 1).join(' ') : '';
+
+  return {
+    theProblem,
+    whoFacesIt: '[TO BE ADDED]',
+    whatToBuildIntro,
+    capabilities,
+    moveBeyond,
+    expectedOutcome,
+  };
+};
+
+const getOneLineSummary = (ps: ProblemStatement): string => {
+  const firstPara = (ps.description ?? '').split(/\n\s*\n/)[0]?.trim() ?? '';
+  const firstSentenceMatch = firstPara.match(/^[^.!?]+[.!?]/);
+  return firstSentenceMatch ? firstSentenceMatch[0].trim() : firstPara;
+};
+
+const buildShareUrl = (code: string) => {
+  if (typeof window === 'undefined') {
+    return `?ps=${encodeURIComponent(code)}#problem-statements`;
+  }
+  const url = new URL(window.location.href);
+  url.searchParams.set('ps', code);
+  url.hash = 'problem-statements';
+  return url.toString();
+};
+
+const copyTextToClipboard = async (text: string): Promise<boolean> => {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fallback below
+  }
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.left = '-9999px';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    return ok;
+  } catch {
+    return false;
+  }
+};
+
+interface BriefSheetProps {
+  problem: ProblemStatement;
+  isChosen: boolean;
+  copiedCode: string | null;
+  onCopyLink: (code: string) => void;
+  onChoose: (ps: ProblemStatement) => void;
+  onContinue: () => void;
+  headingId?: string;
+}
+
+const BriefSheet: React.FC<BriefSheetProps> = ({
+  problem,
+  isChosen,
+  copiedCode,
+  onCopyLink,
+  onChoose,
+  onContinue,
+  headingId,
+}) => {
+  const brief = useMemo(() => parseBrief(problem), [problem]);
+  const isCopied = copiedCode === problem.code;
+  const sharePath = `?ps=${problem.code}#problem-statements`;
 
   return (
-    <div className="space-y-2 text-[#F2ECE1]">
-      {lines.map((line, index) => {
-        const value = line.trim();
+    <article className="flex h-full flex-col bg-[#E9DFC8] text-[#17120E]">
+      {/* Scrollable dossier content */}
+      <div className="flex-1 overflow-y-auto p-5 sm:px-6 sm:py-5">
+        {/* Top index metadata bar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#17120E] pb-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-block bg-[#17120E] px-2.5 py-1 text-xs font-semibold tabular-nums text-[#C8932F]">
+              {displayNumber(problem.code)}
+            </span>
+            <span className="inline-block border border-[#17120E] bg-[#C8932F] px-2.5 py-1 text-xs font-semibold text-[#17120E]">
+              {getPathwayLabel(problem.category)}
+            </span>
+            <span className="text-sm font-medium text-[#17120E]">
+              {problem.domain}
+            </span>
+          </div>
 
-        if (!value) {
-          return <div key={index} className="h-2" />;
-        }
-
-        if (value === 'EXPECTED OUTCOME:') {
-          return (
-            <h4
-              key={index}
-              className="pt-4 font-bold tracking-wider text-[#E5A93C]"
-            >
-              EXPECTED OUTCOME
-            </h4>
-          );
-        }
-
-        if (value.startsWith('• ')) {
-          return (
-            <p
-              key={index}
-              className="pl-3 text-sm leading-7 text-[#F2ECE1]"
-            >
-              <span className="mr-2 text-[#E5A93C]">•</span>
-              {value.slice(2)}
-            </p>
-          );
-        }
-
-        return (
-          <p
-            key={index}
-            className="text-sm leading-7 text-[#F2ECE1]"
+          <button
+            type="button"
+            onClick={() => onCopyLink(problem.code)}
+            className="inline-flex items-center gap-1.5 border border-[#17120E] bg-[#E9DFC8] px-3 py-1.5 text-xs font-semibold text-[#17120E] transition-colors hover:bg-[#17120E] hover:text-[#E9DFC8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8201A]"
+            aria-label={`Copy shareable link for ${problem.title}`}
           >
-            {value}
+            {isCopied ? (
+              <>
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Link copied</span>
+              </>
+            ) : (
+              <>
+                <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Copy link</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        {/* Title & permalink reference */}
+        <div className="border-b border-[#17120E]/25 py-3.5">
+          <h3
+            id={headingId}
+            className="script-library-heading text-3xl leading-[1.08] text-[#17120E] sm:text-4xl"
+          >
+            {problem.title}
+          </h3>
+          <p className="mt-1.5 break-all text-xs font-medium text-[#17120E]/80">
+            Shareable link:{' '}
+            <a
+              href={sharePath}
+              onClick={(e) => {
+                e.preventDefault();
+                onCopyLink(problem.code);
+              }}
+              className="font-semibold underline decoration-[#A8201A] underline-offset-2 hover:text-[#A8201A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8201A]"
+            >
+              {sharePath}
+            </a>
           </p>
-        );
-      })}
-    </div>
+        </div>
+
+        {/* Brief sections */}
+        <div className="divide-y divide-[#17120E]/20">
+          <div className="py-3.5">
+            <h4 className="script-library-heading text-lg text-[#A8201A]">
+              The problem
+            </h4>
+            <p className="mt-1.5 max-w-[65ch] text-sm leading-6 text-[#17120E] sm:text-base sm:leading-7">
+              {brief.theProblem}
+            </p>
+          </div>
+
+          <div className="py-3.5">
+            <h4 className="script-library-heading text-lg text-[#A8201A]">
+              Who faces it
+            </h4>
+            <p className="mt-1.5 inline-block border border-[#17120E] bg-[#C8932F] px-2.5 py-0.5 text-xs font-bold text-[#17120E]">
+              {brief.whoFacesIt}
+            </p>
+          </div>
+
+          <div className="py-3.5">
+            <h4 className="script-library-heading text-lg text-[#A8201A]">
+              What to build
+            </h4>
+            {brief.whatToBuildIntro && (
+              <p className="mt-1.5 max-w-[65ch] text-sm leading-6 text-[#17120E] sm:text-base sm:leading-7">
+                {brief.whatToBuildIntro}
+              </p>
+            )}
+
+            {brief.capabilities.length > 0 && (
+              <ul className="mt-4 max-w-[65ch] space-y-2 border-l-2 border-[#17120E] pl-4">
+                {brief.capabilities.map((item, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-2.5 text-sm leading-6 text-[#17120E] sm:text-base"
+                  >
+                    <span
+                      className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-[#A8201A]"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {brief.moveBeyond && (
+              <p className="mt-4 max-w-[65ch] border-l-4 border-[#C8932F] bg-[#17120E] px-4 py-3 text-sm leading-6 text-[#E9DFC8]">
+                {brief.moveBeyond}
+              </p>
+            )}
+
+            {brief.expectedOutcome && (
+              <div className="mt-4 max-w-[65ch] border border-[#17120E] p-4">
+                <p className="text-xs font-bold text-[#A8201A]">
+                  Expected outcome
+                </p>
+                <p className="mt-1 text-sm leading-6 text-[#17120E] sm:text-base">
+                  {brief.expectedOutcome}
+                </p>
+              </div>
+            )}
+          </div>
+
+          <div className="py-3.5">
+            <h4 className="script-library-heading text-lg text-[#A8201A]">
+              Contributed by
+            </h4>
+            <p className="mt-1.5 text-sm font-semibold text-[#17120E] sm:text-base">
+              {problem.contributor}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Action footer */}
+      <div className="border-t-2 border-[#17120E] bg-[#E9DFC8] px-5 py-3.5 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onChoose(problem)}
+              className={
+                isChosen
+                  ? 'inline-flex items-center gap-2 border-2 border-[#17120E] bg-[#17120E] px-5 py-2.5 text-sm font-semibold text-[#C8932F] transition-colors hover:bg-[#A8201A] hover:text-[#E9DFC8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8201A]'
+                  : 'inline-flex items-center gap-2 border-2 border-[#17120E] bg-[#A8201A] px-5 py-2.5 text-sm font-semibold text-[#E9DFC8] transition-colors hover:bg-[#17120E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17120E]'
+              }
+            >
+              {isChosen ? (
+                <>
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                  <span>Chosen for your team</span>
+                </>
+              ) : (
+                <span>Choose this problem</span>
+              )}
+            </button>
+
+            {isChosen && (
+              <button
+                type="button"
+                onClick={onContinue}
+                className="inline-flex items-center border-2 border-[#17120E] bg-[#C8932F] px-4 py-2.5 text-sm font-semibold text-[#17120E] transition-colors hover:bg-[#17120E] hover:text-[#E9DFC8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8201A]"
+              >
+                Continue to registration
+              </button>
+            )}
+          </div>
+
+          <p className="text-xs font-medium text-[#17120E]/85" role="status">
+            {isCopied
+              ? 'Shareable link copied to clipboard.'
+              : isChosen
+                ? `Selected: ${displayNumber(problem.code)}`
+                : 'Select this script for registration.'}
+          </p>
+        </div>
+      </div>
+    </article>
   );
 };
 
 export const ProblemStatementsArena: React.FC<
   ProblemStatementsArenaProps
-> = ({
-  onSelectProblem,
-  selectedCode: controlledCode,
-  onContinue,
-}) => {
-  const [path, setPath] = useState<MainPath>('home');
-  const [industryPath, setIndustryPath] =
-    useState<IndustryPath>('partners');
-  const [activeDomain, setActiveDomain] = useState<string | null>(null);
-  const [activeContributor, setActiveContributor] =
-    useState<string | null>(null);
-  const [selectedPartner, setSelectedPartner] =
-    useState<string | null>(null);
-  const [activeProblem, setActiveProblem] =
-    useState<ProblemStatement | null>(null);
-  const [internalSelected, setInternalSelected] =
-    useState<string | null>(null);
-  const [openSelected, setOpenSelected] = useState(false);
+> = ({ onSelectProblem, selectedCode: controlledCode, onContinue }) => {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [pathway, setPathway] = useState<PathwayFilter>('all');
+  const [domainFilter, setDomainFilter] = useState<string>('all');
+  const [activeCode, setActiveCode] = useState<string>(ALL_PROBLEMS[0].code);
+  const [internalSelected, setInternalSelected] = useState<string | null>(null);
+  const [mobileBriefOpen, setMobileBriefOpen] = useState(false);
+  const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
-  const activeCode = controlledCode ?? internalSelected;
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const rowRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const mobileBackBtnRef = useRef<HTMLButtonElement | null>(null);
+  const savedScrollYRef = useRef<number>(0);
+  const lastOpenedCodeRef = useRef<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
 
-  const selectedProblem =
-    PROBLEM_STATEMENTS.find((ps) => ps.code === activeCode) ?? null;
+  const chosenCode = controlledCode ?? internalSelected;
 
-  const isOpenSelected =
-    activeCode === OPEN_INNOVATION_SELECTION.code || openSelected;
+  // Read shareable ?ps= query parameter on initial load
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const paramCode = params.get('ps');
+    if (!paramCode) return;
 
-  const domains = useMemo(
-    () => Array.from(new Set(ORIGINALS.map((ps) => ps.domain))),
-    []
-  );
+    const match = ALL_PROBLEMS.find(
+      (ps) => ps.code.toLowerCase() === paramCode.trim().toLowerCase()
+    );
+    if (!match) return;
 
-  const visibleOriginals = activeDomain
-    ? ORIGINALS.filter((ps) => ps.domain === activeDomain)
-    : [];
+    setActiveCode(match.code);
+    setPathway('all');
+    setDomainFilter('all');
+    setSearchQuery('');
 
-  const contributorProblems =
-    industryPath === 'partners' ? PARTNERS : ALUMNI;
+    window.setTimeout(() => {
+      sectionRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }, 50);
 
-  const contributors =
-    industryPath === 'partners' ? PARTNER_NAMES : ALUMNI_NAMES;
+    if (window.matchMedia('(max-width: 1023px)').matches) {
+      savedScrollYRef.current = window.scrollY;
+      lastOpenedCodeRef.current = match.code;
+      setMobileBriefOpen(true);
+    }
+  }, []);
 
-  const selectProblem = (ps: ProblemStatement) => {
+  // Lock body scroll & manage Escape/focus when mobile brief is open
+  useEffect(() => {
+    if (!mobileBriefOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    mobileBackBtnRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeMobileBrief();
+      }
+    };
+
+    const mediaQuery = window.matchMedia('(min-width: 1024px)');
+    const handleViewportChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setMobileBriefOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    mediaQuery.addEventListener?.('change', handleViewportChange);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      mediaQuery.removeEventListener?.('change', handleViewportChange);
+    };
+  }, [mobileBriefOpen]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  const filteredProblems = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    return ALL_PROBLEMS.filter((ps) => {
+      if (!matchesPathway(ps, pathway)) return false;
+      if (domainFilter !== 'all' && ps.domain !== domainFilter) return false;
+      if (!query) return true;
+
+      const haystack = [
+        ps.code,
+        displayNumber(ps.code),
+        ps.title,
+        ps.domain,
+        ps.contributor,
+        getPathwayLabel(ps.category),
+        ps.description,
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      return haystack.includes(query);
+    });
+  }, [searchQuery, pathway, domainFilter]);
+
+  const activeProblem = useMemo(() => {
+    if (filteredProblems.length === 0) return null;
+    return (
+      filteredProblems.find((ps) => ps.code === activeCode) ??
+      filteredProblems[0]
+    );
+  }, [filteredProblems, activeCode]);
+
+  const hasActiveFilters =
+    searchQuery.trim() !== '' || pathway !== 'all' || domainFilter !== 'all';
+
+  const syncUrlWithProblem = (code: string) => {
+    try {
+      const nextUrl = buildShareUrl(code);
+      window.history.replaceState(null, '', nextUrl);
+    } catch {
+      // Ignore history errors in restricted environments
+    }
+  };
+
+  const openProblem = (ps: ProblemStatement, openOverlayIfMobile: boolean) => {
+    setActiveCode(ps.code);
+    syncUrlWithProblem(ps.code);
+
+    if (
+      openOverlayIfMobile &&
+      window.matchMedia('(max-width: 1023px)').matches
+    ) {
+      savedScrollYRef.current = window.scrollY;
+      lastOpenedCodeRef.current = ps.code;
+      setMobileBriefOpen(true);
+    }
+  };
+
+  const closeMobileBrief = () => {
+    setMobileBriefOpen(false);
+    const restoreY = savedScrollYRef.current;
+    const restoreCode = lastOpenedCodeRef.current;
+
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: restoreY, behavior: 'auto' });
+      if (restoreCode) {
+        rowRefs.current[restoreCode]?.focus({ preventScroll: true });
+      }
+    });
+  };
+
+  const handleListKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    let nextIndex = -1;
+    if (event.key === 'ArrowDown') {
+      nextIndex = Math.min(filteredProblems.length - 1, index + 1);
+    } else if (event.key === 'ArrowUp') {
+      nextIndex = Math.max(0, index - 1);
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = filteredProblems.length - 1;
+    }
+
+    if (nextIndex >= 0 && nextIndex !== index) {
+      event.preventDefault();
+      const target = filteredProblems[nextIndex];
+      if (!target) return;
+      setActiveCode(target.code);
+      syncUrlWithProblem(target.code);
+      rowRefs.current[target.code]?.focus();
+    }
+  };
+
+  const handleCopyLink = async (code: string) => {
+    const shareUrl = buildShareUrl(code);
+    syncUrlWithProblem(code);
+    const ok = await copyTextToClipboard(shareUrl);
+    if (ok) {
+      setCopiedCode(code);
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedCode(null);
+      }, 2500);
+    }
+  };
+
+  const handleChooseProblem = (ps: ProblemStatement) => {
     setInternalSelected(ps.code);
-    setOpenSelected(false);
+    syncUrlWithProblem(ps.code);
     onSelectProblem?.(ps);
-    setActiveProblem(null);
   };
 
-  const selectOpenInnovation = () => {
-    setInternalSelected(OPEN_INNOVATION_SELECTION.code);
-    setOpenSelected(true);
-    onSelectProblem?.(OPEN_INNOVATION_SELECTION);
-  };
-
-  const goHome = () => {
-    setPath('home');
-    setActiveDomain(null);
-    setActiveContributor(null);
-    setSelectedPartner(null);
-    setActiveProblem(null);
-  };
-
-  const continueToRegistration = () => {
+  const handleContinue = () => {
+    if (mobileBriefOpen) {
+      setMobileBriefOpen(false);
+      document.body.style.overflow = '';
+    }
     if (onContinue) {
       onContinue();
     } else {
@@ -1130,624 +1536,319 @@ export const ProblemStatementsArena: React.FC<
     }
   };
 
+  const clearFilters = () => {
+    setSearchQuery('');
+    setPathway('all');
+    setDomainFilter('all');
+  };
+
+  const chosenProblem = chosenCode
+    ? (ALL_PROBLEMS.find((ps) => ps.code === chosenCode) ?? null)
+    : null;
+
   return (
     <section
+      ref={sectionRef}
       id="problem-statements"
-      className="relative isolate w-full overflow-hidden border-b-4 border-[#1A1814] py-14 sm:py-18"
+      aria-labelledby="script-library-title"
+      className="script-library-body w-full border-y-4 border-[#17120E] bg-[#E9DFC8] text-[#17120E]"
     >
-      <div
-        className="absolute inset-0 -z-20 bg-cover bg-center"
-        style={{
-          backgroundImage:
-            "url('/assets/backgrounds/kollywood-poster-collage1.webp')",
-        }}
-        aria-hidden="true"
-      />
-
-      <div
-        className="absolute inset-0 -z-10 bg-black/75"
-        aria-hidden="true"
-      />
-
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <CinemaReveal variant="fade">
-          <header className="mb-8 border-b border-[#E5A93C]/45 pb-5">
-            <p className="mb-2 text-[11px] font-bold tracking-[0.25em] text-[#E5A93C]">
-              HACKIT 5.0 · CHALLENGES
+      <div className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
+        {/* Masthead */}
+        <header className="flex flex-col gap-3 border-b-2 border-[#17120E] pb-3.5 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="inline-block bg-[#A8201A] px-2.5 py-0.5 text-xs font-semibold text-[#E9DFC8]">
+              Script Library · Hackit 5.0
             </p>
-
-            <h2 className="text-3xl font-semibold uppercase leading-tight tracking-wide text-[#F2ECE1] sm:text-5xl">
+            <h2
+              id="script-library-title"
+              className="script-library-heading mt-1.5 text-4xl leading-[1.02] text-[#17120E] sm:text-5xl"
+            >
               Problem Statements Arena
             </h2>
+          </div>
 
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-[#F2ECE1]">
-              Explore the available pathways, read the problem briefs and
-              select the challenge your team wants to work on.
-            </p>
-          </header>
-        </CinemaReveal>
-
-        {path !== 'home' && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={goHome}
-              className="text-xs font-semibold tracking-[0.14em] text-[#F2ECE1] hover:text-[#E5A93C]"
-            >
-              ← ALL PATHWAYS
-            </button>
-
-            {activeCode && (
-              <span className="text-xs text-[#F2ECE1]">
-                Selected:{' '}
-                <span className="font-semibold text-[#E5A93C]">
-                  {activeCode}
+          <div className="flex flex-wrap items-center gap-3">
+            {chosenProblem ? (
+              <div className="flex flex-wrap items-center gap-2 border-2 border-[#17120E] bg-[#17120E] px-3 py-2 text-xs font-semibold text-[#E9DFC8]">
+                <span className="text-[#C8932F]">
+                  Chosen: {displayNumber(chosenProblem.code)}
                 </span>
-              </span>
-            )}
-          </div>
-        )}
-
-        {path === 'home' && (
-          <div className="grid gap-4 md:grid-cols-3">
-            <button
-              type="button"
-              onClick={() => {
-                setPath('originals');
-                setActiveDomain(null);
-              }}
-              className={`${SURFACE} rounded-sm p-5 sm:p-6`}
-            >
-              <span className="text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">
-                01 · HACKIT CURATED
-              </span>
-
-              <h3 className="mt-3 text-xl font-bold uppercase tracking-wide text-[#F2ECE1]">
-                HACKIT Originals
-              </h3>
-
-              <p className="mt-2 text-sm leading-6 text-[#F2ECE1]/95">
-                Explore {ORIGINALS.length} challenges created by the HACKIT
-                team, grouped by technical domain.
-              </p>
-
-              <span className="mt-5 block text-xs font-bold tracking-[0.15em] text-[#E5A93C]">
-                EXPLORE CHALLENGES →
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setPath('industry');
-                setIndustryPath('partners');
-                setActiveContributor(null);
-              }}
-              className={`${SURFACE} rounded-sm p-5 sm:p-6`}
-            >
-              <span className="text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">
-                02 · INDUSTRY + ALUMNI
-              </span>
-
-              <h3 className="mt-3 text-xl font-bold uppercase tracking-wide text-[#F2ECE1]">
-                Industry Frontiers
-              </h3>
-
-              <p className="mt-2 text-sm leading-6 text-[#F2ECE1]/95">
-                Work on {PARTNERS.length + ALUMNI.length} real-world challenges
-                contributed by industry partners and SVCE alumni.
-              </p>
-
-              <span className="mt-5 block text-xs font-bold tracking-[0.15em] text-[#E5A93C]">
-                EXPLORE CHALLENGES →
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setPath('open')}
-              className={`${SURFACE} rounded-sm p-5 sm:p-6`}
-            >
-              <span className="text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">
-                03 · BRING YOUR OWN IDEA
-              </span>
-
-              <h3 className="mt-3 text-xl font-bold uppercase tracking-wide text-[#F2ECE1]">
-                Open Innovation
-              </h3>
-
-              <p className="mt-2 text-sm leading-6 text-[#F2ECE1]/95">
-                Start with a problem of your own. There is no predefined problem
-                statement in this pathway.
-              </p>
-
-              <span className="mt-5 block text-xs font-bold tracking-[0.15em] text-[#E5A93C]">
-                EXPLORE THIS PATH →
-              </span>
-            </button>
-          </div>
-        )}
-
-        {path === 'originals' && (
-          <div className="rounded-sm border border-[#E5A93C]/35 bg-black/85 p-5 sm:p-6">
-            <div className="mb-5">
-              <h3 className="text-xl font-bold uppercase tracking-wide text-[#F2ECE1]">
-                HACKIT Originals
-              </h3>
-
-              <p className="mt-1 text-sm text-[#F2ECE1]/95">
-                Choose a domain to see its problem statements.
-              </p>
-            </div>
-
-            {!activeDomain ? (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {domains.map((domain) => {
-                  const domainPS = ORIGINALS.filter(
-                    (ps) => ps.domain === domain
-                  );
-
-                  return (
-                    <button
-                      key={domain}
-                      type="button"
-                      onClick={() => setActiveDomain(domain)}
-                      className="rounded-sm border border-[#E5A93C]/25 bg-black/85 p-5 text-left transition-colors hover:border-[#E5A93C] hover:bg-black/95"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <span className="text-sm font-bold text-[#F2ECE1]">
-                          {domain}
-                        </span>
-
-                        <span className="shrink-0 font-mono text-xs text-[#E5A93C]">
-                          {domainPS.length} PS
-                        </span>
-                      </div>
-
-                      <span className="mt-4 block text-xs font-bold tracking-[0.13em] text-[#E5A93C]">
-                        VIEW PROBLEM STATEMENTS →
-                      </span>
-                    </button>
-                  );
-                })}
+                <span className="hidden sm:inline">— {chosenProblem.title}</span>
               </div>
             ) : (
-              <div>
-                <button
-                  type="button"
-                  onClick={() => setActiveDomain(null)}
-                  className="mb-4 text-xs font-bold tracking-[0.12em] text-[#E5A93C]"
-                >
-                  ← ALL DOMAINS
-                </button>
-
-                <h4 className="mb-4 text-lg font-bold text-[#F2ECE1]">
-                  {activeDomain}
-                </h4>
-
-                <div className="grid gap-3 md:grid-cols-2">
-                  {visibleOriginals.map((ps) => (
-                    <article
-                      key={ps.code}
-                      className="rounded-sm border border-[#F2ECE1]/20 bg-black/85 p-4"
-                    >
-                      <p className="font-mono text-xs font-bold text-[#E5A93C]">
-                        {ps.code} · {ps.track}
-                      </p>
-
-                      <h5 className="mt-2 text-base font-bold text-[#F2ECE1]">
-                        {ps.title}
-                      </h5>
-
-                      <p className="mt-2 text-sm leading-6 text-[#F2ECE1]/90">
-                        {shortDescription(ps.description)}
-                      </p>
-
-                      <button
-                        type="button"
-                        onClick={() => setActiveProblem(ps)}
-                        className={`${ACTION} mt-4`}
-                      >
-                        READ FULL BRIEF
-                      </button>
-                    </article>
-                  ))}
-                </div>
-              </div>
+              <p className="text-sm font-medium text-[#17120E]/85">
+                {ALL_PROBLEMS.length} scripts indexed · Choose one for your team
+              </p>
             )}
           </div>
-        )}
+        </header>
 
-        {path === 'industry' && (
-          <div className="rounded-sm border border-[#E5A93C]/35 bg-black/85 p-5 sm:p-6">
-            <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
-              <div>
-                <h3 className="text-xl font-bold uppercase tracking-wide text-[#F2ECE1]">
-                  Industry Frontiers
-                </h3>
-
-                <p className="mt-1 max-w-xl text-sm leading-6 text-[#F2ECE1]/95">
-                  Explore partner-led industry briefs and challenges
-                  contributed by alumni.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
+        {/* Top controls: search, domain select, pathway tabs */}
+        <div className="border-b-2 border-[#17120E] py-3">
+          <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_300px]">
+            {/* Search box */}
+            <div className="relative">
+              <label htmlFor="script-search" className="sr-only">
+                Search problem statements
+              </label>
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#17120E]"
+                aria-hidden="true"
+              />
+              <input
+                id="script-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search by number, title, domain, contributor or keyword"
+                className="w-full border-2 border-[#17120E] bg-[#E9DFC8] py-2.5 pl-10 pr-10 text-sm font-medium text-[#17120E] placeholder:text-[#17120E]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8201A]"
+              />
+              {searchQuery && (
                 <button
                   type="button"
-                  onClick={() => { setIndustryPath('partners'); setSelectedPartner(null); }}
-                  className={`border px-3 py-2 text-xs font-bold tracking-[0.12em] ${
-                    industryPath === 'partners'
-                      ? 'border-[#E5A93C] bg-black/85 text-[#E5A93C]'
-                      : 'border-[#F2ECE1]/30 text-[#F2ECE1]'
-                  }`}
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[#17120E] hover:text-[#A8201A] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#A8201A]"
                 >
-                  PARTNER CHALLENGES ({PARTNERS.length})
+                  <X className="h-4 w-4" aria-hidden="true" />
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => { setIndustryPath('alumni'); setSelectedPartner(null); }}
-                  className={`border px-3 py-2 text-xs font-bold tracking-[0.12em] ${
-                    industryPath === 'alumni'
-                      ? 'border-[#E5A93C] bg-black/85 text-[#E5A93C]'
-                      : 'border-[#F2ECE1]/30 text-[#F2ECE1]'
-                  }`}
-                >
-                  ALUMNI EDGE ({ALUMNI.length})
-                </button>
-              </div>
+              )}
             </div>
 
-            <p className="mb-4 text-sm leading-6 text-[#F2ECE1]/90">
-              {industryPath === 'partners'
-                ? 'Choose an industry partner to explore their problem statements or view their profile.'
-                : 'Explore problem statements contributed by HACKIT alumni, drawing on practical experience from software and enterprise projects.'}
-            </p>
+            {/* Domain filter */}
+            <div>
+              <label htmlFor="script-domain-filter" className="sr-only">
+                Filter by domain
+              </label>
+              <select
+                id="script-domain-filter"
+                value={domainFilter}
+                onChange={(e) => setDomainFilter(e.target.value)}
+                className="w-full border-2 border-[#17120E] bg-[#E9DFC8] px-3 py-2.5 text-sm font-semibold text-[#17120E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8201A]"
+              >
+                <option value="all">All domains</option>
+                {ALL_DOMAINS.map((domain) => (
+                  <option key={domain} value={domain}>
+                    {domain}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
 
-            {industryPath === 'partners' && !selectedPartner && (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {PARTNER_NAMES.map((partner) => {
-                  const partnerProblems = PARTNERS.filter(
-                    (ps) => ps.contributor === partner
-                  );
+          {/* Pathway filter strip */}
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+            <div
+              className="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter by pathway"
+            >
+              {PATHWAY_OPTIONS.map((opt) => {
+                const isActive = pathway === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setPathway(opt.id)}
+                    className={
+                      isActive
+                        ? 'inline-flex items-center gap-2 border-2 border-[#17120E] bg-[#17120E] px-3 py-1.5 text-sm font-semibold text-[#E9DFC8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8201A]'
+                        : 'inline-flex items-center gap-2 border-2 border-[#17120E] bg-[#E9DFC8] px-3 py-1.5 text-sm font-semibold text-[#17120E] transition-colors hover:bg-[#C8932F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8201A]'
+                    }
+                  >
+                    <span>{opt.label}</span>
+                    <span
+                      className={
+                        isActive
+                          ? 'bg-[#C8932F] px-1.5 py-0.5 text-xs font-bold tabular-nums text-[#17120E]'
+                          : 'bg-[#17120E] px-1.5 py-0.5 text-xs font-bold tabular-nums text-[#E9DFC8]'
+                      }
+                    >
+                      {opt.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-semibold tabular-nums text-[#17120E]">
+                Showing {filteredProblems.length} of {ALL_PROBLEMS.length}
+              </span>
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="border border-[#A8201A] px-2.5 py-1 text-xs font-semibold text-[#A8201A] transition-colors hover:bg-[#A8201A] hover:text-[#E9DFC8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8201A]"
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Main single-screen workspace */}
+        {filteredProblems.length === 0 ? (
+          <div className="mt-6 border-2 border-[#17120E] bg-[#E9DFC8] px-6 py-12 text-center">
+            <p className="script-library-heading text-3xl text-[#17120E]">
+              No matching scripts found
+            </p>
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#17120E]/85">
+              Nothing in the library matches your current search or filter
+              combination. Reset the filters to browse all {ALL_PROBLEMS.length}{' '}
+              problem statements.
+            </p>
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="mt-5 inline-flex items-center border-2 border-[#17120E] bg-[#A8201A] px-5 py-2.5 text-sm font-semibold text-[#E9DFC8] transition-colors hover:bg-[#17120E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#17120E]"
+            >
+              Clear filters
+            </button>
+          </div>
+        ) : (
+          <div className="grid border-x-2 border-b-2 border-[#17120E] lg:h-[calc(100vh-260px)] lg:min-h-[480px] lg:max-h-[650px] lg:grid-cols-[minmax(320px,42%)_minmax(0,58%)]">
+            {/* Left index list */}
+            <div
+              className="lg:overflow-y-auto lg:border-r-2 lg:border-[#17120E]"
+              aria-label="Problem statements list"
+            >
+              <div className="divide-y divide-[#17120E]/25">
+                {filteredProblems.map((ps, index) => {
+                  const isActive = activeProblem?.code === ps.code;
+                  const isChosen = chosenCode === ps.code;
+                  const summary = getOneLineSummary(ps);
 
                   return (
-                    <article
-                      key={partner}
-                      className="flex h-full flex-col rounded-sm border border-[#E5A93C]/35 bg-black/85 p-5 transition-colors hover:border-[#E5A93C]"
+                    <button
+                      key={ps.code}
+                      ref={(el) => {
+                        rowRefs.current[ps.code] = el;
+                      }}
+                      type="button"
+                      onClick={() => openProblem(ps, true)}
+                      onKeyDown={(e) => handleListKeyDown(e, index)}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={
+                        isActive
+                          ? 'block w-full border-l-4 border-[#A8201A] bg-[#17120E] px-4 py-4 text-left text-[#E9DFC8] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#C8932F]'
+                          : 'block w-full border-l-4 border-transparent bg-[#E9DFC8] px-4 py-4 text-left text-[#17120E] transition-colors hover:border-[#C8932F] hover:bg-[#C8932F]/20 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#A8201A]'
+                      }
                     >
-                      <p className="text-[10px] font-bold tracking-[0.18em] text-[#E5A93C]">
-                        INDUSTRY PARTNER
-                      </p>
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                          <span
+                            className={
+                              isActive
+                                ? 'text-xs font-bold tabular-nums text-[#C8932F]'
+                                : 'text-xs font-bold tabular-nums text-[#A8201A]'
+                            }
+                          >
+                            {displayNumber(ps.code)}
+                          </span>
+                          <span
+                            className={
+                              isActive
+                                ? 'text-xs font-medium text-[#E9DFC8]/80'
+                                : 'text-xs font-medium text-[#17120E]/80'
+                            }
+                          >
+                            {ps.domain}
+                          </span>
+                        </div>
 
-                      <h4 className="mt-3 text-lg font-bold leading-snug text-[#F2ECE1]">
-                        {partner}
-                      </h4>
-
-                      <p className="mt-2 flex-1 text-sm text-[#F2ECE1]/75">
-                        {partnerProblems.length} problem statement{partnerProblems.length === 1 ? '' : 's'} contributed
-                      </p>
-
-                      <div className="mt-5 grid grid-cols-2 gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedPartner(partner)}
-                          className={ACTION}
-                        >
-                          VIEW PS ({partnerProblems.length})
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={() => setActiveContributor(partner)}
-                          className="inline-flex items-center justify-center border border-[#E5A93C]/60 bg-black/85 px-3 py-2 text-xs font-semibold tracking-[0.1em] text-[#E5A93C] transition-colors hover:bg-black/95 hover:text-[#F2ECE1]"
-                        >
-                          VIEW PROFILE
-                        </button>
+                        {isChosen && (
+                          <span className="shrink-0 bg-[#C8932F] px-1.5 py-0.5 text-xs font-bold text-[#17120E]">
+                            Chosen
+                          </span>
+                        )}
                       </div>
-                    </article>
+
+                      <p className="mt-1 text-base font-bold leading-snug">
+                        {ps.title}
+                      </p>
+
+                      <p
+                        className={
+                          isActive
+                            ? 'mt-1 text-xs font-medium text-[#E9DFC8]/80'
+                            : 'mt-1 text-xs font-medium text-[#17120E]/80'
+                        }
+                      >
+                        {ps.contributor}
+                      </p>
+
+                      <p
+                        className={
+                          isActive
+                            ? 'mt-1.5 line-clamp-1 text-sm text-[#E9DFC8]/90'
+                            : 'mt-1.5 line-clamp-1 text-sm text-[#17120E]/85'
+                        }
+                      >
+                        {summary}
+                      </p>
+                    </button>
                   );
                 })}
               </div>
-            )}
-
-            {industryPath === 'partners' && selectedPartner && (
-              <div>
-                <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5A93C]/30 pb-4">
-                  <div>
-                    <p className="text-[10px] font-bold tracking-[0.18em] text-[#E5A93C]">
-                      PARTNER CHALLENGES
-                    </p>
-                    <h4 className="mt-1 text-lg font-bold text-[#F2ECE1]">
-                      {selectedPartner}
-                    </h4>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setSelectedPartner(null)}
-                    className="text-xs font-bold tracking-[0.12em] text-[#E5A93C] hover:text-[#F2ECE1]"
-                  >
-                    ← ALL PARTNERS
-                  </button>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {PARTNERS.filter((ps) => ps.contributor === selectedPartner).map((ps) => (
-                    <article
-                      key={ps.code}
-                      className="flex h-full flex-col rounded-sm border border-[#E5A93C]/30 bg-black/85 p-5 transition-colors hover:border-[#E5A93C]"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-bold text-[#E5A93C]">
-                          {ps.code}
-                        </span>
-                        <span className="text-xs text-[#E5A93C]">
-                          {ps.track}
-                        </span>
-                      </div>
-
-                      <h5 className="mt-4 text-base font-bold leading-snug text-[#F2ECE1]">
-                        {ps.title}
-                      </h5>
-
-                      {ps.suggestedDomain && (
-                        <p className="mt-2 text-[11px] text-[#F2ECE1]/60">
-                          Suggested domain · Confirmation pending
-                        </p>
-                      )}
-
-                      <p className="mt-4 flex-1 text-sm leading-6 text-[#F2ECE1]/90">
-                        {shortDescription(ps.description)}
-                      </p>
-
-                      <button
-                        type="button"
-                        onClick={() => setActiveProblem(ps)}
-                        className={`${ACTION} mt-5 w-full`}
-                      >
-                        READ FULL BRIEF →
-                      </button>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {industryPath === 'alumni' && (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {ALUMNI.map((ps) => (
-                  <article
-                    key={ps.code}
-                    className="flex h-full flex-col rounded-sm border border-[#E5A93C]/30 bg-black/85 p-5 transition-colors hover:border-[#E5A93C]"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold text-[#E5A93C]">
-                        {ps.code}
-                      </span>
-                      <span className="text-xs text-[#E5A93C]">
-                        {ps.track}
-                      </span>
-                    </div>
-
-                    <h4 className="mt-4 text-base font-bold leading-snug text-[#F2ECE1]">
-                      {ps.title}
-                    </h4>
-
-                    <p className="mt-2 text-xs font-semibold text-[#E5A93C]/90">
-                      {ps.contributor}
-                    </p>
-
-                    {ps.suggestedDomain && (
-                      <p className="mt-2 text-[11px] text-[#F2ECE1]/60">
-                        Suggested domain · Confirmation pending
-                      </p>
-                    )}
-
-                    <p className="mt-4 flex-1 text-sm leading-6 text-[#F2ECE1]/90">
-                      {shortDescription(ps.description)}
-                    </p>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveProblem(ps)}
-                      className={`${ACTION} mt-5 w-full`}
-                    >
-                      READ FULL BRIEF →
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveContributor(ps.contributor)}
-                      className="mt-3 text-center text-xs font-bold tracking-[0.12em] text-[#E5A93C] hover:text-[#F2ECE1]"
-                    >
-                      VIEW CONTRIBUTOR →
-                    </button>
-                  </article>
-                ))}
-              </div>
-            )}
-
-          </div>
-        )}
-
-        {path === 'open' && (
-          <div className="max-w-3xl rounded-sm border border-[#E5A93C]/40 bg-black/85 p-6 sm:p-8">
-            <p className="text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">
-              OPEN INNOVATION · NO PREDEFINED PS
-            </p>
-
-            <h3 className="mt-3 text-2xl font-bold text-[#F2ECE1]">
-              Bring a problem. Build your solution.
-            </h3>
-
-            <p className="mt-3 text-sm leading-7 text-[#F2ECE1]/95">
-              {OPEN_INNOVATION_SELECTION.description}
-            </p>
-
-            <button
-              type="button"
-              onClick={selectOpenInnovation}
-              className={`${ACTION} mt-6`}
-            >
-              {isOpenSelected ? 'SELECTED' : 'SELECT OPEN INNOVATION'}
-            </button>
-          </div>
-        )}
-
-        {(selectedProblem || isOpenSelected) && (
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 rounded-sm border border-[#E5A93C]/50 bg-black/85 p-4">
-            <div>
-              <p className="text-[10px] font-bold tracking-[0.18em] text-[#E5A93C]">
-                YOUR SELECTION
-              </p>
-
-              <p className="mt-1 text-sm font-bold text-[#F2ECE1]">
-                {selectedProblem?.code ?? 'OPEN INNOVATION'} ·{' '}
-                {selectedProblem?.title ?? OPEN_INNOVATION_SELECTION.title}
-              </p>
             </div>
 
-            <button
-              type="button"
-              onClick={continueToRegistration}
-              className={ACTION}
-            >
-              REGISTER →
-            </button>
+            {/* Right desktop brief pane */}
+            <div className="hidden h-full overflow-hidden lg:block">
+              {activeProblem && (
+                <BriefSheet
+                  problem={activeProblem}
+                  isChosen={chosenCode === activeProblem.code}
+                  copiedCode={copiedCode}
+                  onCopyLink={handleCopyLink}
+                  onChoose={handleChooseProblem}
+                  onContinue={handleContinue}
+                  headingId="script-desktop-brief-title"
+                />
+              )}
+            </div>
           </div>
         )}
       </div>
 
-      {activeProblem && (
+      {/* Mobile full-screen brief overlay */}
+      {mobileBriefOpen && activeProblem && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4"
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setActiveProblem(null);
-            }
-          }}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="script-mobile-brief-title"
+          className="script-library-body fixed inset-0 z-50 flex flex-col bg-[#E9DFC8] text-[#17120E] lg:hidden"
         >
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="problem-modal-title"
-            className="max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-sm border border-[#E5A93C]/60 bg-black/90 p-5 shadow-2xl sm:p-8"
-          >
-            <div className="flex items-start justify-between gap-4 border-b border-[#F2ECE1]/25 pb-4">
-              <div>
-                <p className="font-mono text-xs font-bold text-[#E5A93C]">
-                  {activeProblem!.code} · {activeProblem!.track}
-                </p>
-
-                <h3
-                  id="problem-modal-title"
-                  className="mt-2 text-xl font-bold text-[#F2ECE1] sm:text-2xl"
-                >
-                  {activeProblem!.title}
-                </h3>
-
-                <p className="mt-2 text-xs text-[#F2ECE1]/80">
-                  {activeProblem!.domain}
-                  {activeProblem!.suggestedDomain
-                    ? ' · Suggested domain — confirmation pending'
-                    : ''}
-                  {' · '}
-                  {activeProblem!.contributor}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setActiveProblem(null)}
-                aria-label="Close details"
-                className="text-2xl leading-none text-[#F2ECE1] hover:text-[#E5A93C]"
-              >
-                ×
-              </button>
-            </div>
-
-            <div className="my-5 max-h-[55vh] min-h-[180px] overflow-y-auto rounded-sm border border-[#E5A93C]/25 bg-black/85 p-5">
-              <DescriptionContent text={activeProblem!.description} />
-            </div>
-
-            <div className="flex flex-wrap justify-end gap-3 border-t border-[#F2ECE1]/25 pt-4">
-              <button
-                type="button"
-                onClick={() => setActiveProblem(null)}
-                className="px-4 py-2 text-xs font-bold tracking-[0.12em] text-[#F2ECE1]"
-              >
-                CLOSE
-              </button>
-
-              <button
-                type="button"
-                onClick={() => selectProblem(activeProblem!)}
-                className={ACTION}
-              >
-                SELECT THIS PS
-              </button>
-            </div>
-          </section>
-        </div>
-      )}
-
-      {activeContributor && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4"
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setActiveContributor(null);
-            }
-          }}
-        >
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="contributor-modal-title"
-            className="w-full max-w-lg rounded-sm border border-[#E5A93C]/60 bg-black/90 p-6 shadow-2xl"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">
-                  CONTRIBUTOR
-                </p>
-
-                <h3
-                  id="contributor-modal-title"
-                  className="mt-2 text-xl font-bold text-[#F2ECE1]"
-                >
-                  {activeContributor}
-                </h3>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setActiveContributor(null)}
-                aria-label="Close profile"
-                className="text-2xl leading-none text-[#F2ECE1]"
-              >
-                ×
-              </button>
-            </div>
-
-            <p className="mt-4 text-sm leading-7 text-[#F2ECE1]/95">
-              {industryPath === 'partners'
-                ? 'Industry partner contributing problem statements to HACKIT 5.0. The challenge briefs shown on this page are the information supplied for the event; no additional company biography has been assumed.'
-                : 'SVCE alumnus contributing problem statements to HACKIT 5.0. The profile is limited to the contribution information supplied for the event.'}
-            </p>
-
+          <div className="flex items-center justify-between gap-3 border-b-2 border-[#17120E] bg-[#17120E] px-4 py-3 text-[#E9DFC8]">
             <button
+              ref={mobileBackBtnRef}
               type="button"
-              onClick={() => setActiveContributor(null)}
-              className={`${ACTION} mt-6`}
+              onClick={closeMobileBrief}
+              className="inline-flex items-center gap-1.5 border border-[#E9DFC8] px-3 py-1.5 text-sm font-semibold text-[#E9DFC8] hover:bg-[#E9DFC8] hover:text-[#17120E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C8932F]"
             >
-              CLOSE
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span>Back</span>
             </button>
-          </section>
+
+            <span className="text-xs font-bold tabular-nums text-[#C8932F]">
+              {displayNumber(activeProblem.code)}
+            </span>
+          </div>
+
+          <div className="min-h-0 flex-1 overflow-hidden">
+            <BriefSheet
+              problem={activeProblem}
+              isChosen={chosenCode === activeProblem.code}
+              copiedCode={copiedCode}
+              onCopyLink={handleCopyLink}
+              onChoose={handleChooseProblem}
+              onContinue={handleContinue}
+              headingId="script-mobile-brief-title"
+            />
+          </div>
         </div>
       )}
     </section>

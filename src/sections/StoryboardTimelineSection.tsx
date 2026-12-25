@@ -1,239 +1,326 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { storyboardActs } from '../content/content';
-import { MahaanTitle } from '../components/MahaanTitle';
+import React from 'react';
+import { storyboardActs, type StoryboardAct } from '../content/content';
 
-type StoryboardAct = (typeof storyboardActs)[number];
+type RowKind = 'act' | 'meal' | 'mentor' | 'deadline';
+
+interface CallSheetRow {
+  id: string;
+  kind: RowKind;
+  time: string;
+  actNumber: string;
+  title: string;
+  subtitle?: string;
+  description: string;
+  deliverable?: string;
+  location: string;
+}
+
+const getAct = (actNumber: string): StoryboardAct | undefined =>
+  storyboardActs.find((act) => act.actNumber === actNumber);
+
+const makeActRow = (actNumber: string): CallSheetRow | null => {
+  const act = getAct(actNumber);
+  if (!act) return null;
+
+  return {
+    id: act.actNumber,
+    kind: 'act',
+    time: '[TO BE ADDED]',
+    actNumber: act.actNumber,
+    title: act.actTitle,
+    subtitle: act.stageSubtitle,
+    description: act.scriptNotes,
+    deliverable: act.deliverableFocus,
+    location: '[TO BE ADDED]',
+  };
+};
+
+const DAY_1_ROWS: CallSheetRow[] = [
+  makeActRow('ACT 01'),
+  {
+    id: 'day1-meal',
+    kind: 'meal',
+    time: '[TO BE ADDED]',
+    actNumber: 'BREAK',
+    title: 'Meal break',
+    description: '[TO BE ADDED]',
+    location: '[TO BE ADDED]',
+  },
+  makeActRow('ACT 02'),
+  {
+    id: 'day1-mentor',
+    kind: 'mentor',
+    time: '[TO BE ADDED]',
+    actNumber: 'REVIEW',
+    title: 'Mentor round',
+    description: '[TO BE ADDED]',
+    location: '[TO BE ADDED]',
+  },
+  makeActRow('ACT 03'),
+].filter((row): row is CallSheetRow => row !== null);
+
+const DAY_2_ROWS: CallSheetRow[] = [
+  {
+    id: 'day2-meal',
+    kind: 'meal',
+    time: '[TO BE ADDED]',
+    actNumber: 'BREAK',
+    title: 'Meal break',
+    description: '[TO BE ADDED]',
+    location: '[TO BE ADDED]',
+  },
+  {
+    id: 'day2-mentor',
+    kind: 'mentor',
+    time: '[TO BE ADDED]',
+    actNumber: 'REVIEW',
+    title: 'Mentor round',
+    description: '[TO BE ADDED]',
+    location: '[TO BE ADDED]',
+  },
+  makeActRow('ACT 04'),
+  {
+    id: 'day2-deadline',
+    kind: 'deadline',
+    time: '[TO BE ADDED]',
+    actNumber: 'CUTOFF',
+    title: 'Submission deadline',
+    description: '[TO BE ADDED]',
+    location: '[TO BE ADDED]',
+  },
+  makeActRow('ACT 05'),
+  makeActRow('ACT 06'),
+].filter((row): row is CallSheetRow => row !== null);
+
+const ROW_META: Record<
+  RowKind,
+  {
+    label: string;
+    rowClass: string;
+    badgeClass: string;
+    numberClass: string;
+    subtextClass: string;
+  }
+> = {
+  act: {
+    label: 'Act',
+    rowClass: 'border-l-4 border-l-[#17120E] bg-[#E9DFC8] text-[#17120E]',
+    badgeClass: 'border border-[#17120E] bg-[#17120E] text-[#E9DFC8]',
+    numberClass: 'text-[#17120E]',
+    subtextClass: 'text-[#17120E]/85',
+  },
+  meal: {
+    label: 'Meal',
+    rowClass: 'border-l-4 border-l-[#C8932F] bg-[#DFC896] text-[#17120E]',
+    badgeClass: 'border border-[#17120E] bg-[#C8932F] text-[#17120E]',
+    numberClass: 'text-[#17120E]',
+    subtextClass: 'text-[#17120E]',
+  },
+  mentor: {
+    label: 'Mentor round',
+    rowClass: 'border-l-4 border-l-[#C8932F] bg-[#17120E] text-[#E9DFC8]',
+    badgeClass: 'border border-[#C8932F] bg-[#E9DFC8] text-[#17120E]',
+    numberClass: 'text-[#C8932F]',
+    subtextClass: 'text-[#E9DFC8]',
+  },
+  deadline: {
+    label: 'Submission deadline',
+    rowClass: 'border-l-4 border-l-[#A8201A] bg-[#DFC3BD] text-[#17120E]',
+    badgeClass: 'border border-[#17120E] bg-[#A8201A] text-[#E9DFC8]',
+    numberClass: 'text-[#17120E]',
+    subtextClass: 'text-[#17120E]',
+  },
+};
+
+const DayTable: React.FC<{
+  id: string;
+  heading: string;
+  dateLabel: string;
+  rows: CallSheetRow[];
+}> = ({ id, heading, dateLabel, rows }) => (
+  <div aria-labelledby={id}>
+    {/* Day header bar */}
+    <div className="flex flex-wrap items-baseline justify-between gap-2 border-x-2 border-t-2 border-[#17120E] bg-[#17120E] px-4 py-3 text-[#E9DFC8] sm:px-6">
+      <h3
+        id={id}
+        className="script-library-heading text-2xl leading-none text-[#E9DFC8] sm:text-3xl"
+      >
+        {heading}
+      </h3>
+      <p className="text-sm font-semibold text-[#C8932F]">{dateLabel}</p>
+    </div>
+
+    {/* Desktop column headers */}
+    <div
+      className="hidden border-x-2 border-t border-[#17120E] bg-[#E9DFC8] text-xs font-bold text-[#17120E] md:grid md:grid-cols-[150px_130px_220px_minmax(0,1fr)_170px]"
+      aria-hidden="true"
+    >
+      <div className="border-r border-[#17120E]/25 px-4 py-2.5">Time</div>
+      <div className="border-r border-[#17120E]/25 px-4 py-2.5">Act</div>
+      <div className="border-r border-[#17120E]/25 px-4 py-2.5">Act name</div>
+      <div className="border-r border-[#17120E]/25 px-4 py-2.5">
+        What happens
+      </div>
+      <div className="px-4 py-2.5">Where</div>
+    </div>
+
+    {/* Rows */}
+    <ol className="divide-y divide-[#17120E]/30 border-2 border-[#17120E]">
+      {rows.map((row) => {
+        const meta = ROW_META[row.kind];
+        return (
+          <li
+            key={row.id}
+            className={`${meta.rowClass} grid gap-2 px-4 py-4 md:grid-cols-[150px_130px_220px_minmax(0,1fr)_170px] md:gap-0 md:p-0`}
+          >
+            {/* Time (sits above act name on mobile) */}
+            <div className="flex flex-wrap items-center justify-between gap-2 md:block md:border-r md:border-[#17120E]/20 md:px-4 md:py-4">
+              <p className="text-sm font-bold tabular-nums">{row.time}</p>
+              <span
+                className={`inline-block px-2 py-0.5 text-xs font-bold md:mt-2 ${meta.badgeClass}`}
+              >
+                {meta.label}
+              </span>
+            </div>
+
+            {/* Act number */}
+            <div className="md:border-r md:border-[#17120E]/20 md:px-4 md:py-4">
+              <span
+                className={`text-sm font-bold tabular-nums ${meta.numberClass}`}
+              >
+                {row.actNumber}
+              </span>
+            </div>
+
+            {/* Act name & stage subtitle */}
+            <div className="md:border-r md:border-[#17120E]/20 md:px-4 md:py-4">
+              <h4 className="script-library-heading text-2xl leading-tight">
+                {row.title}
+              </h4>
+              {row.subtitle && (
+                <p className={`mt-1 text-sm font-medium ${meta.subtextClass}`}>
+                  {row.subtitle}
+                </p>
+              )}
+            </div>
+
+            {/* What happens (full text, no truncation) */}
+            <div className="md:border-r md:border-[#17120E]/20 md:px-4 md:py-4">
+              <p className="text-sm font-semibold md:sr-only">What happens</p>
+              <p className="mt-0.5 text-sm leading-6 sm:text-base sm:leading-7 md:mt-0">
+                {row.description}
+              </p>
+              {row.deliverable && (
+                <p className={`mt-2 text-xs font-semibold sm:text-sm ${meta.subtextClass}`}>
+                  Focus: {row.deliverable}
+                </p>
+              )}
+            </div>
+
+            {/* Where */}
+            <div className="border-t border-[#17120E]/20 pt-2 md:border-t-0 md:px-4 md:py-4">
+              <span className="text-xs font-bold md:sr-only">Where: </span>
+              <span className="text-sm font-semibold">{row.location}</span>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+);
 
 export const StoryboardTimelineSection: React.FC = () => {
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [activeAct, setActiveAct] = useState<StoryboardAct | null>(null);
-  const [isHovered, setIsHovered] = useState(false);
-
-  const acts = useMemo(() => storyboardActs ?? [], []);
-
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (media.matches) setIsPlaying(false);
-
-    const handleChange = (event: MediaQueryListEvent) => {
-      if (event.matches) setIsPlaying(false);
-    };
-
-    media.addEventListener?.('change', handleChange);
-    return () => media.removeEventListener?.('change', handleChange);
-  }, []);
-
-  const shouldMove = isPlaying && !isHovered && !activeAct && acts.length > 1;
-
   return (
     <section
       id="timeline"
-      className="overflow-hidden border-b-4 border-[#1A1814] bg-[#070605] py-10 text-[#F2ECE1] sm:py-14"
-      aria-labelledby="storyboard-heading"
+      aria-labelledby="call-sheet-heading"
+      className="script-library-body w-full border-y-4 border-[#17120E] bg-[#E9DFC8] text-[#17120E]"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <header className="mb-6 flex flex-col items-center border-b border-[#F2ECE1]/20 pb-5 text-center">
-          <p className="mb-2 font-typewriter text-[10px] uppercase tracking-[0.24em] text-[#FFB000] sm:text-xs">
-            THE SHOOTING SCRIPT · 24-HOUR CONTINUITY
-          </p>
-
-          <div className="w-full max-w-3xl">
-            <MahaanTitle
-              text="THE SIX-ACT STORYBOARD"
-              archHeight={30}
-              fontSize={60}
-              viewBoxWidth={960}
-              viewBoxHeight={160}
-            />
-          </div>
-
-          <p className="mt-2 max-w-xl font-body text-xs leading-5 text-[#F2ECE1]/65 sm:text-sm">
-            Six acts. One continuous story. Follow the screenplay from beginning to end.
-          </p>
-        </header>
-
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-[#E5A93C]" />
-            <span className="font-typewriter text-[10px] tracking-[0.16em] text-[#F2ECE1]/65">
-              {acts.length.toString().padStart(2, '0')} ACTS · CONTINUOUS REEL
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setIsPlaying((playing) => !playing)}
-              className="inline-flex items-center gap-2 border border-[#E5A93C]/70 bg-black px-4 py-2 font-typewriter text-[10px] font-bold tracking-[0.14em] text-[#E5A93C] transition-colors hover:bg-[#E5A93C] hover:text-[#070605] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5A93C]"
-              aria-pressed={isPlaying}
-              aria-label={isPlaying ? 'Pause storyboard scrolling' : 'Play storyboard scrolling'}
-            >
-              {isPlaying ? (
-                <>
-                  <span aria-hidden="true">Ⅱ</span> PAUSE
-                </>
-              ) : (
-                <>
-                  <span aria-hidden="true">▶</span> PLAY
-                </>
-              )}
-            </button>
-
-            <span className="hidden font-typewriter text-[10px] tracking-wider text-[#F2ECE1]/45 sm:inline">
-              HOVER TO PAUSE
-            </span>
-          </div>
-        </div>
-
-        <div
-          className="relative overflow-hidden border-y border-[#E5A93C]/35 py-3"
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          onFocusCapture={() => setIsHovered(true)}
-          onBlurCapture={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-              setIsHovered(false);
-            }
-          }}
-        >
-          <div
-            className="storyboard-marquee flex w-max gap-4 pr-4"
-            style={{
-              '--storyboard-duration': `${Math.max(acts.length * 7, 35)}s`,
-              animationPlayState: shouldMove ? 'running' : 'paused',
-            } as React.CSSProperties}
-          >
-            {[0, 1].map((copy) => (
-              <div
-                key={copy}
-                className="flex shrink-0 gap-4"
-                aria-hidden={copy === 1}
+      <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+        {/* Call sheet masthead */}
+        <header className="border-b-2 border-[#17120E] pb-5">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="inline-block bg-[#A8201A] px-2.5 py-0.5 text-xs font-semibold text-[#E9DFC8]">
+                Production Call Sheet · 24-Hour Schedule
+              </p>
+              <h2
+                id="call-sheet-heading"
+                className="script-library-heading mt-2 text-4xl leading-[1.02] text-[#17120E] sm:text-5xl"
               >
-                {acts.map((act, index) => (
-                  <button
-                    key={`${copy}-${act.actNumber}`}
-                    type="button"
-                    tabIndex={copy === 1 ? -1 : 0}
-                    onClick={() => setActiveAct(act)}
-                    className="group flex h-[190px] w-[270px] shrink-0 flex-col justify-between border border-[#E5A93C]/35 bg-black/85 p-4 text-left transition-colors hover:border-[#E5A93C] hover:bg-[#100E0B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5A93C] sm:h-[205px] sm:w-[320px] sm:p-5"
-                    aria-label={`Open Act ${index + 1}: ${act.actTitle}`}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <span className="mahaan-heading text-4xl leading-none text-[#E5A93C] sm:text-5xl">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span className="pt-1 text-right font-typewriter text-[9px] uppercase tracking-[0.16em] text-[#F2ECE1]/50">
-                        {act.reelLabel}
-                      </span>
-                    </div>
+                The Six-Act Storyboard
+              </h2>
+              <p className="mt-2 max-w-[65ch] text-base leading-6 text-[#17120E]">
+                Six acts across two days. Times, venues, meals, mentor rounds
+                and submission cutoff details will be confirmed on the final
+                sheet.
+              </p>
+            </div>
 
-                    <div>
-                      <h3
-                        className="mahaan-heading line-clamp-2 text-2xl leading-tight text-[#E5A93C] sm:text-3xl"
-                        style={{ WebkitTextFillColor: '#E5A93C' }}
-                      >
-                        {act.actTitle}
-                      </h3>
-                      <p className="mt-2 line-clamp-2 font-body text-xs leading-5 text-[#F2ECE1]/75 sm:text-sm">
-                        {act.scriptNotes}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center justify-between border-t border-[#F2ECE1]/15 pt-2">
-                      <span className="font-typewriter text-[9px] tracking-[0.15em] text-[#F2ECE1]/45">
-                        ACT {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <span className="font-typewriter text-[9px] font-bold tracking-[0.14em] text-[#E5A93C] group-hover:text-[#F2ECE1]">
-                        VIEW SCRIPT ↗
-                      </span>
-                    </div>
-                  </button>
-                ))}
+            <dl className="grid grid-cols-2 gap-x-6 gap-y-2 border-2 border-[#17120E] bg-[#E9DFC8] px-4 py-3 text-sm">
+              <div>
+                <dt className="text-xs font-bold text-[#17120E]">Shoot days</dt>
+                <dd className="font-semibold text-[#17120E]">28–29 January</dd>
               </div>
+              <div>
+                <dt className="text-xs font-bold text-[#17120E]">Runtime</dt>
+                <dd className="font-semibold text-[#17120E]">24 hours</dd>
+              </div>
+            </dl>
+          </div>
+
+          {/* Row-type legend (colour + text label) */}
+          <div
+            className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#17120E]/25 pt-4"
+            aria-label="Call sheet entry types"
+          >
+            <span className="text-xs font-bold text-[#17120E]">Key:</span>
+            {(['act', 'meal', 'mentor', 'deadline'] as RowKind[]).map((kind) => (
+              <span
+                key={kind}
+                className={`inline-block px-2.5 py-1 text-xs font-bold ${ROW_META[kind].badgeClass}`}
+              >
+                {ROW_META[kind].label}
+              </span>
             ))}
           </div>
+        </header>
+
+        {/* Day 1 */}
+        <div className="mt-8">
+          <DayTable
+            id="call-sheet-day-1"
+            heading="Day 1"
+            dateLabel="28 January"
+            rows={DAY_1_ROWS}
+          />
         </div>
 
-        <div className="mt-3 flex items-center justify-between gap-3">
-          <p className="font-typewriter text-[9px] tracking-[0.12em] text-[#F2ECE1]/40">
-            SELECT AN ACT TO READ THE FULL SCREENPLAY
+        {/* Midnight Interval Band */}
+        <div
+          role="separator"
+          aria-label="Interval at midnight between Day 1 and Day 2"
+          className="my-8 border-y-4 border-[#17120E] bg-[#A8201A] px-5 py-6 text-center text-[#E9DFC8]"
+        >
+          <p className="text-xs font-bold text-[#E9DFC8]">12:00 AM · Midnight</p>
+          <p className="script-library-heading mt-1 text-4xl leading-none text-[#E9DFC8] sm:text-5xl">
+            Interval
+          </p>
+          <p className="mt-2 text-sm font-medium text-[#E9DFC8]">
+            End of Day 1 (28 January) · Day 2 (29 January) begins
           </p>
         </div>
-      </div>
 
-      {activeAct && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4"
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setActiveAct(null);
-          }}
-        >
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="storyboard-act-title"
-            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto border border-[#E5A93C]/60 bg-[#070605] p-5 shadow-2xl sm:p-8"
-          >
-            <div className="flex items-start justify-between gap-4 border-b border-[#F2ECE1]/20 pb-4">
-              <div>
-                <p className="font-typewriter text-[10px] tracking-[0.18em] text-[#E5A93C]">
-                  {activeAct.reelLabel}
-                </p>
-                <h3
-                  id="storyboard-act-title"
-                  className="mahaan-heading mt-2 text-3xl text-[#E5A93C] sm:text-4xl"
-                  style={{ WebkitTextFillColor: '#E5A93C' }}
-                >
-                  {activeAct.actTitle}
-                </h3>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setActiveAct(null)}
-                className="text-2xl leading-none text-[#F2ECE1] hover:text-[#E5A93C]"
-                aria-label="Close act details"
-              >
-                ×
-              </button>
-            </div>
-
-            <p className="mt-5 whitespace-pre-line font-body text-sm leading-7 text-[#F2ECE1]/90 sm:text-base">
-              {activeAct.scriptNotes}
-            </p>
-
-            <div className="mt-6 flex justify-end border-t border-[#F2ECE1]/20 pt-4">
-              <button
-                type="button"
-                onClick={() => setActiveAct(null)}
-                className="border border-[#E5A93C] px-5 py-2 font-typewriter text-[10px] font-bold tracking-[0.14em] text-[#E5A93C] transition-colors hover:bg-[#E5A93C] hover:text-[#070605]"
-              >
-                CLOSE
-              </button>
-            </div>
-          </section>
+        {/* Day 2 */}
+        <div>
+          <DayTable
+            id="call-sheet-day-2"
+            heading="Day 2"
+            dateLabel="29 January"
+            rows={DAY_2_ROWS}
+          />
         </div>
-      )}
-
-      <style>{`
-        @keyframes storyboard-scroll {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
-        }
-
-        .storyboard-marquee {
-          animation: storyboard-scroll var(--storyboard-duration, 42s) linear infinite;
-          will-change: transform;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .storyboard-marquee {
-            animation: none !important;
-            transform: none !important;
-          }
-        }
-      `}</style>
+      </div>
     </section>
   );
 };

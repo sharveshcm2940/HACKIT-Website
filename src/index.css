@@ -41,6 +41,18 @@
   font-family: 'Outfit', sans-serif !important;
 }
 
+/* Scoped Anton display font for redesigned printed film-production sections */
+.script-library-body {
+  font-family: 'Outfit', sans-serif !important;
+}
+
+.script-library-body .script-library-heading,
+.script-library-heading {
+  font-family: 'Anton', Impact, sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.015em;
+}
+
 /* MAHAAN-STYLE 3D EXTRUDED CRIMSON TYPOGRAPHY */
 .mahaan-heading {
   text-transform: uppercase;
