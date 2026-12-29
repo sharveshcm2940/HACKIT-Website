@@ -94,7 +94,7 @@ export const StorySection: React.FC = () => {
               <p className="font-typewriter text-xs font-bold tracking-[0.26em] uppercase text-[#E5A93C] mb-4">
                 What&apos;s HackIT 5.0?
               </p>
-              <p className="text-xl sm:text-2xl leading-relaxed text-[#F2ECE1]/90">
+              <p className="text-xl sm:text-2xl leading-relaxed text-[#F2ECE1]/90 text-justify">
                 <strong className="text-[#F2ECE1]">HACKIT 5.0</strong> is a
                 24-hour national-level hackathon hosted by the{' '}
                 <span className="text-[#E5A93C] font-semibold">

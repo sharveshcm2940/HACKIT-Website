@@ -71,7 +71,7 @@ export const eventConfig: EventConfig = {
       'https://www.google.com/maps/search/?api=1&query=Sri+Venkateswara+College+of+Engineering+SVCE',
   },
   registration: {
-    registrationUrl: '',
+    registrationUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSfQH3XRCRPuUMylD-vZtZ_GxfKPaGB6MXlbpYkO1Yh6bRzIXQ/viewform?usp=publish-editor',
     statusLabel: 'Box Office & Registration Portal Configuration',
     helperNote:
       'Set eventConfig.registration.registrationUrl in src/config/event.config.ts to connect your official registration portal.',

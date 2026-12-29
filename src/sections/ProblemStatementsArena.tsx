@@ -1708,45 +1708,389 @@ export const ProblemStatementsArena: React.FC<
             role="dialog"
             aria-modal="true"
             aria-labelledby="contributor-modal-title"
-            className="w-full max-w-lg rounded-sm border border-[#E5A93C]/60 bg-black/90 p-6 shadow-2xl"
+            className="max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-sm border border-[#E5A93C]/60 bg-black/95 p-5 shadow-2xl sm:p-8"
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#F2ECE1]/20 pb-5">
               <div>
-                <p className="text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">
-                  CONTRIBUTOR
+                <p className="text-[10px] font-bold tracking-[0.22em] text-[#E5A93C]">
+                  {industryPath === 'partners' ? 'INDUSTRY PARTNER PROFILE' : 'ALUMNI CONTRIBUTOR'}
                 </p>
 
+                {activeContributor === 'OneSash' && (
+                  <div className="mt-3 inline-flex max-w-[220px] items-center rounded-sm border border-[#E5A93C]/25 bg-[#242424] p-2">
+                    <img src="/assets/partners/onesash-logo.png" alt="OneSash logo" className="h-auto max-h-20 w-full object-contain" />
+                  </div>
+                )}
+                {activeContributor === 'Aperture Intelligence Pvt. Ltd.' && (
+                  <div className="mt-3 inline-flex max-w-[220px] items-center rounded-sm border border-[#E5A93C]/25 bg-white p-2">
+                    <img src="/assets/partners/aperture-logo.png" alt="Aperture Intelligence logo" className="h-auto max-h-14 w-full object-contain" />
+                  </div>
+                )}
+                {activeContributor === 'UpCheck Technologies Pvt Ltd' && (
+                  <div className="mt-3 inline-flex max-w-[180px] items-center rounded-sm border border-[#E5A93C]/25 bg-[#4EA3C7] p-2">
+                    <img src="/assets/partners/upcheck-logo.png" alt="Upcheck logo" className="h-auto max-h-14 w-full object-contain" />
+                  </div>
+                )}
                 <h3
                   id="contributor-modal-title"
-                  className="mt-2 text-xl font-bold text-[#F2ECE1]"
+                  className="mt-2 text-2xl font-bold uppercase tracking-wide text-[#F2ECE1] sm:text-3xl"
                 >
                   {activeContributor}
                 </h3>
+                {activeContributor === 'OneSash' && (
+                  <p className="mt-2 text-xs font-semibold tracking-[0.16em] text-[#E5A93C]">
+                    DIGITAL PRODUCT DEVELOPMENT · CUSTOM SOFTWARE
+                  </p>
+                )}
+                {activeContributor === 'Aperture Intelligence Pvt. Ltd.' && (
+                  <p className="mt-2 text-xs font-semibold tracking-[0.16em] text-[#E5A93C]">
+                    ASSESSMENT INTELLIGENCE · EDUCATION · WORKFORCE OPPORTUNITY
+                  </p>
+                )}
+                {activeContributor === 'UpCheck Technologies Pvt Ltd' && (
+                  <p className="mt-2 text-xs font-semibold tracking-[0.16em] text-[#E5A93C]">
+                    AQUACULTURE TECHNOLOGY · SHRIMP FARMING
+                  </p>
+                )}
               </div>
 
               <button
                 type="button"
                 onClick={() => setActiveContributor(null)}
                 aria-label="Close profile"
-                className="text-2xl leading-none text-[#F2ECE1]"
+                className="shrink-0 text-2xl leading-none text-[#F2ECE1] hover:text-[#E5A93C]"
               >
                 ×
               </button>
             </div>
 
-            <p className="mt-4 text-sm leading-7 text-[#F2ECE1]/95">
-              {industryPath === 'partners'
-                ? 'Industry partner contributing problem statements to HACKIT 5.0. The challenge briefs shown on this page are the information supplied for the event; no additional company biography has been assumed.'
-                : 'SVCE alumnus contributing problem statements to HACKIT 5.0. The profile is limited to the contribution information supplied for the event.'}
-            </p>
+            {activeContributor === 'OneSash' ? (
+              <div className="mt-6 space-y-7 text-[#F2ECE1]">
+                <div>
+                  <p className="mb-2 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">ABOUT THE COMPANY</p>
+                  <p className="text-sm leading-7 text-[#F2ECE1]/95">
+                    OneSash is a digital product development company founded by Sharvesh CM and Sarveshvaran A, student entrepreneurs from Sri Venkateswara College of Engineering (SVCE). The company designs and builds websites, web applications, mobile apps and custom software for businesses looking to simplify operations, strengthen their digital presence and turn ideas into practical products.
+                  </p>
+                  <p className="mt-3 text-sm leading-7 text-[#F2ECE1]/95">
+                    Guided by its philosophy, “One Vision. One Force. One Identity.”, OneSash brings strategy, design and engineering together under one team. Its focus is on using technology to address everyday business challenges, reduce repetitive work and create meaningful value for the organisations it serves.
+                  </p>
+                </div>
 
-            <button
-              type="button"
-              onClick={() => setActiveContributor(null)}
-              className={`${ACTION} mt-6`}
-            >
-              CLOSE
-            </button>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="border border-[#E5A93C]/30 bg-black/70 p-4">
+                    <p className="mb-3 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">FOUNDERS</p>
+                    <h4 className="text-base font-bold text-[#F2ECE1]">Sharvesh CM</h4>
+                    <p className="mt-1 text-xs leading-5 text-[#F2ECE1]/75">Co-founder · SVCE student</p>
+                    <div className="my-3 border-t border-[#F2ECE1]/15" />
+                    <h4 className="text-base font-bold text-[#F2ECE1]">Sarveshvaran A</h4>
+                    <p className="mt-1 text-xs leading-5 text-[#F2ECE1]/75">Co-founder · SVCE student</p>
+                  </div>
+
+                  <div className="border border-[#E5A93C]/30 bg-black/70 p-4">
+                    <p className="mb-3 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">CORE SERVICES</p>
+                    <ul className="space-y-2 text-sm leading-6 text-[#F2ECE1]/90">
+                      <li>— Web development</li>
+                      <li>— Mobile applications</li>
+                      <li>— Product and interface design</li>
+                      <li>— Custom business software</li>
+                      <li>— Cloud and delivery</li>
+                      <li>— Digital identity systems</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div>
+                  <p className="mb-2 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">AREAS OF FOCUS</p>
+                  <p className="text-sm leading-7 text-[#F2ECE1]/95">
+                    From CRM and ERP platforms to business workflow automation, OneSash develops solutions intended to reduce manual effort, improve efficiency and help teams manage their operations. Its work also includes digital platforms and interfaces designed to provide a consistent experience across a business’s products and services.
+                  </p>
+                </div>
+
+                <div>
+                  <p className="mb-2 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">HOW THEY WORK</p>
+                  <p className="text-sm leading-7 text-[#F2ECE1]/95">
+                    Each engagement begins with understanding the client’s goals and constraints, then agreeing on a written scope, timeline and estimate. Design and development progress through regular demonstrations and feedback, followed by launch, documentation and a clear support or hand-over plan.
+                  </p>
+                </div>
+
+                <div className="border-l-2 border-[#E5A93C] bg-black/70 px-4 py-3">
+                  <p className="text-sm font-semibold tracking-wide text-[#E5A93C]">
+                    ONE VISION. ONE FORCE. ONE IDENTITY.
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-[#F2ECE1]/70">
+                    One team bringing strategy, design and engineering together to build practical digital products.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F2ECE1]/20 pt-5">
+                  <a
+                    href="https://www.onesash.co.in/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs font-bold tracking-[0.12em] text-[#E5A93C] underline decoration-[#E5A93C]/50 underline-offset-4 hover:text-[#F2ECE1]"
+                  >
+                    VISIT ONESASH.CO.IN ↗
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setActiveContributor(null)}
+                    className={ACTION}
+                  >
+                    CLOSE PROFILE
+                  </button>
+                </div>
+              </div>
+            ) : activeContributor === 'Aperture Intelligence Pvt. Ltd.' ? (
+              <div className="mt-6 space-y-7 text-[#F2ECE1]">
+                <div>
+                  <p className="mb-2 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">ABOUT THE COMPANY</p>
+                  <p className="text-sm leading-7 text-[#F2ECE1]/95">
+                    Aperture Intelligence Private Limited is a technology company building intelligent systems for education, assessment and workforce opportunity. Its stated aim is to connect demonstrated capability with meaningful opportunities through assessment, competency intelligence and evidence-led decision-making.
+                  </p>
+                  <p className="mt-3 text-sm leading-7 text-[#F2ECE1]/95">
+                    Its platform, Beacon, is positioned as a career and hiring operating system, bringing students, educational institutions and companies into a connected assessment and opportunity workflow.
+                  </p>
+                </div>
+
+                <div className="border border-[#E5A93C]/30 bg-black/70 p-5">
+                  <p className="text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">FLAGSHIP PLATFORM</p>
+                  <h4 className="mt-2 text-2xl font-bold text-[#F2ECE1]">BEACON</h4>
+                  <p className="mt-2 text-sm leading-7 text-[#F2ECE1]/90">
+                    A career and hiring operating system designed to assess capability, understand performance, build evidence and connect people with relevant opportunities.
+                  </p>
+                  <p className="mt-3 text-xs font-semibold tracking-[0.12em] text-[#E5A93C]">
+                    ASSESS → UNDERSTAND → VERIFY → MATCH
+                  </p>
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="border border-[#E5A93C]/30 bg-black/70 p-4">
+                    <p className="mb-3 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">PLATFORM CAPABILITIES</p>
+                    <ul className="space-y-2 text-sm leading-6 text-[#F2ECE1]/90">
+                      <li>— Secure MCQ and coding assessments</li>
+                      <li>— Beacon Score and capability signals</li>
+                      <li>— Competency intelligence</li>
+                      <li>— Company-specific assessment tracks</li>
+                      <li>— Secure proctoring and audit trails</li>
+                      <li>— Capability-to-opportunity matching</li>
+                    </ul>
+                  </div>
+                  <div className="border border-[#E5A93C]/30 bg-black/70 p-4">
+                    <p className="mb-3 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">WHO IT SERVES</p>
+                    <h4 className="text-sm font-bold text-[#F2ECE1]">STUDENTS</h4>
+                    <p className="mt-1 text-xs leading-6 text-[#F2ECE1]/75">Assigned sessions, assessment history, skill trends and career readiness.</p>
+                    <div className="my-3 border-t border-[#F2ECE1]/15" />
+                    <h4 className="text-sm font-bold text-[#F2ECE1]">INSTITUTIONS</h4>
+                    <p className="mt-1 text-xs leading-6 text-[#F2ECE1]/75">Session setup, question sets, submissions and integrity review in a shared faculty workspace.</p>
+                    <div className="my-3 border-t border-[#F2ECE1]/15" />
+                    <h4 className="text-sm font-bold text-[#F2ECE1]">COMPANIES</h4>
+                    <p className="mt-1 text-xs leading-6 text-[#F2ECE1]/75">Assessment and hiring pathways to qualify candidates and connect capability with opportunity.</p>
+                  </div>
+                </div>
+
+                <div>
+                  <p className="mb-2 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">ASSESSMENT WITH EVIDENCE</p>
+                  <p className="text-sm leading-7 text-[#F2ECE1]/95">
+                    Beacon is presented as more than a score. Its assessment workflow connects submitted code, test results and recorded session events, giving faculty context to review how a result was produced. The platform also describes submission history, integrity events and cohort-level results as part of the faculty workflow.
+                  </p>
+                </div>
+
+                <div>
+                  <p className="mb-2 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">FOUNDER & CEO</p>
+                  <h4 className="text-base font-bold text-[#F2ECE1]">Sanjeev Sriram</h4>
+                  <p className="mt-1 text-xs leading-5 text-[#F2ECE1]/70">Founder & CEO · Aperture Intelligence Private Limited</p>
+                </div>
+
+                <div>
+                  <p className="mb-3 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">ECOSYSTEM & RECOGNITION</p>
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <div className="border border-[#E5A93C]/30 bg-black/70 p-4">
+                      <p className="text-sm font-bold text-[#F2ECE1]">DPIIT</p>
+                      <p className="mt-1 text-xs leading-5 text-[#F2ECE1]/75">Recognised Startup India company</p>
+                    </div>
+                    <div className="border border-[#E5A93C]/30 bg-black/70 p-4">
+                      <p className="text-sm font-bold text-[#F2ECE1]">Zoho</p>
+                      <p className="mt-1 text-xs leading-5 text-[#F2ECE1]/75">Zoho for Startups · Official Programme Member</p>
+                    </div>
+                    <div className="border border-[#E5A93C]/30 bg-black/70 p-4">
+                      <p className="text-sm font-bold text-[#F2ECE1]">NVIDIA</p>
+                      <p className="mt-1 text-xs leading-5 text-[#F2ECE1]/75">NVIDIA Inception · Programme Member</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="border-l-2 border-[#E5A93C] bg-black/70 px-4 py-3">
+                  <p className="text-sm font-semibold tracking-wide text-[#E5A93C]">
+                    DECOUPLING HUMAN ERROR. INTELLIGENCE, BUILT INTO INFRASTRUCTURE.
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-[#F2ECE1]/70">
+                    Connecting assessment, evidence and opportunity in one system.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F2ECE1]/20 pt-5">
+                  <div className="flex flex-wrap gap-x-5 gap-y-2">
+                    <a href="https://www.apertureintelligence.in/" target="_blank" rel="noreferrer"
+                      className="text-xs font-bold tracking-[0.12em] text-[#E5A93C] underline decoration-[#E5A93C]/50 underline-offset-4 hover:text-[#F2ECE1]">
+                      APERTURE WEBSITE ↗
+                    </a>
+                  </div>
+                  <button type="button" onClick={() => setActiveContributor(null)} className={ACTION}>
+                    CLOSE PROFILE
+                  </button>
+                </div>
+              </div>
+            ) : activeContributor === 'UpCheck Technologies Pvt Ltd' ? (
+              <div className="mt-6 space-y-7 text-[#F2ECE1]">
+                <div>
+                  <p className="mb-2 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">ABOUT THE COMPANY</p>
+                  <p className="text-sm leading-7 text-[#F2ECE1]/95">
+                    Upcheck Technologies is focused on transforming shrimp farming through practical technology that empowers farmers. Its work aims to support sustainable aquaculture, improve yields and reduce environmental impact through real-time data, better pond management and market connectivity.
+                  </p>
+                  <p className="mt-3 text-sm leading-7 text-[#F2ECE1]/95">
+                    The company’s mission is to make shrimp farming more informed and manageable by helping farmers understand pond conditions, make better decisions and build a more sustainable aquaculture operation.
+                  </p>
+                </div>
+
+                <div>
+                  <p className="mb-2 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">HOW IT BEGAN</p>
+                  <p className="text-sm leading-7 text-[#F2ECE1]/95">
+                    Upcheck began after its team spoke with a shrimp farmer from a small town near their neighbourhood. Hearing about the everyday challenges he faced made the team realise that farmers deserved better tools, better support and more control over their ponds. That conversation inspired the company’s goal: to help shrimp farmers make informed decisions about their farms and their future.
+                  </p>
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="border border-[#E5A93C]/30 bg-black/70 p-4">
+                    <p className="mb-3 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">PRODUCTS</p>
+                    <h4 className="text-base font-bold text-[#F2ECE1]">Neerani</h4>
+                    <p className="mt-1 text-xs leading-6 text-[#F2ECE1]/80">
+                      A farm-management app that brings pond water readings, feeding, growth, health treatments and farm finances into one record. It uses that information to provide feeding guidance, disease-risk checks and end-of-crop insights such as FCR and cost per kilo.
+                    </p>
+                    <div className="my-3 border-t border-[#F2ECE1]/15" />
+                    <h4 className="text-base font-bold text-[#F2ECE1]">Neero</h4>
+                    <p className="mt-1 text-xs leading-6 text-[#F2ECE1]/80">
+                      A solar-powered floating sensor, currently in development, intended to collect pond water readings automatically.
+                    </p>
+                  </div>
+                  <div className="border border-[#E5A93C]/30 bg-black/70 p-4">
+                    <p className="mb-3 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">CORE VALUES</p>
+                    <h4 className="text-sm font-bold text-[#F2ECE1]">WELFARE & SUSTAINABILITY</h4>
+                    <p className="mt-1 text-xs leading-6 text-[#F2ECE1]/75">Healthier shrimp, cleaner ponds and fewer blind treatments to support repeated, sustainable production.</p>
+                    <div className="my-3 border-t border-[#F2ECE1]/15" />
+                    <h4 className="text-sm font-bold text-[#F2ECE1]">EMPOWERMENT</h4>
+                    <p className="mt-1 text-xs leading-6 text-[#F2ECE1]/75">Actionable data and tools that help farmers make informed decisions.</p>
+                    <div className="my-3 border-t border-[#F2ECE1]/15" />
+                    <h4 className="text-sm font-bold text-[#F2ECE1]">AFFORDABILITY</h4>
+                    <p className="mt-1 text-xs leading-6 text-[#F2ECE1]/75">Accessible solutions designed with farmers’ needs in mind.</p>
+                  </div>
+                </div>
+
+                <div>
+                  <p className="mb-3 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">TEAM</p>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="border border-[#E5A93C]/30 bg-black/70 p-4">
+                      <h4 className="text-sm font-bold text-[#F2ECE1]">Kiran Sekar S</h4>
+                      <p className="mt-1 text-xs text-[#F2ECE1]/75">Co-Founder</p>
+                    </div>
+                    <div className="border border-[#E5A93C]/30 bg-black/70 p-4">
+                      <h4 className="text-sm font-bold text-[#F2ECE1]">Robinkumar J</h4>
+                      <p className="mt-1 text-xs text-[#F2ECE1]/75">Co-Founder & Director</p>
+                    </div>
+                    <div className="border border-[#E5A93C]/30 bg-black/70 p-4">
+                      <h4 className="text-sm font-bold text-[#F2ECE1]">Nithish Kumar B</h4>
+                      <p className="mt-1 text-xs text-[#F2ECE1]/75">Core Member</p>
+                    </div>
+                  </div>
+                  <p className="mt-3 text-xs leading-5 text-[#F2ECE1]/60">
+                    Team roles are shown only where provided; no additional designation is assigned.
+                  </p>
+                </div>
+
+                <div className="border-l-2 border-[#E5A93C] bg-black/70 px-4 py-3">
+                  <p className="text-sm font-semibold tracking-wide text-[#E5A93C]">SMARTER PONDS. STRONGER FARMING. A MORE SUSTAINABLE FUTURE.</p>
+                  <p className="mt-1 text-xs leading-5 text-[#F2ECE1]/70">
+                    Technology and actionable information to support the people at the heart of aquaculture.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F2ECE1]/20 pt-5">
+                  <a
+                    href="https://www.upcheck.in/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs font-bold tracking-[0.12em] text-[#E5A93C] underline decoration-[#E5A93C]/50 underline-offset-4 hover:text-[#F2ECE1]"
+                  >
+                    VISIT UPCHECK.IN ↗
+                  </a>
+                  <button type="button" onClick={() => setActiveContributor(null)} className={ACTION}>
+                    CLOSE PROFILE
+                  </button>
+                </div>
+              </div>
+            ) : activeContributor === 'OneSash and HackIT 5.0 Team' ? (
+              <div className="mt-6 space-y-6 text-[#F2ECE1]">
+                <div>
+                  <p className="mb-2 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">
+                    INDUSTRY COLLABORATION
+                  </p>
+                  <h4 className="text-xl font-bold text-[#F2ECE1]">
+                    OneSash × HACKIT 5.0
+                  </h4>
+                  <p className="mt-3 text-sm leading-7 text-[#F2ECE1]/90">
+                    A collaborative problem statement brought forward by OneSash
+                    and the HACKIT 5.0 organising team. The collaboration brings
+                    an industry-oriented use case into the event, inviting
+                    participants to explore practical solutions.
+                  </p>
+                </div>
+                <div className="border border-[#E5A93C]/30 bg-black/70 p-5">
+                  <p className="text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">
+                    COLLABORATIVE CHALLENGE
+                  </p>
+                  <h4 className="mt-2 text-lg font-bold text-[#F2ECE1]">
+                    PS-05 · ThermoGuard
+                  </h4>
+                  <p className="mt-2 text-sm text-[#F2ECE1]/85">
+                    Smart Cold-Chain Tracker
+                  </p>
+                  <p className="mt-3 text-xs leading-6 text-[#F2ECE1]/65">
+                    A jointly contributed problem statement for HACKIT 5.0.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F2ECE1]/20 pt-5">
+                  <a
+                    href="https://www.onesash.co.in/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-xs font-bold tracking-[0.12em] text-[#E5A93C] underline decoration-[#E5A93C]/50 underline-offset-4 hover:text-[#F2ECE1]"
+                  >
+                    VISIT ONESASH.CO.IN ↗
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setActiveContributor(null)}
+                    className={ACTION}
+                  >
+                    CLOSE PROFILE
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <p className="mt-5 text-sm leading-7 text-[#F2ECE1]/95">
+                  {industryPath === 'partners'
+                    ? 'Industry partner contributing problem statements to HACKIT 5.0. The challenge briefs shown on this page are the information supplied for the event; no additional company biography has been assumed.'
+                    : 'SVCE alumnus contributing problem statements to HACKIT 5.0. The profile is limited to the contribution information supplied for the event.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setActiveContributor(null)}
+                  className={`${ACTION} mt-6`}
+                >
+                  CLOSE
+                </button>
+              </>
+            )}
           </section>
         </div>
       )}
