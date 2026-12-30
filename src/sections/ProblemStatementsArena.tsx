@@ -1780,10 +1780,10 @@ export const ProblemStatementsArena: React.FC<
                   <div className="border border-[#E5A93C]/30 bg-black/70 p-4">
                     <p className="mb-3 text-[10px] font-bold tracking-[0.2em] text-[#E5A93C]">FOUNDERS</p>
                     <h4 className="text-base font-bold text-[#F2ECE1]">Sharvesh CM</h4>
-                    <p className="mt-1 text-xs leading-5 text-[#F2ECE1]/75">Co-founder · SVCE student</p>
+                    <p className="mt-1 text-xs leading-5 text-[#F2ECE1]/75">Co-founder</p>
                     <div className="my-3 border-t border-[#F2ECE1]/15" />
                     <h4 className="text-base font-bold text-[#F2ECE1]">Sarveshvaran A</h4>
-                    <p className="mt-1 text-xs leading-5 text-[#F2ECE1]/75">Co-founder · SVCE student</p>
+                    <p className="mt-1 text-xs leading-5 text-[#F2ECE1]/75">Co-founder</p>
                   </div>
 
                   <div className="border border-[#E5A93C]/30 bg-black/70 p-4">

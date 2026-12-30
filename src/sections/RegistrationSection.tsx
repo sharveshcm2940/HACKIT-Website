@@ -39,8 +39,8 @@ export const RegistrationSection: React.FC<RegistrationSectionProps> = ({
 
         <CinemaReveal variant="pop" withFlare>
           {/* Horizontal Ticket */}
-          <div className="relative w-full aspect-[1836/820]">
-
+          <div className="registration-ticket relative w-full aspect-[1836/820]">
+          
             {/* Ticket Artwork */}
             <img
               src="/assets/backgrounds/hackit-ticket-horizontal.png"
@@ -84,7 +84,7 @@ export const RegistrationSection: React.FC<RegistrationSectionProps> = ({
               </p>
 
               {/* Event Details Grid */}
-              <div className="absolute left-[16%] right-[21%] top-[62%] bottom-[18%] grid grid-cols-2 grid-rows-2">
+              <div className="registration-ticket-grid absolute left-[16%] right-[21%] top-[62%] bottom-[18%] grid grid-cols-2 grid-rows-2">
 
                 {/* Duration */}
                   <div className="flex flex-col justify-center px-2 sm:px-5 min-w-0 -translate-y-8">
